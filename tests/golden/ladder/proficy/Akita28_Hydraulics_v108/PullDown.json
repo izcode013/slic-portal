@@ -1,0 +1,127 @@
+{
+  "vendor": "proficy",
+  "project": "Akita28_Hydraulics_v108",
+  "block": "PullDown",
+  "layout_source": "exact",
+  "grid": {"rows": 23, "cols": 21},
+  "rungs": [
+    {
+      "number": 1,
+      "kind": "comment",
+      "text_startswith": "Scale the Pressure Setpoint value entered on the s"
+    },
+    {
+      "number": 2,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "SCALE_INT",
+          "col": 6,
+          "pins": [
+            {"pin": "IN", "literal": "32767"},
+            {"pin": "Q", "tag": "PD_Press_Ref"},
+            {"pin": "IN1", "literal": "0"},
+            {"pin": "IN3", "literal": "0"},
+            {"pin": "IN4", "tag": "PD_Console_Pot"}
+          ]
+        },
+        {
+          "instruction": "SCALE_INT",
+          "col": 7,
+          "pins": [
+            {"pin": "IN", "literal": "2500"},
+            {"pin": "IN1", "literal": "500"},
+            {"pin": "IN2", "literal": "32767"},
+            {"pin": "IN3", "literal": "0"},
+            {"pin": "IN4", "tag": "PD_ScreenPressSetpoint", "address": "%R00028"}
+          ]
+        }
+      ],
+      "wires": [
+        {"row": 2, "col": 7, "connect": 10}
+      ]
+    },
+    {
+      "number": 3,
+      "kind": "comment",
+      "text_startswith": "Output the full current to the PD Enable solenoid "
+    },
+    {
+      "number": 4,
+      "kind": "logic",
+      "contacts": [
+        {"kind": "NO", "col": 2, "tag": "PD_Enable", "connect": 12}
+      ],
+      "functions": [
+        {
+          "instruction": "MOVE_INT",
+          "col": 5,
+          "row": 11,
+          "pins": [
+            {"pin": "IN", "literal": "29490"},
+            {"pin": "Q", "tag": "PD_Speed_An_Out", "address": "%R00028"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 5,
+          "row": 14,
+          "pins": [
+            {"pin": "IN", "literal": "10000"},
+            {"pin": "Q", "tag": "PD_Enable_An_Out"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 9,
+          "row": 14,
+          "pins": [
+            {"pin": "IN", "tag": "PD_Press_Ref"},
+            {"pin": "Q", "tag": "PD_Press_An_Out"}
+          ]
+        }
+      ],
+      "coils": [
+        {"tag": "PD_Speed_Enable_Output", "col": 12},
+        {"tag": "PD_Enable_Output", "col": 13},
+        {"tag": "PD_Press_Enable_Output", "col": 11}
+      ]
+    },
+    {
+      "number": 5,
+      "kind": "logic",
+      "contacts": [
+        {"kind": "NC", "col": 2, "tag": "PD_Enable", "connect": 12}
+      ],
+      "functions": [
+        {
+          "instruction": "MOVE_INT",
+          "col": 5,
+          "row": 17,
+          "pins": [
+            {"pin": "IN", "literal": "0"},
+            {"pin": "Q", "tag": "PD_Speed_An_Out", "address": "%R00028"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 5,
+          "row": 20,
+          "pins": [
+            {"pin": "IN", "literal": "0"},
+            {"pin": "Q", "tag": "PD_Enable_An_Out"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 9,
+          "row": 20,
+          "pins": [
+            {"pin": "IN", "literal": "0"},
+            {"pin": "Q", "tag": "PD_Press_An_Out"}
+          ]
+        }
+      ]
+    }
+  ]
+}

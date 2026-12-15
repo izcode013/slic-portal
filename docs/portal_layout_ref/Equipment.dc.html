@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SLIC Portal – Rig 22 TPC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F5}
+a{color:#14213D;text-decoration:none}a:hover{color:#B4530F}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14213D; background: #EEF1F5; min-height: 100vh; display: flex; flex-wrap: wrap">
+  <nav aria-label="Main" style="flex: 1 1 220px; background: #14213D; color: #E6EAF2; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px 20px">SLIC<span style="color: #F28C3A">Portal</span></div>
+    <a href="Main.dc.html" style="color: #C9D1E0; padding: 12px; font-size: 14px">Fleet overview</a>
+    <a href="Rig.dc.html" style="color: #FFFFFF; background: #22325A; border-radius: 8px; padding: 12px; font-weight: 600; font-size: 14px">Rigs</a>
+    <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 12px">
+      <a href="Rig.dc.html" style="color: #FFFFFF; padding: 8px 12px; font-size: 13px; font-weight: 600">Rig 22</a>
+      <a href="Equipment.dc.html" style="color: #FFFFFF; padding: 8px 12px 8px 24px; font-size: 13px; border-left: 2px solid #F28C3A">TPC</a>
+      <a href="Equipment.dc.html" style="color: #C9D1E0; padding: 8px 12px 8px 24px; font-size: 13px">Drilling</a>
+      <a href="Equipment.dc.html" style="color: #C9D1E0; padding: 8px 12px 8px 24px; font-size: 13px">Mud pumps</a>
+    </div>
+    <div style="margin-top: auto; padding: 12px; font-size: 12px; color: #A9B4C8; line-height: 1.5">Read-only. SLICBOT never writes to a PLC or device.</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+      <div>
+        <div style="font-size: 13px; color: #4A5672"><a href="Main.dc.html" style="color: #4A5672">Fleet</a> / <a href="Rig.dc.html" style="color: #4A5672">Rig 22</a> / TPC</div>
+        <h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">TPC – Transfer pumps</h1>
+        <div style="font-size: 13px; color: #4A5672; margin-top: 4px">S7-1200 · OPC UA read-only · program pack TPC v6</div>
+      </div>
+      <a href="Rig.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #E0701F; color: #FFFFFF; font-weight: 600; font-size: 14px">Ask about this PLC</a>
+    </header>
+
+    <div style="background: #FFF1E6; border: 1px solid #F2C7A3; color: #8A3D06; border-radius: 10px; padding: 12px 16px; font-size: 14px"><b>Active:</b> TANK LEVEL 78 % is above start point (SP 60 % + 5) but Pump 1 speed ref is 0 %. Since 09:42.</div>
+
+    <div role="tablist" aria-label="PLC views" style="display: flex; gap: 4px; border-bottom: 1px solid #CDD4E0; flex-wrap: wrap">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showLive}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 20px">
+        <section aria-label="Live values" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="text-align: left; color: #4A5672; font-size: 12px">
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Panel label</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Value</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">PLC tag (tech roles)</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Age</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{vals}}" as="v" hint-placeholder-count="7">
+                <tr>
+                  <td style="padding: 11px 16px; border-bottom: 1px solid #F0F2F6; font-weight: 600">{{v.label}}</td>
+                  <td style="padding: 11px 16px; border-bottom: 1px solid #F0F2F6">{{v.value}}</td>
+                  <td style="padding: 11px 16px; border-bottom: 1px solid #F0F2F6; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3D475C">{{v.tag}}</td>
+                  <td style="padding: 11px 16px; border-bottom: 1px solid #F0F2F6; color: #4A5672">{{v.age}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </section>
+        <section aria-label="Tank level trend" style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 16px 20px; box-sizing: border-box">
+          <div style="display: flex; justify-content: space-between; font-size: 13px"><b>TANK LEVEL · last 60 min</b><span style="color: #4A5672">from SLICDB</span></div>
+          <svg viewBox="0 0 400 200" style="width: 100%; height: 220px; margin-top: 8px" role="img" aria-label="Tank level rising from 55 to 78 percent; setpoint 60 percent">
+            <line x1="0" y1="200" x2="400" y2="200" stroke="#CDD4E0"></line>
+            <line x1="0" y1="80" x2="400" y2="80" stroke="#4A5672" stroke-dasharray="5 5"></line>
+            <text x="4" y="74" font-size="11" fill="#4A5672">SP 60 %</text>
+            <line x1="0" y1="70" x2="400" y2="70" stroke="#E0701F" stroke-dasharray="2 4"></line>
+            <text x="300" y="64" font-size="11" fill="#8A3D06">start 65 %</text>
+            <polyline fill="none" stroke="#14213D" stroke-width="2.5" points="0,90 40,92 80,86 120,84 160,88 200,78 240,66 280,56 320,50 360,46 400,44"></polyline>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5672"><span>08:50</span><span>09:20</span><span>now</span></div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showProgram}}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Program" style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; color: #4A5672">Program pack as loaded for SLICBOT (read from the export, never from a live edit)</div>
+        <sc-for list="{{nets}}" as="n" hint-placeholder-count="4">
+          <div style="display: flex; gap: 16px; align-items: baseline; border-bottom: 1px solid #F0F2F6; padding: 8px 0; flex-wrap: wrap">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5672; min-width: 120px">{{n.id}}</span>
+            <span style="font-size: 14px">{{n.text}}</span>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showAlarms}}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Alarm history" style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 16px 20px; font-size: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div><b>09:42</b> · TANK LEVEL above start, pump not running · <span style="color: #8A3D06; font-weight: 600">active</span></div>
+        <div><b>Yesterday 17:10</b> · Collector link lost 4 min · cleared</div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showInfo}}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Connection" style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 16px 20px; font-size: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px">
+        <div><span style="color: #4A5672">OPC UA endpoint</span><br>opc.tcp://10.0.22.31:4840</div>
+        <div><span style="color: #4A5672">Access</span><br>Read-only user, no write rights</div>
+        <div><span style="color: #4A5672">Tags subscribed</span><br>[##]</div>
+        <div><span style="color: #4A5672">Equipment file</span><br>equipment/tpc.yaml</div>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'Live' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const tabs = ['Live','Program','Alarms','Connection'].map(l => ({
+      label: l, pick: () => this.setState({ tab: l }),
+      style: 'min-height:44px;padding:0 18px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:-1px;' +
+        (l === tab ? 'color:#14213D;border-bottom:3px solid #E0701F' : 'color:#4A5672;border-bottom:3px solid transparent')
+    }));
+    const vals = [
+      ['TANK LEVEL','78 %','AI_Level_Probe %IW64','2 s'],
+      ['LEVEL SETPOINT','60 %','HMI_Level_SP','2 s'],
+      ['MODE','AUTO (2)','TP1_Mode','2 s'],
+      ['PUMP 1 RUN','ON','TP1_On','2 s'],
+      ['PUMP 1 SPEED REF','0 %','TP1_Speed_Ref','2 s'],
+      ['LOCAL / PLC','PLC','DI_TP1_Local','2 s'],
+      ['PUMP 2 RUN','OFF','TP2_On','2 s']
+    ].map(v => ({ label: v[0], value: v[1], tag: v[2], age: v[3] }));
+    const nets = [
+      ['OB1 · Net 3','Mode select: OFF / HAND / AUTO from 3-position switch'],
+      ['TP1_CNTRL · Net 4','TP1_On latch: start at SP + 5, stop at SP − 3'],
+      ['TP1_CNTRL · Net 6','Speed ref = 47 + error × 10/3'],
+      ['TP1_CNTRL · Net 9','Level latch']
+    ].map(n => ({ id: n[0], text: n[1] }));
+    return { tabs, vals, nets,
+      showLive: tab === 'Live', showProgram: tab === 'Program',
+      showAlarms: tab === 'Alarms', showInfo: tab === 'Connection' };
+  }
+}
+</script>
+</body>
+</html>

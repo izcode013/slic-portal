@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SLIC Portal – Fleet overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F5}
+a{color:#14213D;text-decoration:none}a:hover{color:#B4530F}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14213D; background: #EEF1F5; min-height: 100vh; display: flex; flex-wrap: wrap">
+  <nav aria-label="Main" style="flex: 1 1 220px; background: #14213D; color: #E6EAF2; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px 20px">SLIC<span style="color: #F28C3A">Portal</span></div>
+    <a href="Main.dc.html" style="color: #FFFFFF; background: #22325A; border-radius: 8px; padding: 12px; font-weight: 600; font-size: 14px">Fleet overview</a>
+    <a href="Rig.dc.html" style="color: #C9D1E0; padding: 12px; font-size: 14px">Rigs</a>
+    <a href="#" style="color: #C9D1E0; padding: 12px; font-size: 14px">Question log</a>
+    <a href="#" style="color: #C9D1E0; padding: 12px; font-size: 14px">Packs &amp; programs</a>
+    <a href="#" style="color: #C9D1E0; padding: 12px; font-size: 14px">Users &amp; roles</a>
+    <div style="margin-top: auto; padding: 12px; font-size: 12px; color: #A9B4C8; line-height: 1.5">Read-only. SLICBOT never writes to a PLC or device.</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+      <div>
+        <div style="font-size: 13px; color: #4A5672">Neutron Electric · All rigs</div>
+        <h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Fleet overview</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CDD4E0; border-radius: 8px; padding: 0 12px; height: 44px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5672" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+          <input aria-label="Search rigs or PLCs" placeholder="Search rig, PLC or tag" style="border: 0; outline: 0; font: inherit; font-size: 14px; width: 200px; background: transparent">
+        </label>
+        <span style="background: #FFF1E6; color: #8A3D06; border: 1px solid #F2C7A3; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600">Role: Electrician</span>
+        <span style="background: #E3F1E8; color: #1D5A35; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600">Read-only</span>
+      </div>
+    </header>
+
+    <section aria-label="Fleet summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 16px 20px">
+          <div style="font-size: 13px; color: #4A5672">{{s.label}}</div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; margin-top: 6px">{{s.value}}</div>
+          <div style="font-size: 12px; color: #4A5672; margin-top: 2px">{{s.sub}}</div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="Rigs" style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between">
+        <h2 style="margin: 0; font-size: 18px">Rigs</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+            <button onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
+        <sc-for list="{{rigs}}" as="r" hint-placeholder-count="6">
+          <a href="Rig.dc.html" style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 18px 20px; color: #14213D">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+              <div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">{{r.name}}</div>
+                <div style="font-size: 13px; color: #4A5672">{{r.site}}</div>
+              </div>
+              <span style="{{r.badge}}">{{r.status}}</span>
+            </div>
+            <div style="display: flex; gap: 16px; font-size: 12px; color: #4A5672; flex-wrap: wrap">
+              <span>Collector: <b style="color: #14213D">{{r.collector}}</b></span>
+              <span>Last upload: <b style="color: #14213D">{{r.upload}}</b></span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{r.plcs}}" as="p" hint-placeholder-count="3">
+                <span style="{{p.style}}">{{p.label}}</span>
+              </sc-for>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+      <div style="font-size: 12px; color: #4A5672">Sample rigs and PLC names for layout only.</div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { filter: 'All' }; }
+  renderVals() {
+    const chip = (st) => {
+      const c = st === 'ok' ? ['#E3F1E8','#1D5A35'] : st === 'alarm' ? ['#FFE7D3','#8A3D06'] : ['#E6E9EF','#3D475C'];
+      return 'background:' + c[0] + ';color:' + c[1] + ';border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600';
+    };
+    const badge = { Online: chip('ok'), Alarm: chip('alarm'), Offline: chip('off') };
+    const raw = [
+      { name: 'Rig 21', site: 'Lease A · SK', status: 'Online', collector: 'Running', upload: '12 s ago', plcs: [['Drilling','ok'],['TPC','ok'],['Mud pumps','ok'],['Gen set','ok']] },
+      { name: 'Rig 22', site: 'Lease B · SK', status: 'Alarm', collector: 'Running', upload: '8 s ago', plcs: [['Drilling','ok'],['TPC','alarm'],['Mud pumps','ok']] },
+      { name: 'Rig 23', site: 'Lease C · AB', status: 'Online', collector: 'Running', upload: '20 s ago', plcs: [['Drilling','ok'],['TPC','ok'],['Top drive','ok']] },
+      { name: 'Rig 24', site: 'Lease D · SK', status: 'Offline', collector: 'No link', upload: '3 h ago', plcs: [['Drilling','off'],['TPC','off']] },
+      { name: 'Rig 25', site: 'Yard · bench', status: 'Online', collector: 'Running', upload: '5 s ago', plcs: [['TPC bench','ok']] },
+      { name: 'Rig 26', site: 'Lease E · AB', status: 'Online', collector: 'Buffering', upload: '4 min ago', plcs: [['Drilling','ok'],['TPC','ok'],['Mud pumps','ok'],['Gen set','ok'],['Camp','ok']] }
+    ];
+    const f = this.state.filter;
+    const rigs = raw.filter(r => f === 'All' || r.status === f).map(r => ({
+      ...r, badge: badge[r.status],
+      plcs: r.plcs.map(p => ({ label: p[0], style: chip(p[1]) }))
+    }));
+    const filters = ['All','Online','Alarm','Offline'].map(l => ({
+      label: l,
+      pick: () => this.setState({ filter: l }),
+      style: 'min-height:44px;padding:0 16px;border-radius:8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;' +
+        (l === f ? 'background:#14213D;color:#FFFFFF;border:1px solid #14213D' : 'background:#FFFFFF;color:#14213D;border:1px solid #CDD4E0')
+    }));
+    const stats = [
+      { label: 'Rigs online', value: '5 / 6', sub: '1 offline' },
+      { label: 'PLCs reporting', value: '18 / 20', sub: 'over OPC UA, read-only' },
+      { label: 'Active alarms', value: '1', sub: 'Rig 22 · TPC' },
+      { label: 'Questions today', value: '[##]', sub: 'all roles' }
+    ];
+    return { rigs, filters, stats };
+  }
+}
+</script>
+</body>
+</html>

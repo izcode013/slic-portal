@@ -1,0 +1,17 @@
+---
+description: Rules for importing PLC programs and drawing the ladder 1:1 with the vendor software
+globs: slicbot/importers/**,slicbot/logic_ir.py,slicbot/ladder.py,slicbot/programs.py,tools/dump_*.py,tests/**/test_ladder*.py,tests/golden/ladder/**,portal_web/resources/js/components/rig/plc-ladder.tsx
+alwaysApply: false
+---
+
+Before changing any PLC program importer, the logic IR, the ladder renderer or the program-pack builder, read and follow `docs/LADDER_IMPORT_SPEC.md`. In short:
+
+- The portal must match the vendor software 1:1: same block names, rung numbers, comment rungs, elements in their own positions, wiring and operands. Never renumber, merge instructions into one box, or drop elements.
+- Build from the vendor's drawing data, never from a cross-reference. Keep the vendor's grid or coordinates (Proficy `.SwxCF`: the `Data` stream `CObArray` cell grid, slot → row/col).
+- For any new or changed format, update the dump tool and check its output against a vendor screenshot before changing the importer.
+- The validation gates in spec section 4 run on every upload. A failure marks the block `approximate`, which is shown in the UI, and SlicBot must not cite its rung numbers as exact.
+- Undecoded elements are drawn as `unsupported: <type>` in their real position.
+- Every new element type, format or ladder bug gets a golden test with its vendor screenshot (spec section 5).
+- When a format detail is learned, update spec section 6 in the same change.
+- Each importer has an `IMPORTER_VERSION`, written into `logic.json` and `meta.json` with `refreshed_at`. Any change that affects importer output must bump that version.
+- Read-only: importing never connects to or writes to a PLC.

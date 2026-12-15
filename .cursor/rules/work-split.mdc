@@ -1,0 +1,19 @@
+---
+description: Who edits what in SLIC Portal (Cursor vs Claude)
+alwaysApply: true
+---
+
+The ladder back end is owned by Claude (Cowork). Cursor owns the web page design.
+
+**Do not edit** (Claude's area):
+- `slicbot/` (importers, `ladder_graph.py`, `ladder.py`, `ladder_gates.py`, `pin_names.py`, `logic_ir.py`, `programs.py`)
+- `tests/`
+- `tools/dump_pme_ld.py`, `tools/print_rung.py`, `tools/rebuild_programs.py`
+- `docs/LADDER_IMPORT_SPEC.md`
+- the ladder and program endpoints in `slicbot_api.py` (`/plcs/{id}/ladder`, `/plcs/{id}/program/*`)
+
+**Cursor's area:** `portal_web/` (pages, components, styling, Laravel routes and controllers for the UI), plus anything else not listed above.
+
+If the UI needs something from Claude's area (a new field in the ladder response, a new endpoint, a different HTML hook or CSS class), don't change it. Add a dated entry to `docs/REQUESTS_FOR_CLAUDE.md` saying what is needed and why, and build the UI against it (feature-flag or fallback until it exists).
+
+The ladder HTML from `/plcs/{id}/ladder` is drawn by `slicbot/ladder.py`. Treat it as a component: style its container, toolbar, zoom and scroll in `portal_web`, but don't restyle its inner SVG/HTML from the page.

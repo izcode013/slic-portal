@@ -1,0 +1,35 @@
+[server]
+address = "0.0.0.0"
+port = 8501
+headless = true
+
+[client]
+toolbarMode = "viewer"
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
+
+# shadcn/ui "neutral" theme tokens (ui.shadcn.com/themes)
+[theme]
+base = "dark"
+font = "Geist, Inter, system-ui, sans-serif"
+codeFont = "'Geist Mono', 'JetBrains Mono', monospace"
+baseRadius = "0.625rem"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#171717"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F5"
+textColor = "#0A0A0A"
+borderColor = "#E5E5E5"
+linkColor = "#171717"
+
+[theme.dark]
+primaryColor = "#E5E5E5"
+backgroundColor = "#0A0A0A"
+secondaryBackgroundColor = "#262626"
+textColor = "#FAFAFA"
+borderColor = "#2E2E2E"
+linkColor = "#FAFAFA"

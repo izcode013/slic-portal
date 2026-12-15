@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SLIC Portal – Rig 22</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F5}
+a{color:#14213D;text-decoration:none}a:hover{color:#B4530F}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #14213D; background: #EEF1F5; min-height: 100vh; display: flex; flex-wrap: wrap">
+  <nav aria-label="Main" style="flex: 1 1 220px; background: #14213D; color: #E6EAF2; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box">
+    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF; padding: 0 12px 20px">SLIC<span style="color: #F28C3A">Portal</span></div>
+    <a href="Main.dc.html" style="color: #C9D1E0; padding: 12px; font-size: 14px">Fleet overview</a>
+    <a href="Rig.dc.html" style="color: #FFFFFF; background: #22325A; border-radius: 8px; padding: 12px; font-weight: 600; font-size: 14px">Rigs</a>
+    <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 12px">
+      <a href="Rig.dc.html" style="color: #C9D1E0; padding: 8px 12px; font-size: 13px">Rig 21</a>
+      <a href="Rig.dc.html" style="color: #FFFFFF; padding: 8px 12px; font-size: 13px; font-weight: 600; border-left: 2px solid #F28C3A">Rig 22</a>
+      <a href="Rig.dc.html" style="color: #C9D1E0; padding: 8px 12px; font-size: 13px">Rig 23</a>
+      <a href="Rig.dc.html" style="color: #C9D1E0; padding: 8px 12px; font-size: 13px">Rig 24</a>
+    </div>
+    <a href="#" style="color: #C9D1E0; padding: 12px; font-size: 14px">Question log</a>
+    <div style="margin-top: auto; padding: 12px; font-size: 12px; color: #A9B4C8; line-height: 1.5">Read-only. SLICBOT never writes to a PLC or device.</div>
+  </nav>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
+      <div>
+        <div style="font-size: 13px; color: #4A5672"><a href="Main.dc.html" style="color: #4A5672">Fleet</a> / Rig 22</div>
+        <h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">Rig 22 <span style="font-size: 16px; font-weight: 500; color: #4A5672">Lease B · SK</span></h1>
+      </div>
+      <div style="display: flex; gap: 16px; font-size: 13px; color: #4A5672; flex-wrap: wrap">
+        <span>Collector: <b style="color: #1D5A35">Running</b></span><span>Last upload: <b style="color: #14213D">8 s ago</b></span>
+      </div>
+    </header>
+
+    <div role="tablist" aria-label="Rig views" style="display: flex; gap: 4px; border-bottom: 1px solid #CDD4E0; flex-wrap: wrap">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showOverview}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <section aria-label="Site link" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+          <sc-for list="{{site}}" as="s" hint-placeholder-count="4">
+            <div style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 12px 16px">
+              <div style="font-size: 12px; color: #4A5672">{{s.label}}</div>
+              <div style="font-size: 15px; font-weight: 600; margin-top: 4px">{{s.value}}</div>
+            </div>
+          </sc-for>
+        </section>
+        <section aria-label="PLCs on this rig" style="display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 18px">PLCs on this rig</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
+            <sc-for list="{{plcs}}" as="p" hint-placeholder-count="3">
+              <article style="{{p.card}}">
+                <div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start">
+                  <div>
+                    <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px">{{p.name}}</h3>
+                    <div style="font-size: 12px; color: #4A5672; margin-top: 2px">{{p.cpu}}</div>
+                  </div>
+                  <span style="{{p.badge}}">{{p.status}}</span>
+                </div>
+                <sc-if value="{{p.hasAlarm}}" hint-placeholder-val="{{ false }}">
+                  <div style="background: #FFF1E6; color: #8A3D06; border-radius: 8px; padding: 10px 12px; font-size: 13px; font-weight: 600">{{p.alarm}}</div>
+                </sc-if>
+                <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px">
+                  <sc-for list="{{p.vals}}" as="v" hint-placeholder-count="4">
+                    <div>
+                      <dt style="font-size: 12px; color: #4A5672">{{v.k}}</dt>
+                      <dd style="margin: 2px 0 0; font-size: 17px; font-weight: 600">{{v.v}}</dd>
+                    </div>
+                  </sc-for>
+                </dl>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid #E6E9EF; padding-top: 12px">
+                  <span style="font-size: 12px; color: #4A5672">{{p.seen}}</span>
+                  <div style="display: flex; gap: 8px">
+                    <button onClick="{{p.ask}}" style="min-height: 40px; padding: 0 12px; border: 1px solid #CDD4E0; background: #FFFFFF; color: #14213D; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ask</button>
+                    <a href="Equipment.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; background: #14213D; color: #FFFFFF; font-size: 13px; font-weight: 600">Open</a>
+                  </div>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+          <a href="#" style="align-self: flex-start; font-size: 13px; color: #4A5672; border: 1px dashed #A9B4C8; border-radius: 8px; padding: 12px 16px">+ Add PLC to this rig (admin: rig.yaml)</a>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showChat}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section aria-label="Ask SLICBOT about Rig 22" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; display: flex; flex-direction: column">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #E6E9EF; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div role="group" aria-label="Ask about" style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{scopes}}" as="c" hint-placeholder-count="4">
+                <button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+              </sc-for>
+            </div>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4A5672">Answer style
+              <select style="min-height: 40px; border: 1px solid #CDD4E0; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 14px; color: #14213D; background: #FFFFFF"><option>Driller</option><option>Electrician</option><option>Engineer</option></select>
+            </label>
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px; min-height: 360px">
+            <div style="align-self: flex-end; max-width: 70%; background: #14213D; color: #FFFFFF; border-radius: 12px 12px 2px 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5">The tank is getting full, why isn't pump 1 going?</div>
+            <div style="max-width: 80%; display: flex; flex-direction: column; gap: 6px">
+              <div style="font-size: 12px; color: #4A5672">SLICBOT · TPC · Driller</div>
+              <div style="background: #F4F6FA; border: 1px solid #E6E9EF; border-radius: 12px 12px 12px 2px; padding: 14px 16px; font-size: 15px; line-height: 1.6">TANK LEVEL is 78 %, above the start point of 65 % (setpoint 60 % + 5), and PUMP 1 RUN is ON, so the PLC has called for the pump. But PUMP 1 SPEED REF is 0 %, so the drive gets no speed command and the pump stays still.<br><br>That points to the speed signal between the PLC and the drive, not the start logic. An electrician can check the analog output to the drive.</div>
+              <div style="display: flex; gap: 8px; font-size: 12px; color: #4A5672; flex-wrap: wrap"><span>Answered in 2.8 s</span><span>·</span><a href="#" style="color: #4A5672; text-decoration: underline">Flag this answer</a></div>
+            </div>
+          </div>
+          <form style="display: flex; gap: 10px; padding: 16px 20px; border-top: 1px solid #E6E9EF; flex-wrap: wrap">
+            <input aria-label="Your question" placeholder="{{placeholder}}" style="flex: 1 1 260px; min-height: 48px; border: 1px solid #CDD4E0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 15px">
+            <button type="button" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #E0701F; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Ask</button>
+          </form>
+        </section>
+        <aside aria-label="What SLICBOT used" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 16px 18px">
+            <h2 style="margin: 0 0 8px; font-size: 15px">Live values used</h2>
+            <sc-for list="{{used}}" as="u" hint-placeholder-count="5">
+              <div style="display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid #F0F2F6; font-size: 14px"><span style="color: #3D475C">{{u.k}}</span><b>{{u.v}}</b></div>
+            </sc-for>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; padding: 16px 18px; font-size: 14px; line-height: 1.6">
+            <h2 style="margin: 0 0 6px; font-size: 15px">Knowledge used</h2>
+            <div>TPC program pack v6</div>
+            <div>TPC operator panel labels</div>
+          </div>
+          <div style="background: #E3F1E8; color: #1D5A35; border-radius: 12px; padding: 14px 18px; font-size: 13px; line-height: 1.5; font-weight: 500">Read-only: SLICBOT explains what the PLC is doing. It cannot start, stop or change anything.</div>
+        </aside>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showKb}}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Knowledgebase" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <div style="font-size: 14px; color: #4A5672">What SLICBOT knows about Rig 22. Answers can only use what is listed here plus live values.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <input aria-label="Search knowledgebase" placeholder="Search documents" style="min-height: 44px; border: 1px solid #CDD4E0; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; width: 220px">
+            <button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #14213D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">+ Add document</button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+          <sc-for list="{{kbFilters}}" as="k" hint-placeholder-count="5">
+            <button onClick="{{k.pick}}" style="{{k.style}}">{{k.label}}</button>
+          </sc-for>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #DCE1EA; border-radius: 12px; overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px">
+            <thead>
+              <tr style="text-align: left; color: #4A5672; font-size: 12px">
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Document</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Type</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">PLC</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Version</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Updated</th>
+                <th style="padding: 12px 16px; border-bottom: 1px solid #E6E9EF">Used by bot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{docs}}" as="d" hint-placeholder-count="7">
+                <tr>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #F0F2F6; font-weight: 600">{{d.name}}</td>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #F0F2F6"><span style="{{d.typeStyle}}">{{d.type}}</span></td>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #F0F2F6">{{d.plc}}</td>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #F0F2F6; color: #3D475C">{{d.ver}}</td>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #F0F2F6; color: #3D475C">{{d.date}}</td>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #F0F2F6; color: #3D475C">{{d.used}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size: 12px; color: #4A5672">Program packs come from the TIA export. Uploading a document never changes anything in a PLC.</div>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'Overview', scope: 'TPC', kb: 'All' }; }
+  renderVals() {
+    const { tab, scope, kb } = this.state;
+    const pill = (bg, fg) => 'background:' + bg + ';color:' + fg + ';border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;white-space:nowrap';
+    const card = (alarm) => 'display:flex;flex-direction:column;gap:14px;background:#FFFFFF;border-radius:12px;padding:18px 20px;border:1px solid ' + (alarm ? '#E0701F' : '#DCE1EA');
+    const chipStyle = (on) => 'min-height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;' +
+      (on ? 'background:#14213D;color:#FFFFFF;border:1px solid #14213D' : 'background:#FFFFFF;color:#14213D;border:1px solid #CDD4E0');
+    const tabs = [['Overview','PLC overview'],['Chat','Chat Bot'],['Kb','Knowledgebase']].map(t => ({
+      label: t[1], pick: () => this.setState({ tab: t[0] }),
+      style: 'min-height:44px;padding:0 18px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:-1px;' +
+        (t[0] === tab ? 'color:#14213D;border-bottom:3px solid #E0701F' : 'color:#4A5672;border-bottom:3px solid transparent')
+    }));
+    const plcs = [
+      { key: 'TPC', name: 'TPC – Transfer pumps', cpu: 'S7-1200 · 10.0.22.31', status: 'Alarm', alarm: 'TANK LEVEL high – Pump 1 not running', vals: [['Tank level','78 %'],['Level SP','60 %'],['TP1 speed ref','0 %'],['Mode','AUTO']], seen: 'Value age 2 s' },
+      { key: 'Drilling', name: 'Drilling', cpu: 'S7-1500 · 10.0.22.10', status: 'OK', vals: [['Hook load','[##] klb'],['Block height','[##] m'],['ROP','[##] m/h'],['Mode','DRILL']], seen: 'Value age 1 s' },
+      { key: 'Mud pumps', name: 'Mud pumps', cpu: 'S7-1200 · 10.0.22.40', status: 'OK', vals: [['MP1 SPM','[##]'],['MP2 SPM','[##]'],['Standpipe','[##] kPa'],['Mode','REMOTE']], seen: 'Value age 3 s' }
+    ].map(p => {
+      const a = p.status === 'Alarm';
+      return { ...p, hasAlarm: a, card: card(a),
+        ask: () => this.setState({ scope: p.key, tab: 'Chat' }),
+        badge: a ? pill('#FFE7D3', '#8A3D06') : pill('#E3F1E8', '#1D5A35'),
+        vals: p.vals.map(v => ({ k: v[0], v: v[1] })) };
+    });
+    const scopes = ['Whole rig','TPC','Drilling','Mud pumps'].map(l => ({ label: l, pick: () => this.setState({ scope: l }), style: chipStyle(l === scope) }));
+    const site = [
+      { label: 'SLIC Collector', value: 'Running · site IPC' },
+      { label: 'Last upload', value: '8 s ago' },
+      { label: 'Local buffer', value: '0 rows waiting' },
+      { label: 'Tags read', value: '[###] · 3 PLCs' }
+    ];
+    const used = [['TANK LEVEL','78 %'],['LEVEL SETPOINT','60 %'],['MODE','AUTO'],['PUMP 1 RUN','ON'],['PUMP 1 SPEED REF','0 %']].map(u => ({ k: u[0], v: u[1] }));
+    const typeColor = { 'Program pack': ['#E4E9F5','#14213D'], 'Panel labels': ['#FFF1E6','#8A3D06'], 'Manual': ['#E6E9EF','#3D475C'], 'Rig notes': ['#E3F1E8','#1D5A35'] };
+    const allDocs = [
+      ['TPC program pack','Program pack','TPC','v6','Dec 4','Yes'],
+      ['TPC operator panel labels','Panel labels','TPC','v2','Dec 4','Yes'],
+      ['Drilling program pack','Program pack','Drilling','[v#]','[date]','Yes'],
+      ['Mud pumps program pack','Program pack','Mud pumps','[v#]','[date]','Yes'],
+      ['S7-1200 system manual (instruction pages)','Manual','All','—','Nov 28','Yes'],
+      ['Transfer pump VFD manual','Manual','TPC','[v#]','[date]','Yes'],
+      ['Rig 22 known issues & notes','Rig notes','All','—','[date]','Yes']
+    ];
+    const docs = allDocs.filter(d => kb === 'All' || d[1] === kb).map(d => ({
+      name: d[0], type: d[1], plc: d[2], ver: d[3], date: d[4], used: d[5],
+      typeStyle: pill(typeColor[d[1]][0], typeColor[d[1]][1])
+    }));
+    const kbFilters = ['All','Program pack','Panel labels','Manual','Rig notes'].map(l => ({ label: l, pick: () => this.setState({ kb: l }), style: chipStyle(l === kb) }));
+    return { tabs, plcs, site, scopes, used, docs, kbFilters,
+      placeholder: 'Ask about Rig 22 · ' + scope + '…',
+      showOverview: tab === 'Overview', showChat: tab === 'Chat', showKb: tab === 'Kb' };
+  }
+}
+</script>
+</body>
+</html>

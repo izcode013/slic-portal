@@ -1,0 +1,122 @@
+# Ladder Import Spec (standing rules for every PLC program upload)
+
+Status: active. Applies to **every** program imported into SLIC Portal, now and in future: Proficy (.SwxCF), TIA (Openness XML), STEP 7 Classic, L5X, PLCopen, and any new format. Every importer change and every new importer must follow this file. Cursor rule: `.cursor/rules/ladder-import.mdc`.
+
+## 1. The goal
+
+The portal's ladder view, and SlicBot's references to it, must match the vendor software **1:1**:
+
+- same block names;
+- same rung or network numbers (never renumber);
+- same comment rungs and their text;
+- same elements, each in its own position (never merge separate instructions into one box, never drop an element);
+- same wiring (series chains, parallel branches, EN→ENO);
+- same operands per pin, with the tag address and description when known.
+
+A technician looking at "AAHydraulicsAddressing rung 3" in the portal must find the same thing at rung 3 in Machine Edition.
+
+## 2. Method: read the vendor's own layout, never rebuild it
+
+1. **Use the source that holds the drawing**, not a cross-reference or a summary. If a format has both, the drawing wins. The cross-reference may only be used to check results (for example matching opcodes), never to create the layout.
+2. **Keep the vendor's coordinates.** If the vendor stores a cell grid or x/y positions, store them as they are and render that grid. Do not "simplify" or re-flow.
+3. **Decode with a dump tool first.** For any new or changed format, write or update a dump tool that lists every record with byte offset, class or type, raw fields, decoded fields and position. Review the dump against a vendor screenshot before writing importer code.
+4. **Unknown means visible.** An element the importer can't decode is shown as `unsupported: <type>` in its real position. Never skip or merge it.
+5. **Read-only.** Importing, parsing and drawing never connect to or write to a PLC.
+
+## 3. Common IR (versioned; one shape for all vendors)
+
+Each block has:
+
+- `layout_source`: `"exact"` (from the vendor drawing) or `"approximate"` (fallback);
+- `grid`: `{rows, cols}` when the vendor uses a grid.
+
+Each rung or network has:
+
+- `number`: the vendor number, unchanged;
+- `kind`: `"logic"` or `"comment"`, with the comment text kept in full (strip decoration such as `****` lines, keep the words);
+- `elements[]`, each with:
+  - `type`: contact (NO, NC, positive, negative), coil and coil kinds, function block, wire, comment, unsupported;
+  - `row`, `col`, `width`, `height`;
+  - `instruction`: vendor spelling, e.g. `MOVE_INT`;
+  - `params`: e.g. the length "1";
+  - `pins[]`, each with `pin` (`IN`, `Q`, `EN`, `ENO`, …) and an operand: `tag`, `address`, `description`, `literal`;
+- `wires[]`: explicit pin-to-pin or cell-to-cell connections, including vertical branch links.
+
+The old `branches`/`output` fields stay filled for existing callers until they are migrated.
+
+## 4. Validation gates: run automatically on EVERY upload
+
+The importer runs these checks on each block and stores the result with the program version. They are not just tests.
+
+1. **Byte accounting**: the parser consumed every byte of the drawing stream. No unparsed gaps, and no odd-sized null padding.
+2. **Grid accounting**: the number of slots or elements matches the container's declared count (e.g. a Proficy `CObArray` count equal to rows × cols).
+3. **Rung starts**: every logic rung's first element is at column 0, the left rail.
+4. **Operand placement**: each function block's input and output operands sit at the block's pins (Proficy: the row below the head, within the box's columns).
+5. **Cross-check**: per rung, the set of opcodes and operands equals the vendor cross-reference for that rung, when one exists.
+6. **No silent loss**: count of decoded elements + `unsupported` elements = count of records.
+
+Outcome:
+
+- **All pass**: the block is marked `layout_source: "exact"`.
+- **Any fail**: the block is marked `"approximate"`. The portal shows "Approximate layout: some rungs could not be read exactly" on that block, with the failed checks listed in Admin tools → Program versions. **SlicBot must not cite rung numbers from an approximate block** without saying the layout is approximate.
+
+Upload summary shown to the admin after each import:
+
+- blocks imported, exact vs approximate;
+- unsupported element types with counts;
+- blocks, rungs or tags changed since the previous version.
+
+## 5. Golden tests (grow with each format)
+
+`tests/golden/ladder/<vendor>/<project>/<block>.json` holds the expected rungs, generated from a human-checked vendor screenshot (kept next to it as a `.png`). `tests/test_ladder_golden.py` runs every golden file.
+
+Rules:
+
+- **New element type**: add a golden block that contains it, with its screenshot.
+- **New format**: add at least 3 golden blocks: function blocks plus comment rungs; contacts, branches and coils; timers or compares.
+- **Bug found in the portal view**: add the block as a golden test before fixing it.
+
+## 6. Format notes
+
+### GE / Emerson Proficy Machine Edition (`.SwxCF`, or a zip holding one)
+
+- `.SwxCF` is an OLE compound file. Each LD block lives at `Document NN/LDBlocks/<Block>/` with the streams `Header`, `Data`, `Properties` and `XRef`. Find `Document NN` by name; don't hard-code the number.
+- `XRef` = zip of `LDXREF.TMP` (cross-reference). **Check only (gate 5).**
+- `Data` = **the drawing**, an MFC `CArchive` serialization:
+  - **New class:** `FF FF`, then schema (WORD), then name length (WORD), then the ASCII name.
+  - **Known class:** a WORD `0x8000 | class index`.
+  - **Null object** (empty cell): WORD `0x0000`.
+  - **The first object is a `CObArray`: the cell grid.** Its count = rows × cols. The header holds rows (`0x7C` = 124) and cols (`0x1F` = 31) in the AAHydraulicsAddressing sample; read them from each file, don't hard-code. **Slot index → row = i // cols, col = i % cols.**
+  - **Classes seen so far:** `LDComment`, `LDShuntHorz`, `LDFunctionHead`, `LDFunctionSegment`, `LDDataInput`, `LDDataOutput`, `LDContactNO`, `LDContactNC`, `LDCoilNO`, `LDCall`. Add each new class to the dump tool and to a golden test when it is first met.
+  - The byte after `F5` in wire, contact and box records (`04`, `05`, `01`) is believed to be a connection bitmask (left, right and down links). Confirm it on a block with branches and document it here.
+  - Tag ids such as `0x3011` resolve through the project tag map (name, `%address`, description).
+  - Record lengths used by `tools/dump_pme_ld.py`:
+    - `CObArray` count is a WORD. Slot index `i` is row `i // cols`, column `i % cols`.
+    - `LDComment`: 4-byte lead, then a string (`FF FF`, style WORD, length, text). Lengths of 255 or more use the `FF` escape plus a WORD length.
+    - `LDShuntHorz`: 4 bytes.
+    - `LDFunctionHead`: 6 bytes.
+    - `LDFunctionSegment`: 7 bytes when the next slot follows immediately. Otherwise a type byte, a DWORD, one flag byte, then either `FF FF FF FF` or a parameter (`FF FF 0A FF`, DWORD, length-prefixed text). MOVE length `1` uses this parameter.
+    - `LDDataInput` with a tag: 16 bytes, including the WORD after the tag id. A literal input is `44 04 01 00 0A FF`, a DWORD, a length-prefixed text value, and a WORD.
+    - `LDDataOutput`, `LDContactNO`, `LDContactNC`, and `LDCoilNO`: 14 bytes.
+  - In `AAHydraulicsAddressing`, column 0 of each used row is an empty slot. The first element of a logic row is at column 1, and coils sit at column 10. Comment objects sit at column 1 and occupy that one row with the rest of the row empty.
+- Rung numbering: as shown in PME. Comment rungs count as rungs.
+- Dump tool: `tools/dump_pme_ld.py <SwxCF|zip> <Block>`.
+- The `.xml` inside a PME project zip is a target manifest only (targets, models, PME version). Use it for metadata.
+
+### Siemens TIA Portal (Openness / SimaticML)
+
+Networks and their numbers come from the export. LAD/FBD parts keep their UId and wires. SCL/STL are kept as text with line numbers.
+
+### Siemens STEP 7 Classic
+
+Generated `.AWL` sources plus the symbol table `.SDF`. Networks are numbered as in SIMATIC Manager.
+
+### Rockwell L5X
+
+Rungs come from the `<Rung Number>` elements, with the comment text kept. Ladder text is kept as it appears in the file.
+
+## 7. Where this lives
+
+- This file: `docs/LADDER_IMPORT_SPEC.md`.
+- The Cursor rule `.cursor/rules/ladder-import.mdc` points every importer, IR, ladder and pack-builder change at this file.
+- When a format note changes (a new class decoded, the bitmask confirmed), update section 6 in the same change.

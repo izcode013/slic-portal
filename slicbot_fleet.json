@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-08T16:14:01+00:00",
+  "plcs": [
+    {
+      "id": "7f842e36-27ac-49a7-9519-4410f348f068",
+      "rig_id": "BENCH",
+      "name": "Bench transfer pump",
+      "host": "192.168.0.2",
+      "opc_url": "opc.tcp://192.168.0.2:4840",
+      "notes": "Seeded from this PC's .env"
+    }
+  ]
+}

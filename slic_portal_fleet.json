@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-15T14:44:18+00:00",
+  "empty_rigs": [],
+  "plcs": [
+    {
+      "id": "7f842e36-27ac-49a7-9519-4410f348f068",
+      "rig_id": "ECS LAB",
+      "name": "S7-1200",
+      "host": "192.168.0.2",
+      "opc_url": "opc.tcp://192.168.0.2:4840",
+      "notes": "Bench Test",
+      "equipment": "Transfer Pump",
+      "manufacturer": "Siemens",
+      "model": "SIMATIC S7-1200 CPU 1217C DC/DC/DC",
+      "part_number": "6ES7 217-1AG40-0XB0",
+      "serial_number": "S V-P7GK2604 2022",
+      "firmware": "FS: 14",
+      "location": ""
+    },
+    {
+      "id": "a66de168-9a84-439e-96cc-d605583116c4",
+      "rig_id": "Akita 28",
+      "name": "Hydraulics",
+      "host": "0.0.0.0",
+      "opc_url": "opc.tcp://0.0.0.0:4840",
+      "notes": "",
+      "equipment": "",
+      "manufacturer": "",
+      "model": "",
+      "part_number": "",
+      "serial_number": "",
+      "firmware": "",
+      "location": ""
+    },
+    {
+      "id": "41c1e7da-231d-4516-8056-f57b6c45ae27",
+      "rig_id": "Fox 6",
+      "name": "Fox 6 \u00b7",
+      "host": "0.0.0.0",
+      "opc_url": "opc.tcp://0.0.0.0:4840",
+      "notes": "",
+      "equipment": "Accumulator",
+      "manufacturer": "GE",
+      "model": "",
+      "part_number": "",
+      "serial_number": "",
+      "firmware": "",
+      "location": ""
+    }
+  ]
+}

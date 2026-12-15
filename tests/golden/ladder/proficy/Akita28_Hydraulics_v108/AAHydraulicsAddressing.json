@@ -1,0 +1,156 @@
+{
+  "vendor": "proficy",
+  "project": "Akita28_Hydraulics_v108",
+  "block": "AAHydraulicsAddressing",
+  "layout_source": "exact",
+  "rungs": [
+    {
+      "number": 1,
+      "kind": "comment",
+      "text": "Use this block to address the Inputs and outputs"
+    },
+    {
+      "number": 2,
+      "kind": "comment",
+      "text": "Pressure Tranducer Inputs"
+    },
+    {
+      "number": 3,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "MOVE_INT",
+          "col": 2,
+          "params": {"length": "1"},
+          "pins": [
+            {"pin": "IN", "tag": "AI1006", "address": "%AI1006"},
+            {"pin": "Q", "tag": "MainAir_AnInput"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 6,
+          "params": {"length": "1"},
+          "pins": [
+            {"pin": "IN", "tag": "AI1005", "address": "%AI1005"},
+            {"pin": "Q", "tag": "MainHyd_AnIn", "address": "%R01649"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 10,
+          "params": {"length": "1"},
+          "pins": [
+            {"pin": "IN", "tag": "AI1001", "address": "%AI1001"},
+            {"pin": "Q", "tag": "RT_Pressure_AnInput"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "MOVE_INT",
+          "col": 2,
+          "pins": [
+            {"pin": "IN", "tag": "AI1007", "address": "%AI1007"},
+            {"pin": "Q", "tag": "PD_Pressure_AnInput"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 6,
+          "pins": [
+            {"pin": "IN", "tag": "AI1004", "address": "%AI1004"},
+            {"pin": "Q", "tag": "MU_Pressure_AnInput"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 10,
+          "pins": [
+            {"pin": "IN", "tag": "AI1003", "address": "%AI1003"},
+            {"pin": "Q", "tag": "BO_Pressure_AnInput"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "kind": "comment",
+      "text": "Console Gauges"
+    },
+    {
+      "number": 6,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "MOVE_INT",
+          "col": 2,
+          "pins": [
+            {"pin": "IN", "tag": "MainHyd_GaugeAnOut"},
+            {"pin": "Q", "tag": "AQ0005", "address": "%AQ0005"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 6,
+          "pins": [
+            {"pin": "IN", "tag": "MU_PressureGauge_AnOut"},
+            {"pin": "Q", "tag": "AQ0011", "address": "%AQ0011"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 10,
+          "pins": [
+            {"pin": "IN", "tag": "BO_PressureGauge_AnOut"},
+            {"pin": "Q", "tag": "AQ0009", "address": "%AQ0009"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "MOVE_INT",
+          "col": 2,
+          "pins": [
+            {"pin": "IN", "tag": "RT_Gauge_AnOut"},
+            {"pin": "Q", "tag": "AQ0007", "address": "%AQ0007"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 6,
+          "pins": [
+            {"pin": "IN", "tag": "MainAir_GaugeAnOutput"},
+            {"pin": "Q", "tag": "AQ0003", "address": "%AQ0003"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 10,
+          "pins": [
+            {"pin": "IN", "tag": "PD_PressureGauge_AnOut"},
+            {"pin": "Q", "tag": "AQ0015", "address": "%AQ0015"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "kind": "comment",
+      "text": "Console PLC Digital In/Out"
+    }
+  ],
+  "counts": {
+    "contact_NO": 51,
+    "contact_NC": 3,
+    "coil": 52
+  }
+}

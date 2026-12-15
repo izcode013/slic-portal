@@ -1,0 +1,19 @@
+# Operator words for the TPC panel (hand-written, kept when the program pack is regenerated)
+
+Use these exact panel labels when you tell anyone which way to turn the selector switch. Each pump (pump 1, pump 2) has its own selector switch with three positions. The HMI shows the same words.
+
+| Switch position (printed on panel) | HMI shows | What it means | Program |
+| --- | --- | --- | --- |
+| LOCAL PLC | LOCAL PLC | Pump is controlled by the local PLC: the On/Off button, Level control / Manual speed and the settings on this screen work. | Input TPx_Local_PLC on, mode 2 |
+| DH PLC | DH PLC | Pump is controlled by the DH (driller's house) PLC. The On button on this screen is cancelled. | Input TPx_DH_PLC on, mode 1 |
+| LOCAL SWITCHES | LOCAL SWITCHES | Pump is operated from the local switches on the panel; PLC/HMI commands are not active. | Neither input on (mode 0 is also set when the drive is not ready) |
+
+A pump only takes the On button and settings from this screen when its selector switch is on LOCAL PLC.
+"LOCAL PLC", "DH PLC" and "LOCAL SWITCHES" are panel labels and may be used in driller answers, written exactly like that in capitals.
+
+## Run signal vs. pump actually turning (important)
+
+- The run signal to the drive is ON whenever the selector switch is on LOCAL PLC. It only enables the drive.
+- Whether the pump actually turns is decided by the speed command (0-100 %). Speed command 0 % = pump stopped, even with the run signal on.
+- So "run signal on, speed command 0 %" is NORMAL (for example level control waiting for the start level, or pump Off). It is not a fault and not a mismatch.
+- A pump counts as "running" in answers only when its speed command is above 0 %.

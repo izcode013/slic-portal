@@ -1,0 +1,210 @@
+{
+  "vendor": "proficy",
+  "project": "Akita28_Hydraulics_v108",
+  "block": "BreakOut",
+  "layout_source": "exact",
+  "warning": "cross-reference out of date: validate the project in Machine Edition",
+  "grid": {"rows": 54, "cols": 31},
+  "counts": {"contact_NO": 11, "contact_NC": 6, "coil": 2},
+  "rungs": [
+    {
+      "number": 1,
+      "kind": "comment",
+      "text": "Breakout"
+    },
+    {
+      "number": 2,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "MUL_INT",
+          "col": 2,
+          "row": 1,
+          "pins": [
+            {"pin": "IN", "tag": "BO_ControlScaled"},
+            {"pin": "Q", "tag": "BO_ControlScaledWithInvert"},
+            {"pin": "IN1", "tag": "Break_dir", "address": "%R01958"}
+          ]
+        },
+        {
+          "instruction": "INT_TO_REAL",
+          "col": 7,
+          "row": 1,
+          "pins": [
+            {"pin": "IN", "tag": "BO_ControlScaledWithInvert"},
+            {"pin": "Q", "tag": "BO_ControlScaledWithInvert_REAL"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "SCALE_INT",
+          "col": 2,
+          "row": 5,
+          "pins": [
+            {"pin": "IN", "literal": "14300"},
+            {"pin": "Q", "tag": "BO_JStick_An_In_Scaled"},
+            {"pin": "IN1", "literal": "9000"},
+            {"pin": "IN4", "tag": "BO_JStick_An_In"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "kind": "logic",
+      "contacts": [
+        {"kind": "NO", "col": 1, "tag": "HydraulicESD", "connect": 12},
+        {"kind": "NC", "col": 1, "tag": "BO_In_JS_Enable", "connect": 4}
+      ],
+      "functions": [
+        {
+          "instruction": "RANGE_INT",
+          "col": 4,
+          "row": 12,
+          "pins": [
+            {"pin": "IN", "literal": "5200"},
+            {"pin": "IN2", "tag": "BO_JStick_An_In_Scaled"}
+          ]
+        },
+        {
+          "instruction": "MOVE_INT",
+          "col": 7,
+          "row": 24,
+          "params": {"length": "1"},
+          "pins": [
+            {"pin": "IN", "literal": "0"},
+            {"pin": "Q", "tag": "BO_ControlScaled"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "kind": "logic",
+      "contacts": [
+        {"kind": "NO", "col": 1, "tag": "#ALW_OFF", "connect": 4}
+      ],
+      "functions": [
+        {
+          "instruction": "ADD_INT",
+          "col": 2,
+          "row": 27,
+          "pins": [
+            {"pin": "IN", "tag": "BO_MaxPressureCommand", "address": "%R00023"},
+            {"pin": "IN1", "literal": "359"}
+          ]
+        },
+        {
+          "instruction": "DIV_INT",
+          "col": 6,
+          "row": 27,
+          "pins": [
+            {"pin": "IN1", "literal": "6"}
+          ]
+        },
+        {
+          "instruction": "MUL_INT",
+          "col": 10,
+          "row": 27,
+          "pins": [
+            {"pin": "Q", "tag": "BO_mA_Command"},
+            {"pin": "IN1", "literal": "10"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "kind": "logic",
+      "contacts": [
+        {"kind": "NO", "col": 3, "tag": "#ALW_ON", "connect": 4}
+      ],
+      "functions": [
+        {
+          "instruction": "SCALE_INT",
+          "col": 4,
+          "row": 30,
+          "pins": [
+            {"pin": "IN", "literal": "2500"},
+            {"pin": "Q", "tag": "BO_mA_Command"},
+            {"pin": "IN4", "tag": "BO_MaxPressureCommand", "address": "%R00023"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "kind": "logic",
+      "coils": [
+        {"tag": "BO_PressOutputEnable", "col": 17}
+      ],
+      "functions": [
+        {
+          "instruction": "SCALE_INT",
+          "col": 10,
+          "row": 37,
+          "pins": [
+            {"pin": "Q", "tag": "BO_Pressure_An_Out"},
+            {"pin": "IN4", "tag": "BO_ConsolePot"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "kind": "logic",
+      "functions": [
+        {
+          "instruction": "INT_TO_REAL",
+          "col": 4,
+          "row": 46,
+          "pins": [
+            {"pin": "IN", "tag": "BO_speed_setpoint", "address": "%R03044"}
+          ]
+        },
+        {
+          "instruction": "DIV_REAL",
+          "col": 8,
+          "row": 46,
+          "pins": [
+            {"pin": "IN1", "literal": "100.0"}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "kind": "logic",
+      "contacts": [
+        {"kind": "NO", "col": 3, "tag": "BO_In_JS_Enable", "connect": 12}
+      ],
+      "coils": [
+        {"tag": "BO_SpeedOutputEnable", "col": 17}
+      ],
+      "functions": [
+        {
+          "instruction": "MUL_REAL",
+          "col": 10,
+          "row": 49,
+          "pins": [
+            {"pin": "IN", "tag": "BO_speed_temp2"},
+            {"pin": "IN1", "tag": "BO_ControlScaledWithInvert_REAL"}
+          ]
+        },
+        {
+          "instruction": "REAL_TO_INT",
+          "col": 15,
+          "row": 49,
+          "pins": [
+            {"pin": "Q", "tag": "BO_Speed_AnOutput"}
+          ]
+        }
+      ]
+    }
+  ]
+}
