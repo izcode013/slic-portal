@@ -31,3 +31,7 @@ portal_web/storage/framework/views/*
 !portal_web/storage/framework/sessions/.gitignore
 !portal_web/storage/framework/views/.gitignore
 .claude_tmp/
+
+# Customer/OEM program exports stay on the NAS, never in git
+plc_programs/samples/*.zip
+*.zip
