@@ -1,19 +1,19 @@
 # SLIC Portal / SLICBOT versions
 
 Each version has a folder here with a README (what changed, what to test, what is still open).
-The code itself is stored in git: every version is a tag (`v0.01`, `v0.2`, `v0.3`, ...).
+The code itself is stored in git: every version is a tag (`v0.01`, `v0.02`, `v0.03`, ...).
 
 | Version | Date | What it is |
 |---|---|---|
 | 0.01 | 2026-12-15 | Baseline before Claude took over the ladder back end |
-| 0.2  | 2026-12-23 | Battleship history, chat graph links, live ladder values, History page |
-| 0.3  | (next)     | In progress. Notes are filled in as work is done. |
+| 0.02 | 2026-12-23 | Battleship history, chat graph links, live ladder values, History page |
+| 0.03 | (next)     | In progress. Notes are filled in as work is done. |
 
 ## Go back to a version
 
 Look at an old version without changing anything:
 
-    git checkout v0.2
+    git checkout v0.02
 
 Come back to the newest work:
 

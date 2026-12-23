@@ -1,4 +1,4 @@
-# Version 0.3  (in progress)
+# Version 0.03  (in progress)
 
 ## Summary
 (fill in when the version is finished)

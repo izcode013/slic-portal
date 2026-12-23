@@ -1,4 +1,4 @@
-# Version 0.2  (2026-12-23)
+# Version 0.02  (2026-12-23)
 
 ## Summary
 Battleship (SLIC cloud) becomes the only live and history source. Technicians can ask SLICBOT about the last
