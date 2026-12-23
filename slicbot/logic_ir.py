@@ -10,13 +10,14 @@ from pathlib import Path
 from typing import Any
 
 IR_VERSION = 1
-IMPORTER_VERSION = "8"
+IMPORTER_VERSION = 21
 
 VENDORS = ("tia", "step7", "click", "proficy", "omron", "plcopen", "rockwell", "unknown")
 FORMATS = (
     "tia_openness_xml",
     "tia_project",
     "step7_project",
+    "step7_source",
     "click_project",
     "proficy_project",
     "omron_project",
@@ -70,6 +71,14 @@ def write(path: Path, ir: dict) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(ir, indent=2), encoding="utf-8")
     tmp.replace(path)
+    # Every import and refresh leaves an import report beside logic.json.
+    if path.name == "logic.json":
+        from slicbot import import_report
+
+        import_report.write_beside(path.parent, ir)
+        from slicbot import logic_pack
+
+        logic_pack.write_beside(path.parent, ir)
 
 
 def read(path: Path) -> dict | None:
@@ -252,6 +261,7 @@ def sheet_rungs(ir: dict, which: str, values: dict | None = None) -> list[dict] 
             rung["text"] = net.get("text") or net.get("title") or ""
             rung["elements"] = net.get("elements") or []
             rung["wires"] = net.get("wires") or []
+            rung["terminals"] = net.get("terminals") or []
             rung["grid"] = block.get("grid") or {}
             rung["layout_source"] = block.get("layout_source") or "exact"
             rung["grid_draw"] = True

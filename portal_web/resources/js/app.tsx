@@ -10,9 +10,16 @@ import { configureEcho } from '@laravel/echo-react';
 configureEcho({
     broadcaster: 'reverb',
     // Follow the address the page was opened on, so a colleague on the LAN
-    // gets live updates instead of trying their own localhost.
+    // gets live updates instead of trying their own localhost. Port/scheme
+    // still come from the Vite build (LAN launcher sets VITE_REVERB_*).
     ...(typeof window !== 'undefined'
-        ? { wsHost: window.location.hostname }
+        ? {
+              wsHost: window.location.hostname,
+              wsPort: Number(import.meta.env.VITE_REVERB_PORT) || 8080,
+              wssPort: Number(import.meta.env.VITE_REVERB_PORT) || 8080,
+              forceTLS: window.location.protocol === 'https:',
+              enabledTransports: ['ws', 'wss'],
+          }
         : {}),
 });
 

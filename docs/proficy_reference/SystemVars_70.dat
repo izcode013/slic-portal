@@ -1,0 +1,58 @@
+RefAddress = %S00001      ,Name = FST_SCN      ,Description = Set to 1 when the current sweep is the first sweep
+RefAddress = %S00003      ,Name = T_10MS       ,Description = 0.01 second timer contact
+RefAddress = %S00004      ,Name = T_100MS      ,Description = 0.1 second timer contact
+RefAddress = %S00005      ,Name = T_SEC        ,Description = 1.0 second timer contact
+RefAddress = %S00006      ,Name = T_MIN        ,Description = 1.0 minute timer contact
+RefAddress = %S00007      ,Name = ALW_ON       ,Description = Always ON
+RefAddress = %S00008      ,Name = ALW_OFF      ,Description = Always OFF
+RefAddress = %S00009      ,Name = SY_FULL      ,Description = Set when the PLC fault table fills up
+RefAddress = %S00010      ,Name = IO_FULL      ,Description = Set when the I/O fault table fills up
+RefAddress = %S00011      ,Name = OVR_PRE      ,Description = Set when an override exists in %I, %Q, %M or %G memory
+RefAddress = %S00012      ,Name = FRC_PRE      ,Description = Force exists on a Genius point
+RefAddress = %S00013      ,Name = PRG_CHK      ,Description = Set when background program check is active
+RefAddress = %S00014      ,Name = PLC_BAT      ,Description = Set to indicate a bad battery in a Release 4 or later CPU
+RefAddress = %S00121      ,Name = FST_EXE      ,Description = Set to 1 when current sweep is first time this block is called
+RefAddress = %SA0001      ,Name = PB_SUM       ,Description = Set when PLC checksum does not match app checksum
+RefAddress = %SA0002      ,Name = OV_SWP       ,Description = Set when PLC sweep time is longer than user specified sweep time
+RefAddress = %SA0003      ,Name = APL_FLT      ,Description = Set when an application fault occurs
+RefAddress = %SA0009      ,Name = CFG_MM       ,Description = Set when a config mismatch is detected during system powerup
+RefAddress = %SA0010      ,Name = HRD_CPU      ,Description = Set when the diagnostics detects a problem with the CPU hardware
+RefAddress = %SA0011      ,Name = LOW_BAT      ,Description = Set when a low battery fault occurs
+RefAddress = %SA0012      ,Name = LOS_RCK      ,Description = Set when an expansion rack stops communicating with the PLC CPU
+RefAddress = %SA0013      ,Name = LOS_IOC      ,Description = Set when a Bus Controller stops communicating with the PLC
+RefAddress = %SA0014      ,Name = LOS_IOM      ,Description = Set when an I/O module stops communicating with the PLC CPU
+RefAddress = %SA0015      ,Name = LOS_SIO      ,Description = Set when an option module stops communicating with the PLC CPU
+RefAddress = %SA0017      ,Name = ADD_RCK      ,Description = Set when an expansion rack is added to the system
+RefAddress = %SA0018      ,Name = ADD_IOC      ,Description = Set when a Bus Controller is added to a rack
+RefAddress = %SA0019      ,Name = ADD_IOM      ,Description = Set when an I/O module is added to a rack
+RefAddress = %SA0020      ,Name = ADD_SIO      ,Description = Set when an option module is added to a rack
+RefAddress = %SA0022      ,Name = IOC_FLT      ,Description = Set when Bus Controller reports bus, global mem, or IOC HW fault
+RefAddress = %SA0023      ,Name = IOM_FLT      ,Description = Set when an I/O module reports a circuit or module fault
+RefAddress = %SA0027      ,Name = HRD_SIO      ,Description = Set when a hardware failure is detected in an option module
+RefAddress = %SA0029      ,Name = SFT_IOC      ,Description = Software failure in the I/O Controller
+RefAddress = %SA0031      ,Name = SFT_SIO      ,Description = Set when an unrecoverable fault is detected in an option module
+RefAddress = %SA0032      ,Name = SBUS_ER      ,Description = Set when a bus error occurs on the VME bus backplane
+RefAddress = %SB0001      ,Name = WIND_ER      ,Description = Set when not enough time to start window in current sweep mode
+RefAddress = %SB0009      ,Name = NO_PROG      ,Description = Set when CPU powers up with mem preserved, but user prog missing
+RefAddress = %SB0010      ,Name = BAD_RAM      ,Description = Set when the CPU detects corrupted RAM memory at powerup
+RefAddress = %SB0011      ,Name = BAD_PWD      ,Description = Set when a password violation occurs
+RefAddress = %SB0012      ,Name = NUL_CFG      ,Description = Set when putting PLC in RUN mode, but no config data is present
+RefAddress = %SB0013      ,Name = SFT_CPU      ,Description = Set when the CPU detects an unrecoverable error in the software
+RefAddress = %SB0014      ,Name = STOR_ER      ,Description = Set when an error occurs during a programmer store operation
+RefAddress = %SB0016      ,Name = MAX_IOC      ,Description = Set when more than 32 IOCs are configured for the system
+RefAddress = %SB0017      ,Name = SBUS_FL      ,Description = Set when the PLC fails to gain access to the bus
+RefAddress = %SC0009      ,Name = ANY_FLT      ,Description = Set when any fault occurs
+RefAddress = %SC0010      ,Name = SY_FLT       ,Description = Set when fault occurs where an entry is put in the PLC fault tbl
+RefAddress = %SC0011      ,Name = IO_FLT       ,Description = Set when fault occurs where an entry is put in the I/O fault tbl
+RefAddress = %SC0012      ,Name = SY_PRES      ,Description = Set as long as there is at least one entry in the PLC fault tbl
+RefAddress = %SC0013      ,Name = IO_PRES      ,Description = Set as long as there is at least one entry in the I/O fault tbl
+RefAddress = %SC0014      ,Name = HRD_FLT      ,Description = Set when a hardware fault occurs
+RefAddress = %SC0015      ,Name = SFT_FLT      ,Description = Set when a software fault occurs
+RefAddress = %S00033      ,Name = PRI_UNT      ,Description = Set if the local unit is configured as the primary unit
+RefAddress = %S00034      ,Name = SEC_UNT      ,Description = Set if the local unit is configured as the secondary unit
+RefAddress = %S00035      ,Name = LOC_RDY      ,Description = Set if local unit is ready to become the active unit
+RefAddress = %S00036      ,Name = LOC_ACT      ,Description = Set if local unit is currently the active unit
+RefAddress = %S00037      ,Name = REM_RDY      ,Description = Set if remote unit is ready to become the active unit
+RefAddress = %S00038      ,Name = REM_ACT      ,Description = Set if remote unit is currently the active unit
+RefAddress = %S00039      ,Name = LOGICEQ      ,Description = Set if the logic is equal for both units in a redundant system 
+RefAddress = %SB0018      ,Name = RDN_MSG      ,Description = Set if a redundant informational message was logged

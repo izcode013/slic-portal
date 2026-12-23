@@ -1,0 +1,85 @@
+FUNCTION "Scale_Analog" : VOID
+TITLE =Scaling with / no  End
+// Erstellt am: 16.06.1999 
+// Geändert am:
+//
+// Toolkit: STEP7 V5.1+SP2+H1
+//
+//Y(t)=(Y2-Y1)*(X-X1): X2-X1}+ Y1
+//
+//Zusätzliche Bausteine werden benötigt:
+// keine
+// 
+// Aenderungen
+//================================================================================
+// Datum     |Name       | Beschreibung                                    |V x.x
+//           |           |                                                 |
+//           |           |                                                 |
+//           |           |                                                 | 
+//           |           |                                                 |
+//           |           |                                                 |
+NAME : SCALING
+VERSION : 1.0
+
+
+VAR_INPUT
+  XInput : REAL ;	
+  XLow : REAL ;	
+  XHigh : REAL ;	
+  YLow : REAL ;	
+  YHigh : REAL ;	
+  LIMIT : BOOL ;	
+END_VAR
+VAR_OUTPUT
+  YOutput : REAL ;	
+END_VAR
+VAR_TEMP
+  HELPFAKTOR1 : REAL ;	
+  HELPFAKTOR2 : REAL ;	
+END_VAR
+BEGIN
+NETWORK
+TITLE =
+
+      L     #XInput; 
+      L     #XLow; 
+      -R    ; 
+      T     #HELPFAKTOR1; // X-X1
+      L     #YHigh; 
+      L     #YLow; 
+      -R    ; //Y2-Y1
+      L     #HELPFAKTOR1; 
+      *R    ; //(Y2-Y1)*(X-X1)
+      T     #HELPFAKTOR1; 
+      L     #XHigh; 
+      L     #XLow; 
+      -R    ; 
+      L     #HELPFAKTOR1; 
+      TAK   ; 
+      /R    ; //(Y2-Y1)*(X-X1): X2-X1
+      L     #YLow; 
+      +R    ; //{(Y2-Y1)*(X-X1): X2-X1}+ Y1
+      T     #YOutput; 
+      AN    #LIMIT; // mit begrenzung
+      BEC   ; 
+      L     #YHigh; 
+      T     #HELPFAKTOR1; 
+      L     #YLow; 
+      T     #HELPFAKTOR2; 
+      >R    ; 
+      JC    OKAY; 
+      T     #HELPFAKTOR1; 
+      TAK   ; 
+      T     #HELPFAKTOR2; 
+OKAY: L     #YOutput; 
+      L     #HELPFAKTOR1; 
+      <=R   ; 
+      JC    MIN; 
+      T     #YOutput; 
+      BEU   ; 
+MIN:  L     #YOutput; 
+      L     #HELPFAKTOR2; 
+      >=R   ; 
+      BEC   ; 
+      T     #YOutput; 
+END_FUNCTION

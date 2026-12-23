@@ -46,6 +46,9 @@ class User extends Authenticatable implements PasskeyUser
     /** Roles that may open the technician notes saved with a plain answer. */
     public const TECH_NOTES_ROLES = ['Technician', 'Admin'];
 
+    /** Roles that may add, change or delete tag notes; everyone else only reads them. */
+    public const TAG_NOTE_ROLES = ['Admin'];
+
     /** Built-in profile icons. A chosen one is stored as icon:<id>. */
     public const ICONS = [
         'hardhat',
@@ -83,6 +86,11 @@ class User extends Authenticatable implements PasskeyUser
     public function canSeeTechNotes(): bool
     {
         return in_array($this->role, self::TECH_NOTES_ROLES, true);
+    }
+
+    public function canEditTagNotes(): bool
+    {
+        return in_array($this->role, self::TAG_NOTE_ROLES, true);
     }
 
     public function canUsePortal(): bool

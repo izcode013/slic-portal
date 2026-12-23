@@ -7,7 +7,7 @@ from pathlib import Path
 
 from slicbot import config, logic_ir
 
-IMPORTER_VERSION = "8"
+IMPORTER_VERSION = "13"
 from slicbot.importers.base import Detection, ImportResult
 from slicbot.refresh import TIA_EXPORT_EXE, _build_exporter
 

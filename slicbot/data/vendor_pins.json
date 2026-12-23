@@ -1,0 +1,1117 @@
+{
+ "note": "Pin names read from Proficy Machine Edition's instruction tables (gef/gf2/gf7/gfp/gfs instr.bin), kept only where at least 3 of 5 tables agree and the names are clean. Fallback for instructions pin_names.PIN_TABLE does not list; PIN_TABLE always wins. name -> [inputs, outputs].",
+ "pins": {
+  "ABS_DINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ABS_INT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ABS_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ABS_REAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ACOS": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ACOS_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ADD_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ADD_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ADD_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ADD_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "AND_WORD": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ARG_PRES": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ASIN": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ASIN_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "ATAN_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "BCD4_TO_UINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "BCD8_TO_DINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "BCD8_TO_REAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "BUS_RD_BYTE": [
+   [
+    "R",
+    "S",
+    "SS",
+    "RGN",
+    "OFF",
+    "ST"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "BUS_RD_DWORD": [
+   [
+    "R",
+    "S",
+    "SS",
+    "RGN",
+    "OFF",
+    "ST"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "BUS_RD_WORD": [
+   [
+    "R",
+    "S",
+    "SS",
+    "RGN",
+    "OFF",
+    "ST"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "BUS_TS_BYTE": [
+   [
+    "R",
+    "S",
+    "SS",
+    "RGN",
+    "OFF"
+   ],
+   [
+    "ST",
+    "Q"
+   ]
+  ],
+  "BUS_TS_WORD": [
+   [
+    "R",
+    "S",
+    "SS",
+    "RGN",
+    "OFF"
+   ],
+   [
+    "ST",
+    "Q"
+   ]
+  ],
+  "CMP_DATA": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "COMM_REQ": [
+   [
+    "IN",
+    "SYSID",
+    "TASK"
+   ],
+   [
+    "FT"
+   ]
+  ],
+  "COS": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "COS_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DATA_QUAL_BOOL": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DATA_QUAL_BYTE": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DATA_QUAL_DINT": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DATA_QUAL_DWORD": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DATA_QUAL_INT": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DATA_QUAL_REAL": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DATA_QUAL_UINT": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DATA_QUAL_WORD": [
+   [
+    "IN",
+    "CHK"
+   ],
+   [
+    "FLT"
+   ]
+  ],
+  "DEG_TO_RAD_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DINT_TO_BCD8": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DINT_TO_INT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DINT_TO_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DINT_TO_UINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DIV_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DIV_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DIV_MIXED": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DIV_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "DIV_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EQ_DINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EQ_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EQ_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EQ_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EQ_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EXP": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EXPT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EXPT_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "EXP_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GE_DINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GE_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GE_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GE_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GE_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GT_DINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GT_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GT_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GT_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "GT_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "INT_TO_DINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "INT_TO_UINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LE_DINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LE_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LE_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LE_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LE_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LN_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LOG": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LOG_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LREAL_TO_DINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LREAL_TO_REAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LT_DINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LT_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LT_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LT_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "LT_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MOD_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MOD_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MOVEN_INT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MOVEN_WORD": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MUL_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MUL_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MUL_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "MUL_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "NE_DINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "NE_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "NE_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "NE_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "NE_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "NOT_WORD": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "OR_WORD": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "RAD_TO_DEG_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "RANGE_DINT": [
+   [
+    "L1",
+    "L2",
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "RANGE_DWORD": [
+   [
+    "L1",
+    "L2",
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "RANGE_INT": [
+   [
+    "L1",
+    "L2",
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "RANGE_UINT": [
+   [
+    "L1",
+    "L2",
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "RANGE_WORD": [
+   [
+    "L1",
+    "L2",
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "REAL_TO_INT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "REAL_TO_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "REAL_TO_UINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SCALE_DINT": [
+   [
+    "IHI",
+    "ILO",
+    "OHI",
+    "OLO",
+    "IN"
+   ],
+   [
+    "OUT"
+   ]
+  ],
+  "SHIFTL_WORD": [
+   [
+    "IN",
+    "N",
+    "B1",
+    "B2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SHIFTR_WORD": [
+   [
+    "IN",
+    "N",
+    "B1",
+    "B2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SIN": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SIN_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SQRT_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SUB_INT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SUB_LREAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SUB_REAL": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "SUB_UINT": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "TAN": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "TAN_LREAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "TRUNC_INT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "UINT_TO_BCD4": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "UINT_TO_DINT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "UINT_TO_INT": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "UINT_TO_REAL": [
+   [
+    "IN"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "VME_TS_BYTE": [
+   [
+    "AM",
+    "ADR"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "VME_TS_WORD": [
+   [
+    "AM",
+    "ADR"
+   ],
+   [
+    "Q"
+   ]
+  ],
+  "XOR_WORD": [
+   [
+    "IN1",
+    "IN2"
+   ],
+   [
+    "Q"
+   ]
+  ]
+ }
+}

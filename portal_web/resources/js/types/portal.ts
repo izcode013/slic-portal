@@ -27,6 +27,8 @@ export type Plc = {
     firmware: string;
     location: string;
     online: boolean;
+    source?: string;
+    data_age_s?: number | null;
     latency_ms: number | null;
     checked_at: string | null;
     uptime_label: string;
@@ -89,7 +91,12 @@ export type KbDoc = {
     uploaded_at: string;
 };
 
-export type ChatStatus = 'pending' | 'answered' | 'no_ai' | 'error';
+export type ChatStatus =
+    | 'pending'
+    | 'answered'
+    | 'no_ai'
+    | 'error'
+    | 'cancelled';
 
 export type AnswerRole = 'Technician' | 'Driller' | 'Management';
 
@@ -121,9 +128,13 @@ export type ChatMessage = {
     response_mode: 'responsive' | 'non_responsive' | null;
     conversation_id: string | null;
     question: string;
+    has_image?: boolean;
+    image_url?: string | null;
     answer: string | null;
     tech_notes: string | null;
     status: ChatStatus;
+    /** Progress id while pending (asker only). */
+    request_id?: string | null;
     model: string | null;
     latency_ms: number | null;
     live_time: string | null;

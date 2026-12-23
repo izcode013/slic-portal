@@ -43,6 +43,10 @@ class Edge:
     a: str
     b: str
     kind: str = "wire"  # wire | branch
+    # Which cell of a function box each end touches: -1 = head (power in), k >= 0 = pin row k.
+    # None when the end is not a function box.
+    a_pin: int | None = None
+    b_pin: int | None = None
 
 
 @dataclass
@@ -52,6 +56,10 @@ class RungGraph:
     nodes: dict[str, Node] = field(default_factory=dict)
     edges: list[Edge] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
+    # Electrical nets: every terminal wired together. A terminal is
+    # (node id, side 'L'|'R', pin) with pin -1 = box head, k = pin row, None = not a box.
+    # sources = outputs ('R') and the rail, sinks = inputs ('L').
+    nets: list[dict] = field(default_factory=list)
 
     def neighbors(self, node_id: str) -> list[str]:
         out = []
@@ -91,9 +99,16 @@ def _footprint(elements: list[dict]) -> dict[tuple[int, int], dict]:
         row = int(element.get("row") or 0)
         col = int(element.get("col") or 0)
         width = max(1, int(element.get("width") or 1))
-        for c in range(col, col + width):
-            # Prefer the head cell; don't overwrite with a later element.
-            cells.setdefault((row, c), element)
+        box_cells = element.get("cells")
+        if box_cells:
+            # A function box: each real cell keeps its own connection bits.
+            for cell in box_cells:
+                cells.setdefault((int(cell["row"]), int(cell["col"])), {**cell, "_owner": element})
+            continue
+        height = max(1, int(element.get("height") or 1))
+        for r in range(row, row + height):
+            for c in range(col, col + width):
+                cells.setdefault((r, c), element)
     return cells
 
 
@@ -175,47 +190,102 @@ def build_rung_graph(network: dict, *, number: int | None = None) -> RungGraph:
 
     linked: set[tuple[str, str, str]] = set()
 
-    def add_edge(a: str, b: str, kind: str = "wire") -> None:
+    def add_edge(a: str, b: str, kind: str = "wire", a_pin: int | None = None, b_pin: int | None = None) -> None:
         if a == b:
             return
-        key = (tuple(sorted((a, b)))[0], tuple(sorted((a, b)))[1], kind)
+        key = (frozenset({(a, a_pin), (b, b_pin)}), kind)
         if key in linked:
             return
         linked.add(key)
-        graph.edges.append(Edge(a=a, b=b, kind=kind))
+        graph.edges.append(Edge(a=a, b=b, kind=kind, a_pin=a_pin, b_pin=b_pin))
+
+    def pin_of(nid: str, cell: tuple[int, int]) -> int | None:
+        node = graph.nodes.get(nid)
+        element = node.element if node else None
+        if not element or element.get("type") != "function":
+            return None
+        for rec in element.get("cells") or []:
+            if (int(rec["row"]), int(rec["col"])) == cell:
+                return -1 if rec.get("role") == "head" else int(rec.get("pin") or 1) - 1
+        return -1
 
     # Occupancy grid for BFS: every power footprint cell and every wire cell.
     occupied: dict[tuple[int, int], str] = {}
-    for element in power:
-        nid = id_of[id(element)]
-        row = int(element.get("row") or 0)
-        col = int(element.get("col") or 0)
-        width = max(1, int(element.get("width") or 1))
-        for c in range(col, col + width):
-            occupied.setdefault((row, c), nid)
+    cells_of: dict[str, list[tuple[int, int]]] = {}
+    for pos, rec in footprint.items():
+        owner = rec.get("_owner", rec)
+        nid = id_of.get(id(owner))
+        if nid:
+            occupied.setdefault(pos, nid)
+            cells_of.setdefault(nid, []).append(pos)
+    terminals = {(int(t["row"]), int(t["col"])): t for t in (network.get("terminals") or [])}
     for wire in wires:
         key = (int(wire["row"]), int(wire["col"]))
         occupied.setdefault(key, f"w{key[0]}_{key[1]}")
+
+    # Terminal union-find (nets).
+    term_parent: dict[tuple, tuple] = {}
+
+    def t_find(t: tuple) -> tuple:
+        term_parent.setdefault(t, t)
+        while term_parent[t] != t:
+            term_parent[t] = term_parent[term_parent[t]]
+            t = term_parent[t]
+        return t
+
+    def t_link(a: tuple, b: tuple) -> None:
+        ra, rb = t_find(a), t_find(b)
+        if ra != rb:
+            term_parent[rb] = ra
+
+    def term_for(nid: str, cell: tuple[int, int], face: int) -> tuple | None:
+        node = graph.nodes.get(nid)
+        element = node.element if node else None
+        if element is None:
+            return None
+        if element.get("type") == "function":
+            rec = next((r for r in (element.get("cells") or []) if (int(r["row"]), int(r["col"])) == cell), None)
+            pin = -1 if rec is None or rec.get("role") == "head" else int(rec.get("pin") or 1) - 1
+            if face == LINK_LEFT:
+                return (nid, "L", pin)
+            if face == LINK_RIGHT:
+                return (nid, "R", pin)
+            return (nid, "L", pin) if pin == -1 else None
+        mask = _mask(element)
+        if face == LINK_LEFT:
+            return (nid, "L", None)
+        if face == LINK_RIGHT:
+            return (nid, "R", None)
+        col = int(element.get("col") or 0)
+        if mask & LINK_RIGHT and not mask & LINK_LEFT and col > 1:
+            return (nid, "L", None)
+        return (nid, "R", None)
+
+    RAIL_T = ("RAIL", "R", None)
 
     # BFS through cells: from each power node, walk adjacent linked cells through
     # wires until another power node (or the rail) is reached.
     def reach_from(start_nid: str) -> None:
         start = graph.nodes[start_nid]
-        seeds = [
-            (start.row, c)
-            for c in range(start.col, start.col + start.width)
-        ]
+        seeds = cells_of.get(start_nid) or [(start.row, start.col)]
         seen_cells = set(seeds)
-        queue = list(seeds)
+        queue = [(r, c, (r, c), 0) for r, c in seeds]
         while queue:
-            row, col = queue.pop(0)
+            row, col, origin, first = queue.pop(0)
             here = _cell_record(row, col, footprint, wire_map)
             for bit, drow, dcol, opposite in _DIRS:
                 nr, nc = row + drow, col + dcol
                 if nc < 1:
                     if bit == LINK_LEFT or (_mask(here) & LINK_LEFT):
                         add_edge("RAIL", start_nid)
+                        hm = _mask(here)
+                        if hm & LINK_LEFT or not hm & (LINK_UP | LINK_DOWN):
+                            t = term_for(start_nid, origin, first or LINK_LEFT)
+                            if t:
+                                t_link(t, RAIL_T)
                     continue
+                if (nr, nc) in terminals and (nr, nc) not in occupied:
+                    continue  # wire ends at a variable or constant: not dangling
                 neighbour = _cell_record(nr, nc, footprint, wire_map)
                 if neighbour is None:
                     # Claimed link into empty space = dangling.
@@ -232,20 +302,76 @@ def build_rung_graph(network: dict, *, number: int | None = None) -> RungGraph:
                     continue
                 seen_cells.add((nr, nc))
                 target_nid = occupied.get((nr, nc))
-                if target_nid and not target_nid.startswith("w") and target_nid != start_nid:
-                    edge_kind = "branch" if drow != 0 else "wire"
-                    add_edge(start_nid, target_nid, edge_kind)
+                if target_nid == start_nid:
                     continue
-                queue.append((nr, nc))
+                step_bit = first or bit
+                if target_nid and not target_nid.startswith("w"):
+                    edge_kind = "branch" if drow != 0 else "wire"
+                    add_edge(start_nid, target_nid, edge_kind, pin_of(start_nid, origin), pin_of(target_nid, (nr, nc)))
+                    ta = term_for(start_nid, origin, step_bit)
+                    tb = term_for(target_nid, (nr, nc), opposite)
+                    if ta and tb:
+                        t_link(ta, tb)
+                    continue
+                queue.append((nr, nc, origin, step_bit))
 
     for element in power:
         reach_from(id_of[id(element)])
+
+    # An unconditional CALL (no connection bits) is fed straight from the rail.
+    for element in power:
+        if element.get("type") == "call" and not _mask(element):
+            add_edge("RAIL", id_of[id(element)])
+            t_link((id_of[id(element)], "L", None), RAIL_T)
 
     # Column-1 power with a left claim, or wires that feed it, also join the rail.
     for element in power:
         if int(element.get("col") or 0) == 1 and (_mask(element) & LINK_LEFT or True):
             # First logic column is beside the rail.
             add_edge("RAIL", id_of[id(element)])
+            t_link((id_of[id(element)], "L", -1 if element.get("type") == "function" else None), RAIL_T)
+
+    # A chain that starts further right than column 1 (calls laid out after a
+    # run of unconditional CALLs) has no left link and no left neighbour:
+    # it still starts at the rail.
+    for element in power:
+        col = int(element.get("col") or 0)
+        if col > 1 and not (_mask(element) & LINK_LEFT):
+            left = _cell_record(int(element.get("row") or 0), col - 1, footprint, wire_map)
+            if left is None and _mask(element) & LINK_RIGHT:
+                add_edge("RAIL", id_of[id(element)])
+                t_link((id_of[id(element)], "L", -1 if element.get("type") == "function" else None), RAIL_T)
+
+    # The same holds for a run of plain wires that starts right of column 1 with
+    # a right link only: it is fed from the rail and leads to the first element.
+    for (wrow, wcol), wire in sorted(wire_map.items()):
+        if wcol <= 1 or _mask(wire) & LINK_LEFT or not _mask(wire) & LINK_RIGHT:
+            continue
+        if _cell_record(wrow, wcol - 1, footprint, wire_map) is not None:
+            continue
+        col = wcol + 1
+        while True:
+            rec = _cell_record(wrow, col, footprint, wire_map)
+            owner = occupied.get((wrow, col), "")
+            if rec is None:
+                break
+            if owner and not owner.startswith("w"):
+                add_edge("RAIL", owner)
+                tt = term_for(owner, (wrow, col), LINK_LEFT)
+                if tt:
+                    t_link(tt, RAIL_T)
+                break
+            if not _mask(rec) & LINK_RIGHT:
+                break
+            col += 1
+
+    groups: dict[tuple, list[tuple]] = {}
+    for t in list(term_parent):
+        groups.setdefault(t_find(t), []).append(t)
+    for members in groups.values():
+        srcs = sorted({t for t in members if t[1] == "R"}, key=str)
+        snks = sorted({t for t in members if t[1] == "L"}, key=str)
+        graph.nets.append({"sources": srcs, "sinks": snks})
 
     # Reachability from the rail.
     seen = {"RAIL"}

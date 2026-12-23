@@ -36,6 +36,24 @@ class SlicApi
     }
 
     /**
+     * Read-only /health ping against the internal Python API.
+     * Used by the TEMPORARY dev-only Restart API poller.
+     */
+    public function health(): bool
+    {
+        try {
+            $response = Http::baseUrl(rtrim((string) config('services.slic.url'), '/'))
+                ->acceptJson()
+                ->timeout(2)
+                ->get('/health');
+
+            return $response->successful() && (bool) $response->json('ok', false);
+        } catch (ConnectionException|RuntimeException) {
+            return false;
+        }
+    }
+
+    /**
      * Rigs status (rigs + PLC ping results). The websocket poller refreshes the cache,
      * so pages normally read the last sweep instead of waiting for a new one.
      *
@@ -81,14 +99,52 @@ class SlicApi
         }
     }
 
-    /** @return array<string, mixed> */
-    public function plcProgramTags(string $plcId): array
+    /**
+     * Raw HTTP response for /plcs/{id}/program-tags — never decodes the JSON body
+     * (a large PLC can have ~60k tags / ~9 MB, which would exhaust PHP's 128 MB limit).
+     */
+    public function plcProgramTagsRaw(string $plcId, bool $live = false): Response
+    {
+        return $this->http(60)->get(
+            '/plcs/'.rawurlencode($plcId).'/program-tags',
+            $live ? ['live' => 1] : [],
+        );
+    }
+
+    /**
+     * @param  bool  $live  true adds live/value/extra on each tag and a `live` summary (slicbot_api ?live=1)
+     * @return array<string, mixed>
+     */
+    public function plcProgramTags(string $plcId, bool $live = false): array
     {
         try {
-            return $this->json($this->http(60)->get('/plcs/'.rawurlencode($plcId).'/program-tags'));
+            return $this->json($this->http(60)->get(
+                '/plcs/'.rawurlencode($plcId).'/program-tags',
+                $live ? ['live' => 1] : [],
+            ));
         } catch (ConnectionException|RuntimeException $e) {
             return ['plc_id' => $plcId, 'error' => $e->getMessage(), 'tags' => [], 'count' => 0];
         }
+    }
+
+    /**
+     * Logged values of chosen tags over a time range (read-only). Pass validated params only.
+     *
+     * @param  array{tags: string, from_ms: int, to_ms: int, step: string}  $params
+     */
+    public function plcHistory(string $plcId, array $params): Response
+    {
+        return $this->http(60)->get('/plcs/'.rawurlencode($plcId).'/history', $params);
+    }
+
+    /**
+     * The same history as a CSV file; tz is an IANA zone for the local-time column.
+     *
+     * @param  array{tags: string, from_ms: int, to_ms: int, step: string, tz: string}  $params
+     */
+    public function plcHistoryCsv(string $plcId, array $params): Response
+    {
+        return $this->http(90)->get('/plcs/'.rawurlencode($plcId).'/history.csv', $params);
     }
 
     public function plcProgramTagsCsv(string $plcId): Response
@@ -96,17 +152,75 @@ class SlicApi
         return $this->http(60)->get('/plcs/'.rawurlencode($plcId).'/program-tags.csv');
     }
 
+    /** Portal notes and units per tag address: { notes: { address: { note, units, updated_by, updated_at } } }. */
+    public function plcTagNotes(string $plcId): Response
+    {
+        return $this->http(15)->get('/plcs/'.rawurlencode($plcId).'/tag-notes');
+    }
+
+    /**
+     * Save one tag note; an empty note and empty units deletes it. Pass validated fields only.
+     *
+     * @param  array{address: string, note: string, units: string, user: string}  $body
+     */
+    public function savePlcTagNote(string $plcId, array $body): Response
+    {
+        return $this->http(15)->put('/plcs/'.rawurlencode($plcId).'/tag-notes', $body);
+    }
+
+    /** Symbol search and where-used for the PLC's active uploaded program (read-only). */
+    public function plcProgramSearch(string $plcId, string $query): Response
+    {
+        return $this->http(30)->get('/plcs/'.rawurlencode($plcId).'/program/search', [
+            'q' => $query,
+        ]);
+    }
+
+    /**
+     * Live contact/coil values for STEP 7 ladder (read-only).
+     *
+     * @param  int  $items  0 = values only; 1 = include describe rows (slower). Never pass other values.
+     */
+    public function plcLiveValues(string $plcId, int $items = 0): Response
+    {
+        $items = $items === 1 ? 1 : 0;
+
+        return $this->http($items === 1 ? 30 : 15)->get(
+            '/plcs/'.rawurlencode($plcId).'/live-values',
+            ['items' => $items],
+        );
+    }
+
     /** @return array<string, mixed> */
-    public function plcLadder(string $plcId, string $block, bool $dark, string $view = 'readable'): array
+    public function plcLadder(string $plcId, string $block, bool $dark): array
     {
         try {
             return $this->json($this->http(75)->get('/plcs/'.rawurlencode($plcId).'/ladder', [
                 'block' => $block,
                 'dark' => $dark ? 'true' : 'false',
-                'view' => $view !== '' ? $view : 'readable',
+                'view' => 'readable',
             ]));
         } catch (ConnectionException|RuntimeException $e) {
             return ['plc_id' => $plcId, 'error' => $e->getMessage()];
+        }
+    }
+
+    /**
+     * Active program import report (block list + summary). Returns null if no report exists.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function plcImportReport(string $plcId): ?array
+    {
+        try {
+            $response = $this->http(30)->get('/plcs/'.rawurlencode($plcId).'/import-report');
+            if ($response->status() === 404) {
+                return null;
+            }
+
+            return $this->json($response);
+        } catch (ConnectionException|RuntimeException) {
+            return null;
         }
     }
 
@@ -178,6 +292,19 @@ class SlicApi
         return $this->json($this->http(120)->post('/plcs/'.rawurlencode($plcId).'/program/refresh'));
     }
 
+    /**
+     * TEMPORARY: move all stored programs, tag list and tag notes for one PLC to a deleted folder.
+     *
+     * @return array<string, mixed>
+     */
+    public function deleteAllPrograms(string $plcId, string $username): array
+    {
+        return $this->write('POST', '/plcs/'.rawurlencode($plcId).'/programs/delete-all', [
+            'confirm' => 'DELETE ALL',
+            'user' => $username,
+        ], 'program');
+    }
+
     /** A PLC's stored program version as a zip. */
     public function programFile(string $plcId, string $versionId): Response
     {
@@ -219,7 +346,32 @@ class SlicApi
      */
     public function ask(array $payload): array
     {
-        return $this->json($this->http(180)->post('/chat/ask', $payload));
+        if (isset($payload['image_base64'])) {
+            $payload['image_base64'] = preg_replace('/^data:[^,]*,/', '', (string) $payload['image_base64']);
+            $mime = strtolower((string) ($payload['image_mime'] ?? ''));
+            $payload['image_mime'] = $mime === 'image/jpg' ? 'image/jpeg' : $mime;
+        }
+
+        // The API ends an AI call at 300 s; this must stay under AskSlicbot::$timeout (330 s).
+        return $this->json($this->http(320)->post('/chat/ask', $payload));
+    }
+
+    /**
+     * Progress steps for one question. Null when the API does not answer or answers badly,
+     * so the chat simply keeps showing "SlicBot is thinking…".
+     *
+     * @return array<string, mixed>|null
+     */
+    public function progress(string $requestId): ?array
+    {
+        try {
+            $response = $this->http(3)->get('/chat/progress/'.rawurlencode($requestId));
+        } catch (ConnectionException) {
+            return null;
+        }
+        $body = $response->successful() ? $response->json() : null;
+
+        return is_array($body) ? $body : null;
     }
 
     /**

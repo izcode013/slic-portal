@@ -1,0 +1,2259 @@
+;------------------------------------------------------------------
+; CPUDEF.DAT
+; 
+; This file defines CPU specific attributes.  Section names
+; preceded by an underscore provide default values for
+; CPU families.  The section [_DEFAULT] is the base default
+; definition.  The "DefaultDef" indicates the section from which
+; default values should be read.
+;
+; NOTE: This file also contains Hardware Configuration attributes
+; which will eventually be provided by the Hardware Configuration
+; component.  These attributes will be marked HWCONFIG, and should
+; be removed when the component is integrated.
+;------------------------------------------------------------------
+
+;
+;-----------------------------------------------------------------
+;
+;  The first section contains the default values
+;
+;-----------------------------------------------------------------
+;
+
+[_DEFAULT]
+;; the maximum size allowed for DSM Zip files
+MaxDsmZipSize = 0xFFFF
+;; the maximum number of I/O interrupts 
+MaxIoInterruptCount = 0
+;; the maximum number of blocks supported, including _MAIN - used by int HCpuDefinition::GetMaxFolderBlockCount()
+MaxFolderBlockCount = 65
+;; the maximum number of labels
+MaxLabelCount = 65535
+;; the maximum number of characters allowed in label names
+MaxLabelNameLength = 31
+;; the maximum number of comments allowed in the legacy binary
+MaxCommentCount = 0x1FFF
+;; the maximum size allowed for PDT logic and data files
+MaxPDTFileSize = 0x3FFF
+;; the maximum number of subroutines - used to set T/F in m_bSupportedTypeArray which is checked by BOOL HCpuDefinition::SupportsType()
+MaxSubroutineCount = 64
+;; the maximum number of timed interrupts
+MaxTimedInterruptCount = 1
+;; the maximum number of total interrupts (-1 means calculate by combining io and timed)
+MaxTotalInterruptCount = -1
+;; used to identify ISCP2 CPUs: #define SYNCHK_RELEASE_ISCP2 60
+Release = 90
+;;---
+;; SCID... items used for sweep control dialog 
+;;	9030 VP supports sweep, prog, comm
+SupportedSCIDs = 0,1,2
+;;	sweep item supports normal and constant modes
+SCID0Modes = 0,1
+;;	in normal mode (default), sweep value cannot be set
+SCID0Range = 0,0
+;;	sweep defaults to 100 if the value being displayed is not in the valid range
+SCID0DefaultValue = 100
+;;	sweep values from the PLC are 10 times larger than the magnitude we use
+SCID0DisplayMultiplier = .1
+;;	give a name to the constraints that will be set for sweep mode 1 (constant)
+SCID0Actions = 1:_CSM_
+;;	in constant sweep mode, turn on the ability to set sweep time in this range (ms)
+SCID0_CSM_Range = 5,200
+;;	prog timer supports limited and complete modes
+SCID1Modes = 0,2
+;;	prog timer value cannot be set
+SCID1Range = 0,0
+;;	in constant sweep mode, turn off ability to set prog timer mode
+SCID1_CSM_Modes = 3
+;;	comm timer supports limited and complete modes
+SCID2Modes = 0,2
+;;	comm timer value cannot be set
+SCID2Range = 0,0
+;;	in constant sweep mode, turn off ability to set comm timer mode
+SCID2_CSM_Modes = 3
+;;---
+;; limit to accumulator stack for instructrion checking
+StackSize = 8
+;; does the CPU support calls to interrupts?
+SupportsCallToInterrupt = 0
+;; used on Communications status dialog - is date / time supported?
+SupportsDateTime = 1
+;; are overrides supported?
+SupportsOverrides = 0
+;; are Word-for-word changes supported?
+SupportsWFW = 1
+;; is EGD configuration supported
+SupportsEgdConfig = 0
+;; is CPU compatible with DSM314
+SupportsMotionProg = 0
+;; is bumpless RMS of C blocks and programs supported?
+SupportsBumplessRMS_C = 0
+;; indicate source for system variables
+SystemVariableType = 30
+;; are timed interrupts really periodic subroutines selected by names like 1T0001.pdt?
+TimedIntSelectedByName = 1
+;; does this PLC support the LD language
+SupportsLD = 1
+;; does this PLC support the IL language
+SupportsIL = 1
+;; does this PLC support Motion and LocalLogic programs
+SupportsMLL = 0
+;; does this PLC support C blocks
+SupportsCBlocks = 0
+;; does this PLC support parameters for blocks
+SupportsParameters = 0
+;; which execution modes is the programmer allowed to set for this PLC (default: all but run disabled)
+AllowExecutionModes = 0,1,2
+;; Bool value to determine if the CPU supports hot standby redundancy
+SupportsHotStandbyRedundancy = 0
+;; minimum supported firmware revision
+MinimumFirmwareRevision = 0.00
+;; never allow store to this CPU - false by default
+NeverStoreToThisCPU = 0
+
+;
+;-----------------------------------------------------------------
+;
+;  This section contains the default values for each family of PLCs
+;
+;-----------------------------------------------------------------
+;
+
+
+[_SERIES2000]
+;; used for recursive definition
+DefaultDef = _DEFAULT
+;; the supported instruction groups
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,12,15,16,17,19
+;; BIN_PLC_ISCP2 =  0, BIN_PLC_ISCP3 =  1, BIN_PLC_SERIES_2000 = 2, BIN_PLC_9070 =  3,   
+PlcType = 2
+;;#define RACK_9030_SYSTEM	   1 #define RACK_VMAX_SYSTEM	   2 #define RACK_VMMICRO_SYSTEM	3 #define RACK_90MICRO_SYSTEM	4 #define RACK_9070_SYSTEM	   5         
+RackCode = 2
+;; used in options dialog for defulat HWC types
+RackString = VersaMax
+;; used to determine 9030 / 9070 / 2000
+Series = 20
+
+; override the default definitions
+MaxIoInterruptCount = 0
+MaxTimedInterruptCount = 16
+;;	in constant sweep mode, allow the sweep value to be set in this range (ms)
+SCID0_CSM_Range = 5,500
+SupportsCallToInterrupt = 1
+SupportsOverrides = 1
+TimedIntSelectedByName = 0
+;; the maximum number of total interrupts (-1 means calculate by combining io and timed)
+MaxTotalInterruptCount = 16
+StackSize = 9
+
+
+[_SERIES2000_NANOMICRO]
+DefaultDef = _SERIES2000
+InstructionGroup = 0,1,2,3,4,5,6,8,11,12,16,17,19
+PlcType = 2
+RackCode = 3
+RackString = VersaMax Nano/Micro
+Series = 20
+
+; overrides
+MaxTimedInterruptCount = 0
+SCID0_CSM_Range = 5,200
+MaxPDTFileSize = 0x47FF
+SupportsWFW = 0
+
+
+[_SERIES9030HIGH]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 
+PlcType = 1
+RackCode = 1
+RackString = Series 90-30
+Series = 30
+
+;overrides
+;;	in constant sweep mode, allow the sweep value to be set in this range (ms)
+SCID0_CSM_Range = 5,500
+SupportsOverrides = 1
+;; does this PLC support Motion and LocalLogic programs
+SupportsMLL = 1
+;; does this PLC support C blocks
+SupportsCBlocks = 1
+StackSize = 9
+
+
+[_SERIES9030LOW]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 
+PlcType = 0
+RackCode = 1
+;; no rack string because not supported as a default type by HWC
+Series = 30
+;; overrides
+MaxLabelCount = 256
+MaxTimedInterruptCount = 0
+
+
+[_SERIES9030_MICRO]
+DefaultDef = _SERIES9030LOW
+;; override default
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,16
+RackCode = 4
+RackString = Series 90 Micro
+;; basic overrides
+Release = 60
+MaxFolderBlockCount = 1
+MaxSubroutineCount = 1
+MaxTimedInterruptCount = 0
+SupportsWFW = 0
+TimedIntSelectedByName = 0
+;; does this PLC support the IL language
+SupportsIL = 0
+
+[_SERIES9070]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 
+PlcType = 3
+RackCode = 5
+RackString = Series 90-70
+Series = 70
+
+; overrides
+SystemVariableType = 70
+MaxDsmZipSize = 0x0
+MaxFolderBlockCount = 255
+MaxIoInterruptCount = 64
+MaxSubroutineCount = 255
+MaxTimedInterruptCount = 16
+SupportsCallToInterrupt = 1
+SupportsOverrides = 1
+TimedIntSelectedByName = 0
+SupportsEgdConfig = 1
+SupportsBumplessRMS_C = 1
+;;---
+;;	9070 uses sweep, prog, comm, background, watchdog (last two not on dialog at all)
+SupportedSCIDs = 0,1,2,3,4
+;;	sweep item can be in normal, constant,MicroCycle or constant window modes 
+SCID0Modes = 0,1,2,3
+;;	name constraints that will be set for the different sweep modes
+SCID0Actions = 0:_NM_, 1:_CSM_, 2:_MCSM_, 3:_CWSM_
+;;	in these sweep modes, allow the sweep value to be set in this range (ms)
+;;	constrain that the high end of the range is limited by the watchdog timer value
+SCID0_CSM_Range = 5,SCID4 2550
+SCID0_CWSM_Range = 3,SCID4 255
+;;	in normal, constant and constant window sweep modes allow only these sweep mode
+;;	(ie. disallow microcycle)
+SCID0_NM_Modes = 0,1,3
+SCID0_CSM_Modes = 0,1,3
+SCID0_CWSM_Modes = 0,1,3
+;;	in microcycle sweep mode do not the sweep mode to be selected.
+SCID0_MCSM_Modes = 2
+;;	9070 prog timer value can be set in this range (ms)
+SCID1Range = 5,255
+;;	all possible modes that prog timer might be in upon reading from plc
+SCID1Modes = 0,1,2
+;;	in normal sweep mode, can't set prog timer to constant
+SCID1_NM_Modes = 0,2
+;;	in constant window sweep mode, force prog timer mode to "constant"
+SCID1_CWSM_Modes = 1
+;;	in microcycle sweep mode, force the prog timer to N/A
+SCID1_MCSM_Modes = 3
+;;	in constant, microcycle and constant window sweep modes
+;;	the prog timer cannot be set
+SCID1_CSM_Range = 0,0
+SCID1_MCSM_Range = 0,0
+SCID1_CWSM_Range = 0,0
+;;	all possible modes that prog timer might be in upon reading from plc
+SCID2Modes = 0,1,2
+;;	in normal sweep mode, can't set prog timer to constant
+SCID2_NM_Modes = 0,2
+;;	in constant window sweep mode, force prog timer mode to "constant"
+SCID2_CWSM_Modes = 1
+;;	in microcycle sweep mode, force the comm timer mode to N/A
+SCID2_MCSM_Modes = 3
+;;	9070 comm timer value can be set in this range (ms)
+SCID2Range = 0,255
+;;	in constant window sweep mode, turn off ability to set comm timer mode
+SCID2_CWSM_Modes = 1
+;;	in constant, microcycle and constant window sweep modes
+;;	the comm timer cannot be set
+SCID2_CSM_Range = 0,0
+SCID2_MCSM_Range = 0,0
+SCID2_CWSM_Range = 0,0
+;;	background timer could read from plc as limited or constant
+SCID3Modes = 0,1
+;;	allow background timer to be set within these values (this won't be on dlg)
+SCID3Range = 0,255
+;;	in normal sweep mode, force background timer to "limited" mode
+SCID3_NM_Modes = 0
+;;	in constant sweep mode, background timer must be set to N/A
+SCID3_CSM_Modes = 3
+;;	in constant window sweep mode, force background timer mode to "constant"
+SCID3_CWSM_Modes = 1
+;;	in constant and constant window sweep mode, background timer value must set value 0
+SCID3_CSM_Range = 0,0
+SCID3_CWSM_Range = 0,0
+;;	we don't use the watchdog timer, but we need it to constrain other things
+SCID4DisplayMultiplier = 10
+;;---
+;; does this PLC support the IL language
+SupportsIL = 0
+;; does this PLC support C blocks
+SupportsCBlocks = 1
+;; does this PLC support parameters for blocks
+SupportsParameters = 1
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 0,1,2,3
+
+[_SERIES_RX3i]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+PlcType = 4
+RackCode = 8
+RackString = Pendulum
+Series = 90
+
+; overrides
+SystemVariableType = 90
+MaxDsmZipSize = 0x0
+MaxFolderBlockCount = 512
+MaxIoInterruptCount = 64
+MaxSubroutineCount = 511
+FwCheck_MaxFolderBlockCount = 768,F,99
+FwCheck_MaxSubroutineCount = 767,F,99
+MaxTimedInterruptCount = 16
+SupportsCallToInterrupt = 1
+SupportsOverrides = 1
+SupportsWFW = 1
+TimedIntSelectedByName = 0
+SupportsEgdConfig = 1
+SupportsBumplessRMS_C = 1
+SupportsMotionProg = 1
+
+;;---
+;;	Pendulum uses sweep, prog, comm, background, watchdog (last two not on dialog at all)
+SupportedSCIDs = 0,1,2,3,4
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Sweep Mode Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Note 
+;;	(1) Microcycle mode has been deprecated in Pendulum PLCs
+;;
+;;	(2) Sweep modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Normal		0				3
+;;			Constant	1				2
+;;			MicroCycle	2				-
+;;			Const Wind	3				4
+;;			N/A			4				-
+;;
+;;	(2) Window modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Limited		0				1
+;;			Constant	1				2
+;;			Complete	2				3
+;;			N/A			3				-
+;;
+
+;;	Sweep item can be in normal, constant, or constant window modes 
+SCID0Modes = 0,1,3
+;;	name constraints that will be set for the different sweep modes
+SCID0Actions = 0:_NM_, 1:_CSM_, 3:_CWSM_
+;;	in these sweep modes, allow the sweep value to be set in this range (ms)
+;;	constrain that the high end of the range is limited by the watchdog timer value
+SCID0_NM_Range = 0,0
+SCID0_CSM_Range = 5,SCID4 2550
+SCID0_CWSM_Range = 3,SCID4 255
+;;	in normal, constant and constant window sweep modes allow only these sweep mode
+SCID0_NM_Modes = 0,1,3
+SCID0_CSM_Modes = 0,1,3
+SCID0_CWSM_Modes = 0,1,3
+;;	For Pendulum PLCs the sweep time comes back in a posix_time_spec struct
+;;	so the value must be converted into milliseconds before it reaches the dialog
+SCID0DisplayMultiplier = 1.0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Programmer Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Controller Communication Window" (SCID1)
+;;
+;;	all possible modes that prog timer might be in upon reading from plc
+SCID1Modes = 0,2,3
+;;	in normal sweep mode, can't set prog timer to constant
+SCID1_NM_Modes = 0,2
+;;	Pendulum prog timer value can be set in this range (ms)
+SCID1_NM_Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID1_CSM_Modes = 3
+SCID1_CSM_Range = 0,0
+SCID1_CWSM_Modes = 3
+SCID1_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Communication Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Backplane Communication Window" (SCID2)
+;;
+;; All the possible modes the Communication Window timer could be in 
+SCID2Modes = 0,2,3
+;; The modes it could be in if the sweep mode is Normal (Limited or Complete)
+SCID2_NM_Modes = 0,2
+;;	Pendulum Comm timer value can be set in this range (ms)
+SCID2Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID2_CSM_Modes = 3
+SCID2_CSM_Range = 0,0
+SCID2_CWSM_Modes = 3
+SCID2_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Background Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID3)
+;;
+;;	The background timer must be limited
+SCID3Modes = 0
+;;	allow background timer to be set within these values (this won't be on dlg)
+SCID3Range = 0,255
+;;	in normal sweep mode, force background timer to "limited" mode
+SCID3_NM_Modes = 0
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID3_CSM_Modes = 3
+SCID3_CSM_Range = 0,0
+SCID3_CWSM_Modes = 3
+SCID3_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Watch Dog timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID4)
+;;
+;;	we don't use the watchdog timer, but we need it to constrain other things
+SCID4DisplayMultiplier = 10
+
+
+;;---
+;; does this PLC support the IL language
+SupportsIL = 0
+;; does this PLC support C blocks
+SupportsCBlocks = 1
+;; does this PLC support parameters for blocks
+SupportsParameters = 1
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 0,1,2,3
+
+[_SERIES_RX7i]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+PlcType = 4
+RackCode = 7
+RackString = Pendulum
+Series = 90
+
+; overrides
+SystemVariableType = 90
+MaxDsmZipSize = 0x0
+MaxFolderBlockCount = 512
+MaxIoInterruptCount = 64
+MaxSubroutineCount = 511
+MaxTimedInterruptCount = 16
+SupportsCallToInterrupt = 1
+SupportsOverrides = 1
+SupportsWFW = 1
+TimedIntSelectedByName = 0
+SupportsEgdConfig = 1
+SupportsBumplessRMS_C = 1
+
+;;---
+;;	Pendulum uses sweep, prog, comm, background, watchdog (last two not on dialog at all)
+SupportedSCIDs = 0,1,2,3,4
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Sweep Mode Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Note 
+;;	(1) Microcycle mode has been deprecated in Pendulum PLCs
+;;
+;;	(2) Sweep modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Normal		0				3
+;;			Constant	1				2
+;;			MicroCycle	2				-
+;;			Const Wind	3				4
+;;			N/A			4				-
+;;
+;;	(2) Window modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Limited		0				1
+;;			Constant	1				2
+;;			Complete	2				3
+;;			N/A			3				-
+;;
+
+;;	Sweep item can be in normal, constant, or constant window modes 
+SCID0Modes = 0,1,3
+;;	name constraints that will be set for the different sweep modes
+SCID0Actions = 0:_NM_, 1:_CSM_, 3:_CWSM_
+;;	in these sweep modes, allow the sweep value to be set in this range (ms)
+;;	constrain that the high end of the range is limited by the watchdog timer value
+SCID0_NM_Range = 0,0
+SCID0_CSM_Range = 5,SCID4 2550
+SCID0_CWSM_Range = 3,SCID4 255
+;;	in normal, constant and constant window sweep modes allow only these sweep mode
+SCID0_NM_Modes = 0,1,3
+SCID0_CSM_Modes = 0,1,3
+SCID0_CWSM_Modes = 0,1,3
+;;	For Pendulum PLCs the sweep time comes back in a posix_time_spec struct
+;;	so the value must be converted into milliseconds before it reaches the dialog
+SCID0DisplayMultiplier = 1.0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Programmer Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Controller Communication Window" (SCID1)
+;;
+;;	all possible modes that prog timer might be in upon reading from plc
+SCID1Modes = 0,2,3
+;;	in normal sweep mode, can't set prog timer to constant
+SCID1_NM_Modes = 0,2
+;;	Pendulum prog timer value can be set in this range (ms)
+SCID1_NM_Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID1_CSM_Modes = 3
+SCID1_CSM_Range = 0,0
+SCID1_CWSM_Modes = 3
+SCID1_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Communication Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Backplane Communication Window" (SCID2)
+;;
+;; All the possible modes the Communication Window timer could be in 
+SCID2Modes = 0,2,3
+;; The modes it could be in if the sweep mode is Normal (Limited or Complete)
+SCID2_NM_Modes = 0,2
+;;	Pendulum Comm timer value can be set in this range (ms)
+SCID2Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID2_CSM_Modes = 3
+SCID2_CSM_Range = 0,0
+SCID2_CWSM_Modes = 3
+SCID2_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Background Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID3)
+;;
+;;	The background timer must be limited
+SCID3Modes = 0
+;;	allow background timer to be set within these values (this won't be on dlg)
+SCID3Range = 0,255
+;;	in normal sweep mode, force background timer to "limited" mode
+SCID3_NM_Modes = 0
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID3_CSM_Modes = 3
+SCID3_CSM_Range = 0,0
+SCID3_CWSM_Modes = 3
+SCID3_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Watch Dog timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID4)
+;;
+;;	we don't use the watchdog timer, but we need it to constrain other things
+SCID4DisplayMultiplier = 10
+
+
+;;---
+;; does this PLC support the IL language
+SupportsIL = 0
+;; does this PLC support C blocks
+SupportsCBlocks = 1
+;; does this PLC support parameters for blocks
+SupportsParameters = 1
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 0,1,2,3
+
+[_SERIES_RXi]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+PlcType = 4
+RackCode = 8
+RackString = Pendulum
+Series = 90
+
+; overrides
+SystemVariableType = 90
+MaxDsmZipSize = 0x0
+MaxFolderBlockCount = 512
+MaxIoInterruptCount = 0
+MaxSubroutineCount = 511
+MaxTimedInterruptCount = 16
+SupportsCallToInterrupt = 1
+SupportsOverrides = 1
+SupportsWFW = 1
+TimedIntSelectedByName = 0
+SupportsEgdConfig = 1
+SupportsBumplessRMS_C = 1
+SupportsMotionProg = 1
+
+;;---
+;;	Pendulum uses sweep, prog, comm, background, watchdog (last two not on dialog at all)
+SupportedSCIDs = 0,1,2,3,4
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Sweep Mode Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Note 
+;;	(1) Microcycle mode has been deprecated in Pendulum PLCs
+;;
+;;	(2) Sweep modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Normal		0				3
+;;			Constant	1				2
+;;			MicroCycle	2				-
+;;			Const Wind	3				4
+;;			N/A			4				-
+;;
+;;	(2) Window modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Limited		0				1
+;;			Constant	1				2
+;;			Complete	2				3
+;;			N/A			3				-
+;;
+
+;;	Sweep item can be in normal, constant, or constant window modes 
+SCID0Modes = 0,1,3
+;;	name constraints that will be set for the different sweep modes
+SCID0Actions = 0:_NM_, 1:_CSM_, 3:_CWSM_
+;;	in these sweep modes, allow the sweep value to be set in this range (ms)
+;;	constrain that the high end of the range is limited by the watchdog timer value
+SCID0_NM_Range = 0,0
+SCID0_CSM_Range = 5,SCID4 2550
+SCID0_CWSM_Range = 3,SCID4 255
+;;	in normal, constant and constant window sweep modes allow only these sweep mode
+SCID0_NM_Modes = 0,1,3
+SCID0_CSM_Modes = 0,1,3
+SCID0_CWSM_Modes = 0,1,3
+;;	For Pendulum PLCs the sweep time comes back in a posix_time_spec struct
+;;	so the value must be converted into milliseconds before it reaches the dialog
+SCID0DisplayMultiplier = 1.0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Programmer Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Controller Communication Window" (SCID1)
+;;
+;;	all possible modes that prog timer might be in upon reading from plc
+SCID1Modes = 0,2,3
+;;	in normal sweep mode, can't set prog timer to constant
+SCID1_NM_Modes = 0,2
+;;	Pendulum prog timer value can be set in this range (ms)
+SCID1_NM_Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID1_CSM_Modes = 3
+SCID1_CSM_Range = 0,0
+SCID1_CWSM_Modes = 3
+SCID1_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Communication Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Backplane Communication Window" (SCID2)
+;;
+;; All the possible modes the Communication Window timer could be in 
+SCID2Modes = 0,2,3
+;; The modes it could be in if the sweep mode is Normal (Limited or Complete)
+SCID2_NM_Modes = 0,2
+;;	Pendulum Comm timer value can be set in this range (ms)
+SCID2Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID2_CSM_Modes = 3
+SCID2_CSM_Range = 0,0
+SCID2_CWSM_Modes = 3
+SCID2_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Background Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID3)
+;;
+;;	The background timer must be limited
+SCID3Modes = 0
+;;	allow background timer to be set within these values (this won't be on dlg)
+SCID3Range = 0,255
+;;	in normal sweep mode, force background timer to "limited" mode
+SCID3_NM_Modes = 0
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID3_CSM_Modes = 3
+SCID3_CSM_Range = 0,0
+SCID3_CWSM_Modes = 3
+SCID3_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Watch Dog timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID4)
+;;
+;;	we don't use the watchdog timer, but we need it to constrain other things
+SCID4DisplayMultiplier = 10
+
+
+;;---
+;; does this PLC support the IL language
+SupportsIL = 0
+;; does this PLC support C blocks
+SupportsCBlocks = 1
+;; does this PLC support parameters for blocks
+SupportsParameters = 1
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 0,1,2,3
+
+
+[_SERIES_RACKLESS_RX3i]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+PlcType = 4
+RackCode = 14
+RackString = Pendulum
+Series = 90
+
+; overrides
+SystemVariableType = 90
+MaxDsmZipSize = 0x0
+MaxFolderBlockCount = 512
+MaxIoInterruptCount = 64
+MaxSubroutineCount = 511
+FwCheck_MaxFolderBlockCount = 768,F,99
+FwCheck_MaxSubroutineCount = 767,F,99
+MaxTimedInterruptCount = 16
+SupportsCallToInterrupt = 1
+SupportsOverrides = 1
+SupportsWFW = 1
+TimedIntSelectedByName = 0
+SupportsEgdConfig = 1
+SupportsBumplessRMS_C = 1
+SupportsMotionProg = 0
+
+;;---
+;;	Pendulum uses sweep, prog, comm, background, watchdog (last two not on dialog at all)
+SupportedSCIDs = 0,1,2,3,4
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Sweep Mode Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Note 
+;;	(1) Microcycle mode has been deprecated in Pendulum PLCs
+;;
+;;	(2) Sweep modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Normal		0				3
+;;			Constant	1				2
+;;			MicroCycle	2				-
+;;			Const Wind	3				4
+;;			N/A			4				-
+;;
+;;	(2) Window modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Limited		0				1
+;;			Constant	1				2
+;;			Complete	2				3
+;;			N/A			3				-
+;;
+
+;;	Sweep item can be in normal, constant, or constant window modes 
+SCID0Modes = 0,1,3
+;;	name constraints that will be set for the different sweep modes
+SCID0Actions = 0:_NM_, 1:_CSM_, 3:_CWSM_
+;;	in these sweep modes, allow the sweep value to be set in this range (ms)
+;;	constrain that the high end of the range is limited by the watchdog timer value
+SCID0_NM_Range = 0,0
+SCID0_CSM_Range = 5,SCID4 2550
+SCID0_CWSM_Range = 3,SCID4 255
+;;	in normal, constant and constant window sweep modes allow only these sweep mode
+SCID0_NM_Modes = 0,1,3
+SCID0_CSM_Modes = 0,1,3
+SCID0_CWSM_Modes = 0,1,3
+;;	For Pendulum PLCs the sweep time comes back in a posix_time_spec struct
+;;	so the value must be converted into milliseconds before it reaches the dialog
+SCID0DisplayMultiplier = 1.0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Programmer Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Controller Communication Window" (SCID1)
+;;
+;;	all possible modes that prog timer might be in upon reading from plc
+SCID1Modes = 0,2,3
+;;	in normal sweep mode, can't set prog timer to constant
+SCID1_NM_Modes = 0,2
+;;	Pendulum prog timer value can be set in this range (ms)
+SCID1_NM_Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID1_CSM_Modes = 3
+SCID1_CSM_Range = 0,0
+SCID1_CWSM_Modes = 3
+SCID1_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Communication Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Backplane Communication Window" (SCID2)
+;;
+;; All the possible modes the Communication Window timer could be in 
+SCID2Modes = 0,2,3
+;; The modes it could be in if the sweep mode is Normal (Limited or Complete)
+SCID2_NM_Modes = 0,2
+;;	Pendulum Comm timer value can be set in this range (ms)
+SCID2Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID2_CSM_Modes = 3
+SCID2_CSM_Range = 0,0
+SCID2_CWSM_Modes = 3
+SCID2_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Background Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID3)
+;;
+;;	The background timer must be limited
+SCID3Modes = 0
+;;	allow background timer to be set within these values (this won't be on dlg)
+SCID3Range = 0,255
+;;	in normal sweep mode, force background timer to "limited" mode
+SCID3_NM_Modes = 0
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID3_CSM_Modes = 3
+SCID3_CSM_Range = 0,0
+SCID3_CWSM_Modes = 3
+SCID3_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Watch Dog timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID4)
+;;
+;;	we don't use the watchdog timer, but we need it to constrain other things
+SCID4DisplayMultiplier = 10
+
+
+;;---
+;; does this PLC support the IL language
+SupportsIL = 0
+;; does this PLC support C blocks
+SupportsCBlocks = 1
+;; does this PLC support parameters for blocks
+SupportsParameters = 1
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 0,1,2,3
+
+[_SERIES_RACKLESS_RX3i_RsTi]
+DefaultDef = _DEFAULT
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+PlcType = 4
+RackCode = 15
+RackString = Pendulum
+Series = 90
+
+; overrides
+SystemVariableType = 90
+MaxDsmZipSize = 0x0
+MaxFolderBlockCount = 512
+MaxIoInterruptCount = 64
+MaxSubroutineCount = 511
+MaxTimedInterruptCount = 0
+SupportsCallToInterrupt = 1
+SupportsOverrides = 1
+SupportsWFW = 1
+TimedIntSelectedByName = 0
+SupportsEgdConfig = 1
+SupportsBumplessRMS_C = 1
+SupportsMotionProg = 0
+
+;;---
+;;	Pendulum uses sweep, prog, comm, background, watchdog (last two not on dialog at all)
+SupportedSCIDs = 0,1,2,3,4
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Sweep Mode Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Note 
+;;	(1) Microcycle mode has been deprecated in Pendulum PLCs
+;;
+;;	(2) Sweep modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Normal		0				3
+;;			Constant	1				2
+;;			MicroCycle	2				-
+;;			Const Wind	3				4
+;;			N/A			4				-
+;;
+;;	(2) Window modes:
+;;			Mode		Tc (in Code)	On Pendulum
+;;			----		------------	-----------
+;;			Limited		0				1
+;;			Constant	1				2
+;;			Complete	2				3
+;;			N/A			3				-
+;;
+
+;;	Sweep item can be in normal, constant, or constant window modes 
+SCID0Modes = 0,1,3
+;;	name constraints that will be set for the different sweep modes
+SCID0Actions = 0:_NM_, 1:_CSM_, 3:_CWSM_
+;;	in these sweep modes, allow the sweep value to be set in this range (ms)
+;;	constrain that the high end of the range is limited by the watchdog timer value
+SCID0_NM_Range = 0,0
+SCID0_CSM_Range = 5,SCID4 2550
+SCID0_CWSM_Range = 3,SCID4 255
+;;	in normal, constant and constant window sweep modes allow only these sweep mode
+SCID0_NM_Modes = 0,1,3
+SCID0_CSM_Modes = 0,1,3
+SCID0_CWSM_Modes = 0,1,3
+;;	For Pendulum PLCs the sweep time comes back in a posix_time_spec struct
+;;	so the value must be converted into milliseconds before it reaches the dialog
+SCID0DisplayMultiplier = 1.0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Programmer Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Controller Communication Window" (SCID1)
+;;
+;;	all possible modes that prog timer might be in upon reading from plc
+SCID1Modes = 0,2,3
+;;	in normal sweep mode, can't set prog timer to constant
+SCID1_NM_Modes = 0,2
+;;	Pendulum prog timer value can be set in this range (ms)
+SCID1_NM_Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID1_CSM_Modes = 3
+SCID1_CSM_Range = 0,0
+SCID1_CWSM_Modes = 3
+SCID1_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Communication Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; On the dialog appears as "Backplane Communication Window" (SCID2)
+;;
+;; All the possible modes the Communication Window timer could be in 
+SCID2Modes = 0,2,3
+;; The modes it could be in if the sweep mode is Normal (Limited or Complete)
+SCID2_NM_Modes = 0,2
+;;	Pendulum Comm timer value can be set in this range (ms)
+SCID2Range = 0,255
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID2_CSM_Modes = 3
+SCID2_CSM_Range = 0,0
+SCID2_CWSM_Modes = 3
+SCID2_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Background Timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID3)
+;;
+;;	The background timer must be limited
+SCID3Modes = 0
+;;	allow background timer to be set within these values (this won't be on dlg)
+SCID3Range = 0,255
+;;	in normal sweep mode, force background timer to "limited" mode
+SCID3_NM_Modes = 0
+;;	Can't be set if in "Constant" or "Constant Window" modes
+SCID3_CSM_Modes = 3
+SCID3_CSM_Range = 0,0
+SCID3_CWSM_Modes = 3
+SCID3_CWSM_Range = 0,0
+
+;;;;;;;;;;;;;;;;;;;;;;;;;; Watch Dog timer ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; 
+;; Does not appear on the dialog (SCID4)
+;;
+;;	we don't use the watchdog timer, but we need it to constrain other things
+SCID4DisplayMultiplier = 10
+
+
+;;---
+;; does this PLC support the IL language
+SupportsIL = 0
+;; does this PLC support C blocks
+SupportsCBlocks = 1
+;; does this PLC support parameters for blocks
+SupportsParameters = 1
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 0,1,2,3
+
+
+
+;
+;-----------------------------------------------------------
+;
+;  Below are the individual CPU definitions
+;
+;-----------------------------------------------------------
+;
+
+;
+;++++++++++++++
+; VersaMax CPUs
+;++++++++++++++
+;
+
+[IC200CPU001]
+DefaultDef = _SERIES2000
+MajorType = 17
+MinorType = 1
+MinimumFirmwareRevision = 1.00
+
+
+[IC200CPU002]
+DefaultDef = _SERIES2000
+MajorType = 17
+MinorType = 4
+MinimumFirmwareRevision = 1.50
+
+
+[IC200CPU005]
+DefaultDef = _SERIES2000
+MajorType = 17
+MinorType = 2
+MinimumFirmwareRevision = 2.00
+
+
+[IC200CPUE05]
+DefaultDef = _SERIES2000
+MajorType = 17
+MinorType = 3
+MinimumFirmwareRevision = 2.00
+
+; overrides
+SupportsEgdConfig = 1
+
+
+;
+;++++++++++++++
+; VersaMax NIUs
+;++++++++++++++
+;
+
+
+[IC200GBI001]
+DefaultDef = _SERIES2000
+MajorType = 3
+MinorType = 1
+MinimumFirmwareRevision = 2.00
+
+[IC200PBI001]
+DefaultDef = _SERIES2000
+MajorType = 3
+MinorType = 2
+MinimumFirmwareRevision = 2.01
+
+[IC200EBI001]
+DefaultDef = _SERIES2000
+MajorType = 3
+MinorType = 4
+MinimumFirmwareRevision = 0.00
+
+
+
+;
+;+++++++++++++++++++++
+;9030 & Series 90 CPUs
+;+++++++++++++++++++++
+;
+
+[IC693CPU311]
+DefaultDef = _SERIES9030LOW
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,16
+Release = 60
+;
+MajorType = 16
+MinorType = 30
+SupportsDateTime = 0
+MinimumFirmwareRevision = 4.40
+
+[IC693CPU313]
+DefaultDef = _SERIES9030LOW
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,16
+Release = 60
+;
+MajorType = 16
+MinorType = 33
+SupportsDateTime = 0
+MinimumFirmwareRevision = 4.40
+
+[IC693CPU321]
+DefaultDef = _SERIES9030LOW
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,16
+Release = 60
+;
+MajorType = 16
+MinorType = 32
+SupportsDateTime = 0
+MinimumFirmwareRevision = 4.40
+
+[IC693CPU323]
+DefaultDef = _SERIES9030LOW
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,16
+Release = 60
+;
+MajorType = 16
+MinorType = 34
+SupportsDateTime = 0
+MinimumFirmwareRevision = 4.40
+
+[IC693CPU331]
+DefaultDef = _SERIES9030LOW
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,16
+Release = 60
+;
+MajorType = 16
+MinorType = 35
+SupportsOverrides = 1
+MinimumFirmwareRevision = 4.50
+
+[IC693CPU340]
+DefaultDef = _SERIES9030LOW
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,16
+Release = 60
+;
+MajorType = 16
+MinorType = 38
+SupportsOverrides = 1
+MinimumFirmwareRevision = 7.0
+MaxTimedInterruptCount = 1
+
+[IC693CPU341]
+DefaultDef = _SERIES9030LOW
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,16
+Release = 60
+;
+MajorType = 16
+MinorType = 36
+SupportsOverrides = 1
+MinimumFirmwareRevision = 4.50
+MaxTimedInterruptCount = 1
+
+[IC693CPU350]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 16
+MinorType = 44
+MinimumFirmwareRevision = 8.01
+SupportsMotionProg = 1
+
+[IC693CPU351]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,18
+Release = 90
+;; does this PLC support Motion and LocalLogic programs
+SupportsMLL = 0
+;
+MajorType = 16
+MinorType = 37
+MinimumFirmwareRevision = 6.04
+MinimumFirmwareRevisionForVSL = 9.10
+
+[IC693CPU352]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 16
+MinorType = 39
+MinimumFirmwareRevision = 9.01
+MinimumFirmwareRevisionForVSL = 9.10
+SupportsMotionProg = 1
+
+[IC693CPU360]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 16
+MinorType = 40
+MinimumFirmwareRevision = 9.01
+MinimumFirmwareRevisionForVSL = 9.10
+SupportsMotionProg = 1
+
+[IC693CPU363]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 16
+MinorType = 41
+MinimumFirmwareRevision = 9.01
+MinimumFirmwareRevisionForVSL = 9.10
+SupportsMotionProg = 1
+
+[IC693CPU364]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 16
+MinorType = 42
+MinimumFirmwareRevision = 9.01
+MinimumFirmwareRevisionForVSL = 9.10
+SupportsMotionProg = 1
+SupportsEgdConfig = 1
+
+[IC693CPU366]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 16
+MinorType = 47
+MinimumFirmwareRevision = 9.01
+MinimumFirmwareRevisionForVSL = 9.10
+SupportsMotionProg = 1
+
+[IC693CPU367]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 16
+MinorType = 48
+MinimumFirmwareRevision = 9.01
+MinimumFirmwareRevisionForVSL = 9.10
+SupportsMotionProg = 1
+
+[IC693CPU370]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 23
+MinorType = 46
+MinimumFirmwareRevision = 12.10
+MinimumFirmwareRevisionForVSL = 12.10
+SupportsMotionProg = 1
+SupportsEgdConfig = 1
+
+[IC693CPU372]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 23
+MinorType = 49
+MinimumFirmwareRevision = 12.10
+MinimumFirmwareRevisionForVSL = 12.10
+SupportsMotionProg = 1
+SupportsEgdConfig = 1
+
+[IC693CPU374]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 23
+MinorType = 45
+MinimumFirmwareRevision = 11.00
+MinimumFirmwareRevisionForVSL = 11.00
+SupportsMotionProg = 1
+SupportsEgdConfig = 1
+
+
+;
+;+++++++++++++++++
+; Series 9030 NIU
+;+++++++++++++++++
+;
+
+[IC693NIU004]
+DefaultDef = _SERIES9030HIGH
+InstructionGroup = 0,1,2,3,4,5,6,7,8,10,11,12,13,16,17,18
+Release = 100
+;
+MajorType = 25
+MinorType = 1
+MinimumFirmwareRevision = 11.00
+MinimumFirmwareRevisionForVSL = 11.00
+SupportsMotionProg = 1
+SupportsEgdConfig = 1
+
+
+;
+;+++++++++++++++++++++++++
+; Series 90
+;+++++++++++++++++++++++++
+;
+
+[IC693UDR005]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 5
+MinimumFirmwareRevision = 3.10
+
+[IC693UDR010]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 5
+MinimumFirmwareRevision = 3.10
+
+[IC693UDR005/010]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 5
+MinimumFirmwareRevision = 3.10
+
+[IC693UDR001]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 1
+MinimumFirmwareRevision = 3.10
+
+[IC693UDR002]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 1
+MinimumFirmwareRevision = 3.10
+
+[IC693UDR001/002]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 1
+MinimumFirmwareRevision = 3.10
+
+[IC693UAA003]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 2
+MinimumFirmwareRevision = 3.10
+
+[IC693UAL006]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 8
+MinimumFirmwareRevision = 3.10
+
+[IC693UAA007]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 6
+MinimumFirmwareRevision = 3.10
+
+[IC693UDD104]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 3
+MinimumFirmwareRevision = 3.10
+
+[IC693UDD110]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 5
+MinimumFirmwareRevision = 3.10
+
+[IC693UDD120]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 5
+MinimumFirmwareRevision = 3.10
+
+[IC693UDD110/120]
+DefaultDef = _SERIES9030_MICRO
+MajorType = 16
+MinorType = 5
+MinimumFirmwareRevision = 3.10
+
+
+
+;
+;++++++++++++++++++++++++++
+;VersaMax Nano & Micro CPUs
+;++++++++++++++++++++++++++
+;
+
+
+[IC200UDD110]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 226
+MinimumFirmwareRevision = 1.0
+
+[IC200UDD110/120/212]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 226
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR064/164]
+DefaultDef = _SERIES2000_NANOMICRO
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,12,15,16,17,19,21,23
+MajorType = 9
+MinorType = 161
+MinimumFirmwareRevision = 1.0
+SupportsWFW = 1
+
+[IC200UDD020/220]
+DefaultDef = _SERIES2000_NANOMICRO
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,12,15,16,17,19,21,22,23
+MajorType = 9
+MinorType = 66
+MinimumFirmwareRevision = 3.8
+SupportsWFW = 1
+
+[IC200UDR020/120]
+DefaultDef = _SERIES2000_NANOMICRO
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,12,15,16,17,19,21,23
+MajorType = 9
+MinorType = 65
+MinimumFirmwareRevision = 3.8
+SupportsWFW = 1
+
+[IC200UDD040/240]
+DefaultDef = _SERIES2000_NANOMICRO
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,12,15,16,17,19,21,22,23
+MajorType = 9
+MinorType = 130
+MinimumFirmwareRevision = 3.8
+SupportsWFW = 1
+
+[IC200UDR040/140/440]
+DefaultDef = _SERIES2000_NANOMICRO
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,12,15,16,17,19,21,23
+MajorType = 9
+MinorType = 129
+MinimumFirmwareRevision = 3.8
+SupportsWFW = 1
+
+[IC200UDD064/164]
+DefaultDef = _SERIES2000_NANOMICRO
+InstructionGroup = 0,1,2,3,4,5,6,8,10,11,12,15,16,17,19,21,22,23
+MajorType = 9
+MinorType = 162
+MinimumFirmwareRevision = 1.0
+SupportsWFW = 1
+
+[IC200UAL006]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 97
+MinimumFirmwareRevision = 1.0
+
+[IC200UAL004/005/006]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 97
+MinimumFirmwareRevision = 1.0
+
+[IC200UDD104]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 34
+SupportsDateTime = 0
+MinimumFirmwareRevision = 1.0
+
+[IC200UDD104/112]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 34
+SupportsDateTime = 0
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR005]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 225
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR010]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 225
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR005/010]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 225
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR005/006/010]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 225
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR005/006/010/228]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 225
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR001]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 33
+SupportsDateTime = 0
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR002]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 33
+SupportsDateTime = 0
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR001/002]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 33
+MinimumFirmwareRevision = 1.0
+
+[IC200UDR001/002/003]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 33
+MinimumFirmwareRevision = 1.0
+
+[IC200UAA003]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 35
+SupportsDateTime = 0
+MinimumFirmwareRevision = 1.0
+
+[IC200UAA007]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 227
+MinimumFirmwareRevision = 1.0
+
+[IC200NDD101]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 2
+SupportsDateTime = 0
+;
+MaxFolderBlockCount = 9
+MaxPDTFileSize = 0x3FFF
+MaxSubroutineCount = 8
+MinimumFirmwareRevision = 1.0
+
+[IC200NDD010/101]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 2
+SupportsDateTime = 0
+;
+MaxFolderBlockCount = 9
+MaxPDTFileSize = 0x3FFF
+MaxSubroutineCount = 8
+MinimumFirmwareRevision = 1.0
+
+[IC200NDR001]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 1
+SupportsDateTime = 0
+;
+MaxFolderBlockCount = 9
+MaxPDTFileSize = 0x3FFF
+MaxSubroutineCount = 8
+MinimumFirmwareRevision = 1.0
+
+[IC200NDR001/010]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 1
+SupportsDateTime = 0
+;
+MaxFolderBlockCount = 9
+MaxPDTFileSize = 0x3FFF
+MaxSubroutineCount = 8
+MinimumFirmwareRevision = 1.0
+
+[IC200NDD101/R001]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 1
+;
+MaxFolderBlockCount = 9
+MaxPDTFileSize = 0x3FFF
+MaxSubroutineCount = 8
+MinimumFirmwareRevision = 1.0
+
+[IC200NAL110/211]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 1
+MinimumFirmwareRevision = 2.0
+MaxPDTFileSize = 0x3FFF
+MaxFolderBlockCount = 9
+MaxSubroutineCount = 8
+
+[IC200NAR010]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 1
+MinimumFirmwareRevision = 1.0
+MaxPDTFileSize = 0x3FFF
+MaxFolderBlockCount = 9
+MaxSubroutineCount = 8
+
+[IC200NAA010]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 3
+MinimumFirmwareRevision = 2.0
+MaxPDTFileSize = 0x3FFF
+MaxFolderBlockCount = 9
+MaxSubroutineCount = 8
+
+[IC200UAR014]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 33
+MinimumFirmwareRevision = 1.0
+
+[IC200UAR028]
+DefaultDef = _SERIES2000_NANOMICRO
+MajorType = 9
+MinorType = 225
+MinimumFirmwareRevision = 1.0
+
+;
+;+++++++++++++++++++++
+;9070 CPUs
+;+++++++++++++++++++++
+;
+
+; DefaultDef = _SERIES9070
+
+[IC697BEM733]
+DefaultDef = _SERIES9070
+;InstructionGroup = 0,1,2,3,4,5,6,7,8,11,12,13,121
+MajorType = 12
+MinorType = 7
+MinimumFirmwareRevision = 3.0
+SupportedSCIDs = 1
+SCID0_NM_Modes = 0
+SCID0Actions = 0:_NM_
+SCID0Modes = 0
+SCID1Modes = 0
+SCID2Modes = 0
+SCID1_NM_Modes = 0
+SCID2_NM_Modes = 0
+
+
+[IC697CPU731]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,11,12,13,121
+MajorType = 12
+MinorType = 31
+MinimumFirmwareRevision = 5.03
+SCID0Modes = 0,1,3
+
+[IC697CPU732]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,121
+MajorType = 12
+MinorType = 32
+MinimumFirmwareRevision = 5.03
+SCID0Modes = 0,1,3
+;;NeverStoreToThisCPU = 1
+
+[IC697CPU771]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,11,12,13,121
+MajorType = 12
+MinorType = 71
+MinimumFirmwareRevision = 5.03
+SCID0Modes = 0,1,3
+;;NeverStoreToThisCPU = 1
+
+[IC697CPU772]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,121
+MajorType = 12
+MinorType = 72
+MinimumFirmwareRevision = 5.03
+SCID0Modes = 0,1,3
+;;NeverStoreToThisCPU = 1
+
+[IC697CPX772]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,121
+MajorType = 12
+MinorType = 73
+MinimumFirmwareRevision = 7.80
+MinimumFirmwareRevisionForVSL = 7.80
+
+[IC697CGR772]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,121
+MajorType = 12
+MinorType = 74
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+MinimumFirmwareRevision = 7.85
+MinimumFirmwareRevisionForVSL = 7.85
+SCID0Modes = 0,1,3
+
+[IC697CPU780]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,13
+MajorType = 12
+MinorType = 80
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+MinimumFirmwareRevision = 4.70
+MinimumFirmwareRevisionForVSL = 4.70
+SCID0Modes = 0,1,3
+
+[IC697CPU781]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,11,12,13,14,121
+MajorType = 12
+MinorType = 81
+MinimumFirmwareRevision = 6.02
+;;NeverStoreToThisCPU = 1
+MinimumFirmwareRevisionForVSL = 6.02
+
+[IC697CPU782]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 82
+MinimumFirmwareRevision = 6.02
+;;NeverStoreToThisCPU = 1
+MinimumFirmwareRevisionForVSL = 6.02
+
+[IC697CPX782]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 83
+MinimumFirmwareRevision = 7.80
+MinimumFirmwareRevisionForVSL = 7.80
+
+[IC697CPU788]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,11,12,13,121
+MajorType = 12
+MinorType = 88
+MinimumFirmwareRevision = 5.01
+MinimumFirmwareRevisionForVSL = 5.01
+SCID0Modes = 0,1,3
+
+[IC697CPU789]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,11,12,13,121
+MajorType = 12
+MinorType = 89
+MinimumFirmwareRevision = 5.01
+MinimumFirmwareRevisionForVSL = 5.01
+SCID0Modes = 0,1,3
+
+[IC697CPM790]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 90
+MinimumFirmwareRevision = 6.02
+MinimumFirmwareRevisionForVSL = 6.02
+
+[IC697CPM914]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 92
+MinimumFirmwareRevision = 7.21
+;;NeverStoreToThisCPU = 1
+MinimumFirmwareRevisionForVSL = 7.21
+
+[IC697CPM915]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 15
+MinimumFirmwareRevision = 7.21
+;;NeverStoreToThisCPU = 1
+MinimumFirmwareRevisionForVSL = 7.21
+
+[IC697CPM924]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 24
+MinimumFirmwareRevision = 7.21
+;;NeverStoreToThisCPU = 1
+MinimumFirmwareRevisionForVSL = 7.21
+
+[IC697CPM925]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 25
+MinimumFirmwareRevision = 7.21
+;;NeverStoreToThisCPU = 1
+MinimumFirmwareRevisionForVSL = 7.21
+
+[IC697CPX928]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 28
+MinimumFirmwareRevision = 7.80
+MinimumFirmwareRevisionForVSL = 7.80
+
+[IC697CPX935]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 35 
+MinimumFirmwareRevision = 7.80
+MinimumFirmwareRevisionForVSL = 7.80
+
+[IC697CGR935]
+DefaultDef = _SERIES9070
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,121
+MajorType = 12
+MinorType = 36
+;; which execution modes is the programmer allowed to set for this PLC 
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+MinimumFirmwareRevision = 7.85
+MinimumFirmwareRevisionForVSL = 7.85
+SCID0Modes = 0,1,3
+
+;
+;+++++++++++++++++++++
+;RX7i CPUs
+;+++++++++++++++++++++
+;
+
+[IC698CPE010]
+DefaultDef = _SERIES_RX7i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 2
+MinimumFirmwareRevision = 1.00
+
+[IC698CPE020]
+DefaultDef = _SERIES_RX7i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 4
+MinimumFirmwareRevision = 1.00
+
+[IC698CRE020]
+DefaultDef = _SERIES_RX7i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 5
+; Stop I/O enabled mode is not allowed
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+MinimumFirmwareRevision = 1.00
+
+[IC698CPE030]
+DefaultDef = _SERIES_RX7i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 6
+MinimumFirmwareRevision = 1.00
+
+[IC698CPE040]
+DefaultDef = _SERIES_RX7i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 8
+MinimumFirmwareRevision = 1.00
+
+[IC698CRE030]
+DefaultDef = _SERIES_RX7i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 7
+; Stop I/O enabled mode is not allowed
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+MinimumFirmwareRevision = 1.00
+
+[IC698CRE040]
+DefaultDef = _SERIES_RX7i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 9
+; Stop I/O enabled mode is not allowed
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+MinimumFirmwareRevision = 1.00
+
+;
+;+++++++++++++++++++++
+;RX3i CPUs
+;+++++++++++++++++++++
+;
+
+[IC695CPU310]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 10
+MinimumFirmwareRevision = 1.00
+
+[IC695NIU001]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 12
+MinimumFirmwareRevision = 3.50
+
+[IC695CMU310]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 14
+MinimumFirmwareRevision = 3.50
+
+[IC695CPU320]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 16
+MinimumFirmwareRevision = 5.00
+
+[IC695CPE330]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 16
+MinimumFirmwareRevision = 7.00
+
+
+[IC695CPU315]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 24
+MinimumFirmwareRevision = 6.02
+
+[IC695CRU320]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 17
+MinimumFirmwareRevision = 5.70
+; Stop I/O enabled mode is not allowed
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+
+[IC695CPE302]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 42
+MinimumFirmwareRevision = 7.00
+
+[IC695CPE305]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 18
+MinimumFirmwareRevision = 7.00
+
+[IC695NIU002]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 20
+MinimumFirmwareRevision = 7.00
+
+[IC695CPU311]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 22
+MinimumFirmwareRevision = 7.00
+
+[IC695CPE310]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 10
+MinimumFirmwareRevision = 7.00
+
+[IC695CRU320QP]
+DefaultDef = _SERIES_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 17
+MinimumFirmwareRevision = 5.70
+; Stop I/O enabled mode is not allowed
+AllowExecutionModes = 1,2,3
+SupportsHotStandbyRedundancy = 1
+
+;
+;+++++++++++++++++++++
+;RXi CPUs
+;+++++++++++++++++++++
+;
+
+[ICRXICTL000]
+DefaultDef = _SERIES_RXi
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 32
+MinimumFirmwareRevision = 7.00
+
+;
+;+++++++++++++++++++++
+;Rackless RX3i CPUs
+;+++++++++++++++++++++
+;
+
+[IC695CPE400]
+DefaultDef = _SERIES_RACKLESS_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 38
+MinimumFirmwareRevision = 7.00
+
+[IC695CPL410]
+DefaultDef = _SERIES_RACKLESS_RX3i
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 44
+MinimumFirmwareRevision = 7.00
+
+;
+;+++++++++++++++++++++++
+;Rackless RX3i RsTi CPUs
+;+++++++++++++++++++++++
+;
+
+[EPSCPE100]
+DefaultDef = _SERIES_RACKLESS_RX3i_RsTi
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 39
+MinimumFirmwareRevision = 8.97
+
+[EPSCPE115]
+DefaultDef = _SERIES_RACKLESS_RX3i_RsTi
+InstructionGroup = 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+MajorType = 67
+MinorType = 40
+MinimumFirmwareRevision = 8.97
+
+;
+;---------------------------------------------------------------------------------
+;
+; The following section is used to translate major and minor types to CPU model
+;
+;---------------------------------------------------------------------------------
+;
+
+
+;++++++++++++++
+; PACSystems CPUs
+;++++++++++++++
+[67]
+; 7Xi CPUs
+2 = IC698CPE010
+4 = IC698CPE020
+5 = IC698CRE020
+6 = IC698CPE030
+7 = IC698CRE030
+8 = IC698CPE040
+9 = IC698CRE040
+; 3Xi CPUs
+10 = IC695CPU310
+12 = IC695NIU001
+14 = IC695CMU310
+16 = IC695CPU320
+17 = IC695CRU320
+18 = IC695CPE305
+42 = IC695CPE302
+20 = IC695NIU002
+22 = IC695CPU311
+24 = IC695CPU315
+10 = IC695CPE310
+17 = IC695CRU320QP
+; RXi CPUs
+32 = ICRXICTL000
+; Rackless RX3i CPUs
+38 = IC695CPE400
+44 = IC695CPL410
+; Rackless RX3i RsTi CPUs
+39 = EPSCPE100
+40 = EPSCPE115
+
+
+;++++++++++++++
+; RX7i Modules - used for rack scan
+;++++++++++++++
+[68]
+1 = Ethernet
+2 = IC698ETM001
+3 = IC695ETM001 
+
+[38]
+2 = IC698CMX016
+3 = IC698RMX016
+
+;
+;++++++++++++++
+; VersaMax CPUs
+;++++++++++++++
+;
+[17]
+1 = IC200CPU001
+4 = IC200CPU002
+2 = IC200CPU005
+3 = IC200CPUE05
+
+;
+;++++++++++++++
+; VersaMax NIUs
+;++++++++++++++
+;
+
+[3]
+1 = IC200GBI001
+2 = IC200PBI001
+4 = IC200EBI001
+;
+;+++++++++++++++++++++
+;9030 & Series 90 CPUs
+;+++++++++++++++++++++
+;
+
+[16]
+1 = IC693UDR001
+1 = IC693UDR002
+
+2 = IC693UAA003
+3 = IC693UDD104
+
+5 = IC693UDR005
+5 = IC693UDR010
+5 = IC693UDD110
+5 = IC693UDD120
+
+6 = IC693UAA007
+
+8 = IC693UAL006
+
+30 = IC693CPU311
+
+32 = IC693CPU321
+33 = IC693CPU313
+34 = IC693CPU323
+35 = IC693CPU331
+36 = IC693CPU341
+37 = IC693CPU351
+38 = IC693CPU340
+39 = IC693CPU352
+40 = IC693CPU360
+41 = IC693CPU363
+42 = IC693CPU364
+
+44 = IC693CPU350
+
+47 = IC693CPU366
+48 = IC693CPU367
+
+
+[23]
+45 = IC693CPU374
+49 = IC693CPU372
+46 = IC693CPU370
+
+;
+;+++++++++++++++++
+; Series 9030 NIU
+;+++++++++++++++++
+;
+
+[25]
+1 = IC693NIU004
+
+
+;
+;++++++++++++++++++++++++++
+;VersaMax Nano & Micro CPUs
+;++++++++++++++++++++++++++
+;
+
+[9]
+1 = IC200NDR001
+1 = IC200NAL110
+1 = IC200NAL211
+1 = IC200NAR010
+1 = IC200NDR010
+
+2 = IC200NDD101
+2 = IC200NDD010
+
+3 = IC200NAA010
+
+33 = IC200UDR001
+33 = IC200UDR002
+33 = IC200UDR003
+33 = IC200UAR014
+
+34 = IC200UDD104
+34 = IC200UDD112
+
+35 = IC200UAA003
+
+97 = IC200UAL006
+97 = IC200UAL004
+97 = IC200UAL005
+
+225 = IC200UDR005
+225 = IC200UAR028
+225 = IC200UDR006
+225 = IC200UDR010
+
+226 = IC200UDD110
+226 = IC200UDD120
+226 = IC200UDD212
+162 = IC200UDD064/164
+161 = IC200UDR064/164
+
+65 = IC200UDR020/120
+66 = IC200UDD020/220
+
+129 = IC200UDR040/140/440
+130 = IC200UDD040/240
+
+227 = IC200UAA007
+
+
+
+
+;
+;+++++++++++++++++++++
+;9070 CPUs
+;+++++++++++++++++++++
+;
+
+[12]
+7 = IC697BEM733
+31 = IC697CPU731
+32 = IC697CPU732
+71 = IC697CPU771
+72 = IC697CPU772
+73 = IC697CPX772
+74 = IC697CGR772
+80 = IC697CPU780
+81 = IC697CPU781
+82 = IC697CPU782
+83 = IC697CPX782
+88 = IC697CPU788
+89 = IC697CPU789
+90 = IC697CPM790
+
+92 = IC697CPM914
+15 = IC697CPM915
+24 = IC697CPM924
+25 = IC697CPM925
+28 = IC697CPX928
+35 = IC697CPX935
+36 = IC697CGR935

@@ -21,28 +21,55 @@
         {
           "instruction": "MOVE_INT",
           "col": 2,
-          "params": {"length": "1"},
+          "params": {
+            "length": "1"
+          },
           "pins": [
-            {"pin": "IN", "tag": "AI1006", "address": "%AI1006"},
-            {"pin": "Q", "tag": "MainAir_AnInput"}
+            {
+              "pin": "IN",
+              "tag": "AI1006",
+              "address": "%AI1006"
+            },
+            {
+              "pin": "Q",
+              "tag": "MainAir_AnInput"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 6,
-          "params": {"length": "1"},
+          "col": 5,
+          "params": {
+            "length": "1"
+          },
           "pins": [
-            {"pin": "IN", "tag": "AI1005", "address": "%AI1005"},
-            {"pin": "Q", "tag": "MainHyd_AnIn", "address": "%R01649"}
+            {
+              "pin": "IN",
+              "tag": "AI1005",
+              "address": "%AI1005"
+            },
+            {
+              "pin": "Q",
+              "tag": "MainHyd_AnIn"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 10,
-          "params": {"length": "1"},
+          "col": 8,
+          "params": {
+            "length": "1"
+          },
           "pins": [
-            {"pin": "IN", "tag": "AI1001", "address": "%AI1001"},
-            {"pin": "Q", "tag": "RT_Pressure_AnInput"}
+            {
+              "pin": "IN",
+              "tag": "AI1001",
+              "address": "%AI1001"
+            },
+            {
+              "pin": "Q",
+              "tag": "RT_Pressure_AnInput"
+            }
           ]
         }
       ]
@@ -55,24 +82,45 @@
           "instruction": "MOVE_INT",
           "col": 2,
           "pins": [
-            {"pin": "IN", "tag": "AI1007", "address": "%AI1007"},
-            {"pin": "Q", "tag": "PD_Pressure_AnInput"}
+            {
+              "pin": "IN",
+              "tag": "AI1007",
+              "address": "%AI1007"
+            },
+            {
+              "pin": "Q",
+              "tag": "PD_Pressure_AnInput"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 6,
+          "col": 5,
           "pins": [
-            {"pin": "IN", "tag": "AI1004", "address": "%AI1004"},
-            {"pin": "Q", "tag": "MU_Pressure_AnInput"}
+            {
+              "pin": "IN",
+              "tag": "AI1004",
+              "address": "%AI1004"
+            },
+            {
+              "pin": "Q",
+              "tag": "MU_Pressure_AnInput"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 10,
+          "col": 8,
           "pins": [
-            {"pin": "IN", "tag": "AI1003", "address": "%AI1003"},
-            {"pin": "Q", "tag": "BO_Pressure_AnInput"}
+            {
+              "pin": "IN",
+              "tag": "AI1003",
+              "address": "%AI1003"
+            },
+            {
+              "pin": "Q",
+              "tag": "BO_Pressure_AnInput"
+            }
           ]
         }
       ]
@@ -90,24 +138,45 @@
           "instruction": "MOVE_INT",
           "col": 2,
           "pins": [
-            {"pin": "IN", "tag": "MainHyd_GaugeAnOut"},
-            {"pin": "Q", "tag": "AQ0005", "address": "%AQ0005"}
+            {
+              "pin": "IN",
+              "tag": "MainHyd_GaugeAnOut"
+            },
+            {
+              "pin": "Q",
+              "tag": "AQ0005",
+              "address": "%AQ0005"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 6,
+          "col": 5,
           "pins": [
-            {"pin": "IN", "tag": "MU_PressureGauge_AnOut"},
-            {"pin": "Q", "tag": "AQ0011", "address": "%AQ0011"}
+            {
+              "pin": "IN",
+              "tag": "MU_PressureGauge_AnOut"
+            },
+            {
+              "pin": "Q",
+              "tag": "AQ0011",
+              "address": "%AQ0011"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 10,
+          "col": 8,
           "pins": [
-            {"pin": "IN", "tag": "BO_PressureGauge_AnOut"},
-            {"pin": "Q", "tag": "AQ0009", "address": "%AQ0009"}
+            {
+              "pin": "IN",
+              "tag": "BO_PressureGauge_AnOut"
+            },
+            {
+              "pin": "Q",
+              "tag": "AQ0009",
+              "address": "%AQ0009"
+            }
           ]
         }
       ]
@@ -120,24 +189,45 @@
           "instruction": "MOVE_INT",
           "col": 2,
           "pins": [
-            {"pin": "IN", "tag": "RT_Gauge_AnOut"},
-            {"pin": "Q", "tag": "AQ0007", "address": "%AQ0007"}
+            {
+              "pin": "IN",
+              "tag": "RT_Gauge_AnOut"
+            },
+            {
+              "pin": "Q",
+              "tag": "AQ0007",
+              "address": "%AQ0007"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 6,
+          "col": 5,
           "pins": [
-            {"pin": "IN", "tag": "MainAir_GaugeAnOutput"},
-            {"pin": "Q", "tag": "AQ0003", "address": "%AQ0003"}
+            {
+              "pin": "IN",
+              "tag": "MainAir_GaugeAnOutput"
+            },
+            {
+              "pin": "Q",
+              "tag": "AQ0003",
+              "address": "%AQ0003"
+            }
           ]
         },
         {
           "instruction": "MOVE_INT",
-          "col": 10,
+          "col": 8,
           "pins": [
-            {"pin": "IN", "tag": "PD_PressureGauge_AnOut"},
-            {"pin": "Q", "tag": "AQ0015", "address": "%AQ0015"}
+            {
+              "pin": "IN",
+              "tag": "PD_PressureGauge_AnOut"
+            },
+            {
+              "pin": "Q",
+              "tag": "AQ0015",
+              "address": "%AQ0015"
+            }
           ]
         }
       ]

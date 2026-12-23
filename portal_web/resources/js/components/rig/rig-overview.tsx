@@ -1,5 +1,4 @@
-import { Link, router } from '@inertiajs/react';
-import { StatusDot } from '@/components/status-dot';
+import { PlcCards } from '@/components/rig/plc-overview';
 import { Card, CardContent } from '@/components/ui/card';
 import { rigParam } from '@/lib/http';
 import { show as rigShow } from '@/routes/rigs';
@@ -47,96 +46,7 @@ export function RigOverview({ rig, docs }: { rig: Rig; docs?: KbDoc[] }) {
                 </p>
             )}
 
-            <div className="overflow-x-auto rounded-lg border">
-                <table className="w-full text-sm">
-                    <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
-                        <tr>
-                            <th className="px-3 py-2 font-medium">PLC</th>
-                            <th className="px-3 py-2 font-medium">Equipment</th>
-                            <th className="px-3 py-2 font-medium">Program</th>
-                            <th className="px-3 py-2 font-medium">Address</th>
-                            <th className="px-3 py-2 font-medium">Uptime</th>
-                            <th className="px-3 py-2 text-right font-medium">
-                                Ping
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {rig.plcs.map((plc) => (
-                            <tr
-                                key={plc.id}
-                                onClick={() => router.visit(plcUrl(plc.id))}
-                                className="cursor-pointer border-t hover:bg-muted/50"
-                            >
-                                <td className="px-3 py-2">
-                                    <Link
-                                        href={plcUrl(plc.id)}
-                                        prefetch
-                                        title="Open PLC overview"
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="flex items-center gap-2 font-medium hover:underline"
-                                    >
-                                        <StatusDot online={plc.online} />
-                                        {plc.name}
-                                    </Link>
-                                </td>
-                                <td className="px-3 py-2 font-semibold">
-                                    {plc.equipment || (
-                                        <span className="font-normal text-muted-foreground">
-                                            —
-                                        </span>
-                                    )}
-                                </td>
-                                <td className="px-3 py-2 text-xs">
-                                    {plc.program ? (
-                                        <>
-                                            <span className="font-medium">
-                                                {plc.program.name ||
-                                                    plc.program.pack ||
-                                                    'Program'}
-                                            </span>
-                                            <span className="text-muted-foreground">
-                                                {' '}
-                                                ·{' '}
-                                                {plc.program.has_program
-                                                    ? `v${plc.program.number}`
-                                                    : 'none'}
-                                            </span>
-                                        </>
-                                    ) : (
-                                        <span className="text-muted-foreground">
-                                            —
-                                        </span>
-                                    )}
-                                </td>
-                                <td className="px-3 py-2 font-mono text-xs">
-                                    {plc.host}
-                                </td>
-                                <td className="px-3 py-2">
-                                    {plc.online
-                                        ? plc.uptime_label || '—'
-                                        : 'Offline'}
-                                </td>
-                                <td className="px-3 py-2 text-right tabular-nums">
-                                    {plc.latency_ms != null
-                                        ? `${Math.round(plc.latency_ms)} ms`
-                                        : '—'}
-                                </td>
-                            </tr>
-                        ))}
-                        {rig.plcs.length === 0 && (
-                            <tr>
-                                <td
-                                    colSpan={6}
-                                    className="px-3 py-6 text-center text-muted-foreground"
-                                >
-                                    No PLCs on this rig yet.
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
-            </div>
+            <PlcCards plcs={rig.plcs} plcUrl={plcUrl} />
         </div>
     );
 }

@@ -1,17 +1,48 @@
 import { router } from '@inertiajs/react';
-import { Check, Download, FileUp, Plus, Search } from 'lucide-react';
+import { Check, Download, FileUp, Plus, Search, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { type LadderJumpTarget } from '@/components/rig/plc-ladder';
+import { PlcSymbolSearch } from '@/components/rig/plc-symbol-search';
 import { StatusDot } from '@/components/status-dot';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppearance } from '@/hooks/use-appearance';
 import { MAX_UPLOAD_BYTES, sendInChunks } from '@/lib/chunked-upload';
+import { sendJson } from '@/lib/http';
+import { scrollIframeToNetwork } from '@/lib/ladder-scroll';
 import { cn } from '@/lib/utils';
 import type { Rig } from '@/types/portal';
+
+export type ProgramBlockSummary = {
+    key: string;
+    name: string;
+    kind: string;
+    layout_source: string;
+    networks: number;
+};
+
+export type ProgramReportSummary = {
+    blocks: number;
+    ok: number;
+    attention: number;
+    failed: number;
+    rungs: number;
+    status?: string | null;
+    importer_version?: string | null;
+};
 
 export type ProgramVersion = {
     id: string;
@@ -37,6 +68,7 @@ export type ProgramVersion = {
     import_summary?: {
         blocks: number;
         exact: number;
+        decoded_mc7?: number;
         approximate: number;
         unsupported?: Record<string, number>;
         changed_blocks?: string[];
@@ -56,6 +88,8 @@ export type ProgramsData = {
     active_id?: string | null;
     has_program?: boolean;
     versions?: ProgramVersion[];
+    blocks?: ProgramBlockSummary[];
+    report_summary?: ProgramReportSummary | null;
 };
 
 type Switched = {
@@ -278,7 +312,7 @@ function Uploader({
                 className={cn(
                     'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-8 text-center transition-colors',
                     dragging
-                        ? 'border-primary bg-primary/5'
+                        ? 'border-primary bg-selected'
                         : 'border-muted-foreground/30 hover:border-muted-foreground/50 hover:bg-muted/40',
                     progress !== null && 'pointer-events-none opacity-60',
                 )}
@@ -341,7 +375,7 @@ function Uploader({
                     </div>
                 </div>
             )}
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <p className="text-sm text-destructive-text">{error}</p>}
             <Button
                 type="button"
                 size="sm"
@@ -369,6 +403,7 @@ function ImportSummary({
         <div className="space-y-1 text-xs text-muted-foreground">
             <p>
                 {summary.blocks} blocks imported, {summary.exact} exact,{' '}
+                {summary.decoded_mc7 ?? 0} decoded from machine code,{' '}
                 {summary.approximate} approximate.
             </p>
             {unsupported.length > 0 && (
@@ -449,7 +484,7 @@ function ResultNote({ result }: { result: ProgramResult }) {
                 </p>
             )}
             {switched?.ladder.errors.map((e) => (
-                <p key={e} className="text-destructive">
+                <p key={e} className="text-destructive-text">
                     Ladder: {e}
                 </p>
             ))}
@@ -488,7 +523,7 @@ function VersionRow({ plcId, v }: { plcId: string; v: ProgramVersion }) {
         <li
             className={cn(
                 'space-y-1.5 rounded-lg border p-3',
-                v.active && 'border-primary bg-primary/5',
+                v.active && 'border-primary bg-selected',
             )}
         >
             <div className="flex flex-wrap items-center gap-2">
@@ -557,6 +592,501 @@ function VersionRow({ plcId, v }: { plcId: string; v: ProgramVersion }) {
     );
 }
 
+function layoutBadgeVariant(
+    source: string,
+): 'secondary' | 'outline' | 'destructive' {
+    if (source === 'approximate') {
+        return 'destructive';
+    }
+    if (source === 'decoded_mc7') {
+        return 'outline';
+    }
+
+    return 'secondary';
+}
+
+function layoutLabel(source: string): string {
+    return source === 'decoded_mc7' ? 'decoded' : source;
+}
+
+const DECODED_MC7_NOTE =
+    'Read from compiled code: network numbers and comments are not available. Export the block as source (.awl) for the full view.';
+
+type BlockPayload = {
+    block?: string;
+    html?: string;
+    height?: number;
+    layout_source?: string;
+    warning?: string;
+    error?: string;
+};
+
+function ProgramBlocks({
+    plcId,
+    blocks,
+    summary,
+    jumpTarget = null,
+}: {
+    plcId: string;
+    blocks: ProgramBlockSummary[];
+    summary?: ProgramReportSummary | null;
+    jumpTarget?: LadderJumpTarget | null;
+}) {
+    const [filter, setFilter] = useState('');
+    const [selected, setSelected] = useState<string | null>(null);
+    const [payload, setPayload] = useState<BlockPayload | null>(null);
+    const [loading, setLoading] = useState(false);
+    const previewRef = useRef<HTMLDivElement>(null);
+    const scrollerRef = useRef<HTMLDivElement>(null);
+    const pendingNetworkRef = useRef<number | null>(null);
+    const { resolvedAppearance } = useAppearance();
+    const dark = resolvedAppearance === 'dark';
+
+    useEffect(() => {
+        setSelected(null);
+        setPayload(null);
+        setFilter('');
+        pendingNetworkRef.current = null;
+    }, [plcId]);
+
+    useEffect(() => {
+        if (!jumpTarget?.block) {
+            return;
+        }
+        const matchedKey =
+            blocks.find(
+                (b) =>
+                    b.key === jumpTarget.block || b.name === jumpTarget.block,
+            )?.key ?? jumpTarget.block;
+        pendingNetworkRef.current = jumpTarget.network;
+        if (matchedKey !== selected) {
+            setSelected(matchedKey);
+        } else if (jumpTarget.network != null && payload?.html) {
+            const iframe = scrollerRef.current?.querySelector('iframe') ?? null;
+            if (
+                scrollIframeToNetwork(
+                    iframe,
+                    scrollerRef.current,
+                    jumpTarget.network,
+                    1,
+                )
+            ) {
+                pendingNetworkRef.current = null;
+            }
+        }
+        window.requestAnimationFrame(() => {
+            previewRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+            });
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [jumpTarget?.nonce]);
+
+    // Load only the opened block's networks on demand from the per-block JSON endpoint.
+    useEffect(() => {
+        if (!selected) {
+            setPayload(null);
+            return;
+        }
+        const controller = new AbortController();
+        setLoading(true);
+
+        const params = new URLSearchParams({
+            block: selected,
+            dark: dark ? '1' : '0',
+        });
+        fetch(`${base(plcId)}/block?${params.toString()}`, {
+            headers: { Accept: 'application/json' },
+            signal: controller.signal,
+        })
+            .then(async (res) => {
+                const body = (await res.json()) as BlockPayload & {
+                    message?: string;
+                };
+                if (!res.ok) {
+                    setPayload({
+                        error:
+                            body.message || body.error || `HTTP ${res.status}`,
+                    });
+                    return;
+                }
+                setPayload(body);
+            })
+            .catch((e: unknown) => {
+                if (!controller.signal.aborted) {
+                    setPayload({
+                        error: e instanceof Error ? e.message : String(e),
+                    });
+                }
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            });
+
+        return () => controller.abort();
+    }, [plcId, selected, dark]);
+
+    const q = filter.trim().toLowerCase();
+    const visible = useMemo(() => {
+        if (!q) {
+            return blocks;
+        }
+
+        return blocks.filter(
+            (b) =>
+                b.key.toLowerCase().includes(q) ||
+                b.name.toLowerCase().includes(q) ||
+                b.kind.toLowerCase().includes(q) ||
+                b.layout_source.toLowerCase().includes(q) ||
+                layoutLabel(b.layout_source).toLowerCase().includes(q),
+        );
+    }, [blocks, q]);
+
+    const openBlock = blocks.find((b) => b.key === selected) ?? null;
+    const openLayoutSource =
+        payload?.layout_source || openBlock?.layout_source || '';
+
+    return (
+        <div className="space-y-3">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <h4 className="font-medium">
+                        Blocks in the active program ({blocks.length})
+                    </h4>
+                    <p className="text-xs text-muted-foreground">
+                        {summary
+                            ? `${summary.rungs} networks · ${summary.ok} ok, ${summary.attention} attention, ${summary.failed} failed${summary.importer_version ? ` · reader v${summary.importer_version}` : ''}. Click a block to load its networks.`
+                            : 'Click a block to load its networks on demand.'}
+                    </p>
+                </div>
+                {blocks.length > 10 && (
+                    <div className="relative w-full sm:w-64">
+                        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                        <Input
+                            value={filter}
+                            onChange={(e) => setFilter(e.target.value)}
+                            placeholder="Filter blocks…"
+                            className="h-8 pl-8 text-xs"
+                            aria-label="Filter program blocks"
+                        />
+                    </div>
+                )}
+            </div>
+
+            <div className="max-h-72 overflow-y-auto rounded-lg border">
+                <table className="w-full text-left text-xs">
+                    <thead className="sticky top-0 bg-muted/95 text-muted-foreground backdrop-blur">
+                        <tr>
+                            <th className="px-3 py-2 font-medium">Block</th>
+                            <th className="px-3 py-2 font-medium">Kind</th>
+                            <th className="px-3 py-2 font-medium">Layout</th>
+                            <th className="px-3 py-2 text-right font-medium">
+                                Networks
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y">
+                        {visible.length === 0 ? (
+                            <tr>
+                                <td
+                                    colSpan={4}
+                                    className="px-3 py-4 text-center text-muted-foreground"
+                                >
+                                    No blocks match “{filter.trim()}”.
+                                </td>
+                            </tr>
+                        ) : (
+                            visible.map((b) => {
+                                const active = selected === b.key;
+
+                                return (
+                                    <tr
+                                        key={b.key}
+                                        onClick={() =>
+                                            setSelected(active ? null : b.key)
+                                        }
+                                        className={cn(
+                                            'cursor-pointer transition-colors hover:bg-muted/50',
+                                            active &&
+                                                'bg-primary/10 dark:bg-selected',
+                                        )}
+                                    >
+                                        <td className="px-3 py-1.5 font-mono font-medium">
+                                            {b.name}
+                                            {b.name !== b.key && (
+                                                <span className="ml-1.5 font-normal text-muted-foreground">
+                                                    ({b.key})
+                                                </span>
+                                            )}
+                                        </td>
+                                        <td className="px-3 py-1.5">
+                                            {b.kind ? (
+                                                <Badge
+                                                    variant="outline"
+                                                    className="font-mono text-[10px]"
+                                                >
+                                                    {b.kind}
+                                                </Badge>
+                                            ) : (
+                                                '—'
+                                            )}
+                                        </td>
+                                        <td className="px-3 py-1.5">
+                                            {b.layout_source ? (
+                                                <Badge
+                                                    variant={layoutBadgeVariant(
+                                                        b.layout_source,
+                                                    )}
+                                                    className="font-mono text-[10px]"
+                                                >
+                                                    {layoutLabel(
+                                                        b.layout_source,
+                                                    )}
+                                                </Badge>
+                                            ) : (
+                                                '—'
+                                            )}
+                                        </td>
+                                        <td className="px-3 py-1.5 text-right font-mono tabular-nums">
+                                            {b.networks}
+                                        </td>
+                                    </tr>
+                                );
+                            })
+                        )}
+                    </tbody>
+                </table>
+            </div>
+
+            {openBlock && (
+                <div
+                    ref={previewRef}
+                    className="space-y-2 rounded-lg border bg-muted/20 p-3"
+                >
+                    <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-sm font-semibold">
+                            {openBlock.name}
+                        </span>
+                        {openBlock.kind && (
+                            <Badge variant="outline" className="font-mono">
+                                {openBlock.kind}
+                            </Badge>
+                        )}
+                        <span className="text-xs text-muted-foreground">
+                            {openBlock.networks} networks
+                        </span>
+                        {loading && <Spinner />}
+                        <div className="ml-auto flex items-center gap-1">
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                className="size-7 p-0"
+                                title="Close block preview"
+                                onClick={() => setSelected(null)}
+                            >
+                                <X className="size-4" />
+                            </Button>
+                        </div>
+                    </div>
+
+                    {openLayoutSource === 'approximate' && (
+                        <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-950 dark:text-amber-100">
+                            Approximate layout: some rungs could not be read
+                            exactly. SlicBot should not cite these rung numbers
+                            as exact.
+                        </p>
+                    )}
+
+                    {openLayoutSource === 'decoded_mc7' && (
+                        <p className="rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-950 dark:text-sky-100">
+                            {DECODED_MC7_NOTE}
+                        </p>
+                    )}
+
+                    {payload?.warning && (
+                        <p className="rounded-md border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs">
+                            {payload.warning}
+                        </p>
+                    )}
+
+                    {payload?.error ? (
+                        <p className="text-sm text-destructive-text">
+                            {payload.error}
+                        </p>
+                    ) : payload?.html ? (
+                        <div
+                            ref={scrollerRef}
+                            className={cn(
+                                'max-h-[65vh] overflow-auto rounded-md border border-border bg-background',
+                            )}
+                        >
+                            <iframe
+                                title={`Block ${openBlock.name}`}
+                                srcDoc={payload.html}
+                                sandbox="allow-same-origin"
+                                onLoad={(e) => {
+                                    const net = pendingNetworkRef.current;
+                                    if (net == null) {
+                                        return;
+                                    }
+                                    if (
+                                        scrollIframeToNetwork(
+                                            e.currentTarget,
+                                            scrollerRef.current,
+                                            net,
+                                            1,
+                                        )
+                                    ) {
+                                        pendingNetworkRef.current = null;
+                                    }
+                                }}
+                                className="block w-full border-0 bg-transparent"
+                                style={{
+                                    height: Math.max(
+                                        240,
+                                        payload.height ?? 420,
+                                    ),
+                                }}
+                            />
+                        </div>
+                    ) : (
+                        <p className="flex items-center gap-2 py-2 text-xs text-muted-foreground">
+                            <Spinner /> Loading {openBlock.name}…
+                        </p>
+                    )}
+                </div>
+            )}
+        </div>
+    );
+}
+
+/** TEMPORARY: move all programs, tag list and tag notes for one PLC to a deleted folder. */
+function DeleteAllProgramsButton({
+    plcId,
+    plcLabel,
+}: {
+    plcId: string;
+    plcLabel: string;
+}) {
+    const [open, setOpen] = useState(false);
+    const [password, setPassword] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const close = () => {
+        if (busy) {
+            return;
+        }
+        setOpen(false);
+        setPassword('');
+        setError(null);
+    };
+
+    const submit = async () => {
+        setBusy(true);
+        setError(null);
+        try {
+            await sendJson('POST', `${base(plcId)}/delete-all`, { password });
+            setOpen(false);
+            setPassword('');
+            router.reload();
+        } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    return (
+        <>
+            <div className="flex items-center gap-1.5">
+                <Badge variant="outline" className="text-[10px] font-normal">
+                    Temporary
+                </Badge>
+                <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="text-destructive-text hover:text-destructive-text"
+                    onClick={() => {
+                        setPassword('');
+                        setError(null);
+                        setOpen(true);
+                    }}
+                >
+                    <Trash2 />
+                    Delete all
+                </Button>
+            </div>
+            <Dialog open={open} onOpenChange={(next) => !next && close()}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Delete all programs</DialogTitle>
+                        <DialogDescription>
+                            Delete all programs, the tag list and tag notes for{' '}
+                            {plcLabel}? They are moved to a deleted folder and
+                            an administrator can restore them. This does not
+                            touch the PLC.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <form
+                        className="space-y-3"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            void submit();
+                        }}
+                    >
+                        <div className="space-y-1">
+                            <Label htmlFor={`delete-all-pw-${plcId}`}>
+                                Your portal password
+                            </Label>
+                            <Input
+                                id={`delete-all-pw-${plcId}`}
+                                type="password"
+                                autoComplete="current-password"
+                                autoFocus
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                disabled={busy}
+                            />
+                        </div>
+                        {error && (
+                            <p
+                                className="text-sm text-destructive-text"
+                                role="alert"
+                            >
+                                {error}
+                            </p>
+                        )}
+                        <DialogFooter>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                disabled={busy}
+                                onClick={close}
+                            >
+                                Cancel
+                            </Button>
+                            <Button
+                                type="submit"
+                                variant="destructive"
+                                disabled={busy || !password}
+                            >
+                                {busy && <Spinner />}
+                                Delete all
+                            </Button>
+                        </DialogFooter>
+                    </form>
+                </DialogContent>
+            </Dialog>
+        </>
+    );
+}
+
 function PlcProgramPanel({
     plcId,
     plcLabel,
@@ -569,9 +1099,14 @@ function PlcProgramPanel({
     result: ProgramResult;
 }) {
     const [adding, setAdding] = useState(false);
+    const [jumpTarget, setJumpTarget] = useState<LadderJumpTarget | null>(null);
     const versions = data.versions ?? [];
     const active = versions.find((v) => v.active);
     const pack = data.pack ?? 'TPC';
+
+    useEffect(() => {
+        setJumpTarget(null);
+    }, [plcId]);
 
     useEffect(() => {
         if (result?.version) {
@@ -662,16 +1197,41 @@ function PlcProgramPanel({
 
             <ResultNote result={result} />
 
+            {data.has_program && data.rig_id && (
+                <PlcSymbolSearch
+                    rigId={data.rig_id}
+                    plcId={plcId}
+                    onOpenUse={(block, network) =>
+                        setJumpTarget({ block, network, nonce: Date.now() })
+                    }
+                />
+            )}
+
+            {(data.blocks?.length ?? 0) > 0 && (
+                <ProgramBlocks
+                    plcId={plcId}
+                    blocks={data.blocks!}
+                    summary={data.report_summary}
+                    jumpTarget={jumpTarget}
+                />
+            )}
+
             <div className="space-y-3">
-                <div>
-                    <h4 className="font-medium">
-                        Pick which program is active
-                    </h4>
-                    <p className="text-sm text-muted-foreground">
-                        {versions.length
-                            ? 'Only one can be active. The others stay on record for this PLC.'
-                            : 'No programs on record for this PLC yet.'}
-                    </p>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <h4 className="font-medium">
+                            Pick which program is active
+                        </h4>
+                        <p className="text-sm text-muted-foreground">
+                            {versions.length
+                                ? 'Only one can be active. The others stay on record for this PLC.'
+                                : 'No programs on record for this PLC yet.'}
+                        </p>
+                    </div>
+                    <DeleteAllProgramsButton
+                        plcId={plcId}
+                        plcLabel={plcLabel}
+                    />
                 </div>
                 {versions.length ? (
                     <ul className="space-y-2">
@@ -898,7 +1458,7 @@ export function ProgramVersions({
             )}
 
             {plcId && data?.error && (
-                <p className="text-sm text-destructive">{data.error}</p>
+                <p className="text-sm text-destructive-text">{data.error}</p>
             )}
 
             {plcId && data && !data.error && (

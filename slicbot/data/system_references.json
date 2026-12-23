@@ -1,0 +1,421 @@
+{
+ "note": "System reference bits/words from Proficy Machine Edition (fxVersaPro/SystemVars_*.dat). Use to describe %S, %SA, %SB, %SC addresses.",
+ "sets": {
+  "SystemVars_30.dat": {
+   "family": "90-30 / VersaMax style",
+   "count": 43,
+   "refs": {
+    "%S00001": {
+     "name": "FST_SCN",
+     "description": "Set to 1 when the current sweep is the first sweep"
+    },
+    "%S00002": {
+     "name": "LST_SCN",
+     "description": "Reset from 1 to 0 when the current sweep is the last sweep"
+    },
+    "%S00003": {
+     "name": "T_10MS",
+     "description": "0.01 second timer contact"
+    },
+    "%S00004": {
+     "name": "T_100MS",
+     "description": "0.1 second timer contact"
+    },
+    "%S00005": {
+     "name": "T_SEC",
+     "description": "1.0 second timer contact"
+    },
+    "%S00006": {
+     "name": "T_MIN",
+     "description": "1.0 minute timer contact"
+    },
+    "%S00007": {
+     "name": "ALW_ON",
+     "description": "Always ON"
+    },
+    "%S00008": {
+     "name": "ALW_OFF",
+     "description": "Always OFF"
+    },
+    "%S00009": {
+     "name": "SY_FULL",
+     "description": "Set when the PLC fault table fills up"
+    },
+    "%S00010": {
+     "name": "IO_FULL",
+     "description": "Set when the I/O fault table fills up"
+    },
+    "%S00011": {
+     "name": "OVR_PRE",
+     "description": "Set when an override exists in %I, %Q, %M or %G memory"
+    },
+    "%S00013": {
+     "name": "PRG_CHK",
+     "description": "Set when background program check is active"
+    },
+    "%S00014": {
+     "name": "PLC_BAT",
+     "description": "Set to indicate a bad battery in a Release 4 or later CPU"
+    },
+    "%S00017": {
+     "name": "SNPXACT",
+     "description": "SNP-X host is actively attached to the CPU"
+    },
+    "%S00018": {
+     "name": "SNPX_RD",
+     "description": "SNP-X host has read data from the CPU"
+    },
+    "%S00019": {
+     "name": "SNPX_WT",
+     "description": "SNP-X host has written data to the CPU"
+    },
+    "%S00020": {
+     "name": "RLTN_OK",
+     "description": "Set ON when a relational function using REAL data is success"
+    },
+    "%S00032": {
+     "name": "CONTCON",
+     "description": "Reserved for use by the programming software for cont contact"
+    },
+    "%SA0001": {
+     "name": "PB_SUM",
+     "description": "Set when PLC checksum does not match app checksum"
+    },
+    "%SA0002": {
+     "name": "OV_SWP",
+     "description": "Set when PLC sweep time is longer than user specified sweep time"
+    },
+    "%SA0003": {
+     "name": "APL_FLT",
+     "description": "Set when an application fault occurs"
+    },
+    "%SA0009": {
+     "name": "CFG_MM",
+     "description": "Set when a config mismatch is detected during system powerup"
+    },
+    "%SA0010": {
+     "name": "HRD_CPU",
+     "description": "Set when the diagnostics detects a problem with the CPU hardware"
+    },
+    "%SA0011": {
+     "name": "LOW_BAT",
+     "description": "Set when a low battery fault occurs"
+    },
+    "%SA0012": {
+     "name": "LOS_RCK",
+     "description": "Set when an expansion rack stops communicating with the CPU"
+    },
+    "%SA0014": {
+     "name": "LOS_IOM",
+     "description": "Set when an I/O module stops communicating with the PLC CPU"
+    },
+    "%SA0015": {
+     "name": "LOS_SIO",
+     "description": "Set when an option module stops communicating with the PLC CPU"
+    },
+    "%SA0017": {
+     "name": "ADD_RCK",
+     "description": "Set when an expansion rack is added to the system"
+    },
+    "%SA0019": {
+     "name": "ADD_IOM",
+     "description": "Set when an I/O module is added to a rack"
+    },
+    "%SA0020": {
+     "name": "ADD_SIO",
+     "description": "Set when an option module is added to a rack"
+    },
+    "%SA0027": {
+     "name": "HRD_SIO",
+     "description": "Set when a hardware failure is detected in an option module"
+    },
+    "%SA0031": {
+     "name": "SFT_SIO",
+     "description": "Set when an unrecoverable fault is detected in an option module"
+    },
+    "%SB0010": {
+     "name": "BAD_RAM",
+     "description": "Set when the CPU detects corrupted RAM memory at powerup"
+    },
+    "%SB0011": {
+     "name": "BAD_PWD",
+     "description": "Set when a password violation occurs"
+    },
+    "%SB0013": {
+     "name": "SFT_CPU",
+     "description": "Set when the CPU detects an unrecoverable error in the software"
+    },
+    "%SB0014": {
+     "name": "STOR_ER",
+     "description": "Set when an error occurs during a programmer store operation"
+    },
+    "%SC0009": {
+     "name": "ANY_FLT",
+     "description": "Set when any fault occurs"
+    },
+    "%SC0010": {
+     "name": "SY_FLT",
+     "description": "Set when fault occurs where an entry is put in the PLC fault tbl"
+    },
+    "%SC0011": {
+     "name": "IO_FLT",
+     "description": "Set when fault occurs where an entry is put in the I/O fault tbl"
+    },
+    "%SC0012": {
+     "name": "SY_PRES",
+     "description": "Set as long as there is at least one entry in the PLC fault tbl"
+    },
+    "%SC0013": {
+     "name": "IO_PRES",
+     "description": "Set as long as there is at least one entry in the I/O fault tbl"
+    },
+    "%SC0014": {
+     "name": "HRD_FLT",
+     "description": "Set when a hardware fault occurs"
+    },
+    "%SC0015": {
+     "name": "SFT_FLT",
+     "description": "Set when a software fault occurs"
+    }
+   }
+  },
+  "SystemVars_70.dat": {
+   "family": "90-70 / PACSystems style",
+   "count": 58,
+   "refs": {
+    "%S00001": {
+     "name": "FST_SCN",
+     "description": "Set to 1 when the current sweep is the first sweep"
+    },
+    "%S00003": {
+     "name": "T_10MS",
+     "description": "0.01 second timer contact"
+    },
+    "%S00004": {
+     "name": "T_100MS",
+     "description": "0.1 second timer contact"
+    },
+    "%S00005": {
+     "name": "T_SEC",
+     "description": "1.0 second timer contact"
+    },
+    "%S00006": {
+     "name": "T_MIN",
+     "description": "1.0 minute timer contact"
+    },
+    "%S00007": {
+     "name": "ALW_ON",
+     "description": "Always ON"
+    },
+    "%S00008": {
+     "name": "ALW_OFF",
+     "description": "Always OFF"
+    },
+    "%S00009": {
+     "name": "SY_FULL",
+     "description": "Set when the PLC fault table fills up"
+    },
+    "%S00010": {
+     "name": "IO_FULL",
+     "description": "Set when the I/O fault table fills up"
+    },
+    "%S00011": {
+     "name": "OVR_PRE",
+     "description": "Set when an override exists in %I, %Q, %M or %G memory"
+    },
+    "%S00012": {
+     "name": "FRC_PRE",
+     "description": "Force exists on a Genius point"
+    },
+    "%S00013": {
+     "name": "PRG_CHK",
+     "description": "Set when background program check is active"
+    },
+    "%S00014": {
+     "name": "PLC_BAT",
+     "description": "Set to indicate a bad battery in a Release 4 or later CPU"
+    },
+    "%S00121": {
+     "name": "FST_EXE",
+     "description": "Set to 1 when current sweep is first time this block is called"
+    },
+    "%SA0001": {
+     "name": "PB_SUM",
+     "description": "Set when PLC checksum does not match app checksum"
+    },
+    "%SA0002": {
+     "name": "OV_SWP",
+     "description": "Set when PLC sweep time is longer than user specified sweep time"
+    },
+    "%SA0003": {
+     "name": "APL_FLT",
+     "description": "Set when an application fault occurs"
+    },
+    "%SA0009": {
+     "name": "CFG_MM",
+     "description": "Set when a config mismatch is detected during system powerup"
+    },
+    "%SA0010": {
+     "name": "HRD_CPU",
+     "description": "Set when the diagnostics detects a problem with the CPU hardware"
+    },
+    "%SA0011": {
+     "name": "LOW_BAT",
+     "description": "Set when a low battery fault occurs"
+    },
+    "%SA0012": {
+     "name": "LOS_RCK",
+     "description": "Set when an expansion rack stops communicating with the PLC CPU"
+    },
+    "%SA0013": {
+     "name": "LOS_IOC",
+     "description": "Set when a Bus Controller stops communicating with the PLC"
+    },
+    "%SA0014": {
+     "name": "LOS_IOM",
+     "description": "Set when an I/O module stops communicating with the PLC CPU"
+    },
+    "%SA0015": {
+     "name": "LOS_SIO",
+     "description": "Set when an option module stops communicating with the PLC CPU"
+    },
+    "%SA0017": {
+     "name": "ADD_RCK",
+     "description": "Set when an expansion rack is added to the system"
+    },
+    "%SA0018": {
+     "name": "ADD_IOC",
+     "description": "Set when a Bus Controller is added to a rack"
+    },
+    "%SA0019": {
+     "name": "ADD_IOM",
+     "description": "Set when an I/O module is added to a rack"
+    },
+    "%SA0020": {
+     "name": "ADD_SIO",
+     "description": "Set when an option module is added to a rack"
+    },
+    "%SA0022": {
+     "name": "IOC_FLT",
+     "description": "Set when Bus Controller reports bus, global mem, or IOC HW fault"
+    },
+    "%SA0023": {
+     "name": "IOM_FLT",
+     "description": "Set when an I/O module reports a circuit or module fault"
+    },
+    "%SA0027": {
+     "name": "HRD_SIO",
+     "description": "Set when a hardware failure is detected in an option module"
+    },
+    "%SA0029": {
+     "name": "SFT_IOC",
+     "description": "Software failure in the I/O Controller"
+    },
+    "%SA0031": {
+     "name": "SFT_SIO",
+     "description": "Set when an unrecoverable fault is detected in an option module"
+    },
+    "%SA0032": {
+     "name": "SBUS_ER",
+     "description": "Set when a bus error occurs on the VME bus backplane"
+    },
+    "%SB0001": {
+     "name": "WIND_ER",
+     "description": "Set when not enough time to start window in current sweep mode"
+    },
+    "%SB0009": {
+     "name": "NO_PROG",
+     "description": "Set when CPU powers up with mem preserved, but user prog missing"
+    },
+    "%SB0010": {
+     "name": "BAD_RAM",
+     "description": "Set when the CPU detects corrupted RAM memory at powerup"
+    },
+    "%SB0011": {
+     "name": "BAD_PWD",
+     "description": "Set when a password violation occurs"
+    },
+    "%SB0012": {
+     "name": "NUL_CFG",
+     "description": "Set when putting PLC in RUN mode, but no config data is present"
+    },
+    "%SB0013": {
+     "name": "SFT_CPU",
+     "description": "Set when the CPU detects an unrecoverable error in the software"
+    },
+    "%SB0014": {
+     "name": "STOR_ER",
+     "description": "Set when an error occurs during a programmer store operation"
+    },
+    "%SB0016": {
+     "name": "MAX_IOC",
+     "description": "Set when more than 32 IOCs are configured for the system"
+    },
+    "%SB0017": {
+     "name": "SBUS_FL",
+     "description": "Set when the PLC fails to gain access to the bus"
+    },
+    "%SC0009": {
+     "name": "ANY_FLT",
+     "description": "Set when any fault occurs"
+    },
+    "%SC0010": {
+     "name": "SY_FLT",
+     "description": "Set when fault occurs where an entry is put in the PLC fault tbl"
+    },
+    "%SC0011": {
+     "name": "IO_FLT",
+     "description": "Set when fault occurs where an entry is put in the I/O fault tbl"
+    },
+    "%SC0012": {
+     "name": "SY_PRES",
+     "description": "Set as long as there is at least one entry in the PLC fault tbl"
+    },
+    "%SC0013": {
+     "name": "IO_PRES",
+     "description": "Set as long as there is at least one entry in the I/O fault tbl"
+    },
+    "%SC0014": {
+     "name": "HRD_FLT",
+     "description": "Set when a hardware fault occurs"
+    },
+    "%SC0015": {
+     "name": "SFT_FLT",
+     "description": "Set when a software fault occurs"
+    },
+    "%S00033": {
+     "name": "PRI_UNT",
+     "description": "Set if the local unit is configured as the primary unit"
+    },
+    "%S00034": {
+     "name": "SEC_UNT",
+     "description": "Set if the local unit is configured as the secondary unit"
+    },
+    "%S00035": {
+     "name": "LOC_RDY",
+     "description": "Set if local unit is ready to become the active unit"
+    },
+    "%S00036": {
+     "name": "LOC_ACT",
+     "description": "Set if local unit is currently the active unit"
+    },
+    "%S00037": {
+     "name": "REM_RDY",
+     "description": "Set if remote unit is ready to become the active unit"
+    },
+    "%S00038": {
+     "name": "REM_ACT",
+     "description": "Set if remote unit is currently the active unit"
+    },
+    "%S00039": {
+     "name": "LOGICEQ",
+     "description": "Set if the logic is equal for both units in a redundant system"
+    },
+    "%SB0018": {
+     "name": "RDN_MSG",
+     "description": "Set if a redundant informational message was logged"
+    }
+   }
+  }
+ }
+}

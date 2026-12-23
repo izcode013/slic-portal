@@ -367,7 +367,7 @@ function ApiKeyRow({
 
             {result && (
                 <p
-                    className={`text-xs ${result.ok ? 'text-green-600 dark:text-green-400' : 'text-destructive'}`}
+                    className={`text-xs ${result.ok ? 'text-green-600 dark:text-success' : 'text-destructive-text'}`}
                 >
                     {result.text}
                 </p>
@@ -394,7 +394,7 @@ export function ApiKeys({ keys }: { keys: ApiKey[] }) {
                 straight from xAI.
             </p>
             {keys.length === 0 ? (
-                <p className="text-sm text-destructive">
+                <p className="text-sm text-destructive-text">
                     The SLICBOT API is not reachable, so keys cannot be shown.
                 </p>
             ) : (

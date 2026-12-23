@@ -1,0 +1,15 @@
+{
+  "_note": "Links a PLC to its battleship data. measurement = InfluxDB measurement, rig_id = the rig_id tag. No secrets here.",
+  "plcs": {
+    "37ae4746-d84f-4179-a806-8d46d191db1e": {
+      "name": "Akita 28 Main PLC",
+      "measurement": "SIMATIC_1",
+      "rig_id": "06e5ff6a-aad6-47ee-8bef-73d5af0fe2f5"
+    },
+    "77fe723f-8cf1-489a-8f36-4b988b17c0ad": {
+      "name": "Top Drive",
+      "measurement": "GE_1_TopDrive",
+      "rig_id": "06e5ff6a-aad6-47ee-8bef-73d5af0fe2f5"
+    }
+  }
+}

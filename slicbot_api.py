@@ -15,13 +15,13 @@ import sys
 import threading
 import time
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
-from slicbot import ai, config, envfile, explain, ladder, logdb, plc, prefs, programs, slic_cloud, xai_usage
+from slicbot import ai, config, envfile, explain, ladder, logdb, plc, prefs, programs, progress, slic_cloud, xai_usage
 from slicportal import fleet, fleetdb, identify, knowledge
 
 PACK = "TPC"
@@ -73,9 +73,25 @@ def _rigs_rows(force: bool = False) -> list[dict]:
         fresh = time.monotonic() - _rigs_cache["at"] < RIGS_TTL_S
         if _rigs_cache["rows"] is not None and fresh and not force:
             return _rigs_cache["rows"]
-        rows = fleetdb.record_checks(fleet.check_all())
+        rows = fleetdb.record_checks(_apply_battleship(fleet.check_all()))  # battleship state first, so uptime follows it
         _rigs_cache.update(rows=rows, at=time.monotonic())
         return rows
+
+
+def _apply_battleship(rows: list[dict]) -> list[dict]:
+    from slicbot import live_values
+    return live_values.apply_battleship(rows)
+
+
+def _uptime_wording(p: dict) -> str:
+    """Uptime text. For battleship-linked PLCs 'Live for 2 hours' becomes 'Receiving data for 2 hours'."""
+    label = p.get("uptime_label") or ""
+    if p.get("source") == "battleship":
+        if label.startswith("Live for "):
+            return "Receiving data for " + label[len("Live for "):]
+        if label.startswith("Offline for "):
+            return "No data for " + label[len("Offline for "):]
+    return label
 
 
 def _public_plc(p: dict) -> dict:
@@ -90,9 +106,11 @@ def _public_plc(p: dict) -> dict:
         "notes": p.get("notes") or "",
         **{k: p.get(k) or "" for k in fleet.DETAIL_FIELDS},
         "online": bool(p.get("online")),
+        "source": p.get("source") or "ping",
+        "data_age_s": p.get("data_age_s"),
         "latency_ms": p.get("latency_ms"),
         "checked_at": p.get("checked_at"),
-        "uptime_label": p.get("uptime_label") or "",
+        "uptime_label": _uptime_wording(p),
         "uptime_seconds": p.get("uptime_seconds"),
         "program": programs.summary(plc_id, pack),
     }
@@ -194,10 +212,16 @@ def _read_snapshot(row: dict | None) -> dict:
         return plc.read_snapshot(_pack_name(row), log=False)
 
 
+STARTED_AT = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
 @app.get("/health")
 def health():
     return {
         "ok": True,
+        "started": STARTED_AT,          # when this API process started: proves a restart took effect
+        "chat_live_source": "battleship",  # linked PLCs are not read directly any more
+        "slic_cloud_configured": slic_cloud.configured(),
         "plc_url": plc.active_url(),
         "ai": prefs.active_ai(),
         "slic_cloud": slic_cloud.status(),
@@ -210,11 +234,41 @@ def cloud_influx_status():
     return slic_cloud.ping()
 
 
+class BattleshipSwitchBody(BaseModel):
+    connected: bool
+    user: str = Field(default="", max_length=80)
+    minutes: int = Field(default=slic_cloud.DEFAULT_DISCONNECT_MIN, ge=1, le=slic_cloud.MAX_DISCONNECT_MIN)
+
+
+@app.get("/cloud/battleship", dependencies=[Depends(require_token)])
+def battleship_state():
+    """Whether SLICBOT is reading battleship, or is paused for troubleshooting."""
+    d = slic_cloud.disconnected_state()
+    return {"keys": slic_cloud.has_keys(), "connected": slic_cloud.configured(), "disconnected": d}
+
+
+@app.post("/cloud/battleship", dependencies=[Depends(require_token)])
+def battleship_switch(body: BattleshipSwitchBody):
+    """Troubleshooting switch: stop (or resume) every battleship read.  Read-only either way; a pause ends by itself."""
+    if not slic_cloud.has_keys():
+        raise HTTPException(status_code=400, detail="Battleship is not configured in .env.")
+    d = slic_cloud.set_connected(body.connected, body.user, body.minutes)
+    _invalidate_rigs()
+    return {"keys": True, "connected": slic_cloud.configured(), "disconnected": d}
+
+
+@app.get("/cloud/influx/measurements", dependencies=[Depends(require_token)])
+def cloud_influx_measurements():
+    """Every battleship measurement (one per controller) with its last-data age and field count for the linked rig(s)."""
+    from slicbot import live_values
+    return live_values.discover()
+
+
 @app.get("/cloud/influx/query", dependencies=[Depends(require_token)])
-def cloud_influx_query(q: str):
-    """Run a read-only InfluxQL statement against SLIC cloud (SELECT/SHOW/EXPLAIN)."""
+def cloud_influx_query(q: str, db: str | None = None):
+    """Run a read-only InfluxQL statement against SLIC cloud (SELECT/SHOW/EXPLAIN). db = a rig database."""
     try:
-        return slic_cloud.query(q)
+        return slic_cloud.query(q, db=db)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
@@ -527,8 +581,9 @@ def answer_filter_test(body: FilterTestBody):
 # slicbot.plc is left out: its event-loop thread and lock must outlive a reload.
 _RELOADABLE = (
     "slicbot.config", "slicbot.prefs", "slicbot.envfile", "slicbot.tia_xml", "slicbot.iodb",
-    "slicbot.explain", "slicbot.ladder", "slicbot.logdb", "slicbot.ai", "slicbot.xai_usage", "slicbot.programs",
-    "slicbot.logic_ir", "slicbot.ladder_gates",
+    "slicbot.explain", "slicbot.pin_names", "slicbot.ladder_graph", "slicbot.ladder_readable",
+    "slicbot.ladder", "slicbot.logdb", "slicbot.ai", "slicbot.xai_usage", "slicbot.programs",
+    "slicbot.logic_ir", "slicbot.import_report", "slicbot.logic_pack", "slicbot.instruction_registry", "slicbot.ladder_gates",
     "slicbot.importers.base", "slicbot.importers.detect", "slicbot.importers.proficy_ld",
     "slicbot.importers.proficy", "slicbot.importers.tia", "slicbot.importers.l5x",
     "slicbot.importers.plcopen", "slicbot.importers",
@@ -575,6 +630,11 @@ def plc_live(plc_id: str):
     row = _find_plc(plc_id)
     if row is None:
         raise HTTPException(status_code=404, detail="PLC not found.")
+    if row.get("battleship"):
+        from slicbot import live_values
+        d = live_values.fetch(plc_id)
+        return {"plc_id": plc_id, "online": bool(row.get("online")), "source": "battleship",
+                "time": d.get("time_ms"), "values": d.get("values") or {}, **({"error": d["error"]} if d.get("error") else {})}
     if not row.get("online"):
         # An unreachable PLC holds the OPC read for the full PLC_TIMEOUT; only read ones that answer ping.
         return {"plc_id": plc_id, "online": False, "error": "PLC did not answer the last ping."}
@@ -649,7 +709,7 @@ def _ensure_proficy_ir(plc_id: str, ir: dict | None) -> dict | None:
 
 
 @app.get("/plcs/{plc_id}/ladder", dependencies=[Depends(require_token)])
-def plc_ladder(plc_id: str, block: str = "", dark: bool = False, crew: bool = False):
+def plc_ladder(plc_id: str, block: str = "", dark: bool = False, crew: bool = False, view: str = "readable"):
     """Ladder for one program block. Proficy uses LD block names from the .SwxCF IR."""
     row = _find_plc(plc_id)
     if row is None:
@@ -669,7 +729,7 @@ def plc_ladder(plc_id: str, block: str = "", dark: bool = False, crew: bool = Fa
             "plc_id": plc_id,
             "error": "This PLC has no program yet. Upload one under Admin → Programs.",
             "program": summary,
-            "blocks": blocks,
+            "blocks": [],  # never list the built-in sample sheets for a PLC that has no program
         }
     if summary.get("format") == "proficy_project" and not _drawable_logic(plc_id):
         return {
@@ -685,7 +745,7 @@ def plc_ladder(plc_id: str, block: str = "", dark: bool = False, crew: bool = Fa
     values: dict = {}
     snap_time = None
     matched = 0
-    if row.get("online"):
+    if row.get("online") and not row.get("battleship"):  # battleship PLCs are coloured by the live poll, no direct read
         cached = _last_snap.get(plc_id)
         if cached and time.monotonic() - cached[0] < LADDER_MAX_AGE_S:
             snap = cached[1]
@@ -699,8 +759,19 @@ def plc_ladder(plc_id: str, block: str = "", dark: bool = False, crew: bool = Fa
         matched = sum(1 for tag in ladder._ADDR if values.get(tag) not in (None, "NOT FOUND"))
     # Proficy IR only — do not fall back to TIA sample sheets.
     folder = None if summary.get("format") in {"proficy_project", "plcopen_xml", "l5x"} else programs.xml_dir(plc_id)
-    page, height = ladder.sheet_html(values, which, crew=crew, dark=dark, folder=folder, ir=ir)
+    view = "grid" if (view or "").strip().lower() == "grid" else "readable"
+    page, height = ladder.sheet_html(values, which, crew=crew, dark=dark, folder=folder, ir=ir, view=view)
+    drawn = {}
+    try:
+        from slicbot import logic_ir
+
+        drawn = logic_ir.block_for_sheet(ir, which) or {}
+    except Exception:
+        drawn = {}
     return {
+        "view": view,
+        "layout_source": drawn.get("layout_source") or "",
+        "warning": drawn.get("warning") or "",
         "plc_id": plc_id,
         "block": which,
         "blocks": blocks,
@@ -769,13 +840,112 @@ def _zip_response(name: str, data: bytes) -> Response:
 
 
 @app.get("/plcs/{plc_id}/program-tags", dependencies=[Depends(require_token)])
-def program_tags(plc_id: str):
-    """Tags from the PLC's active uploaded program."""
+def program_tags(plc_id: str, live: int = 0):
+    """Tags from the PLC's active uploaded program.  With live=1 each tag also says whether a live value is coming in."""
     row = _program_plc(plc_id)
     try:
-        return programs.program_tags(plc_id, plc_name=str(row.get("name") or plc_id))
+        out = programs.program_tags(plc_id, plc_name=str(row.get("name") or plc_id))
     except programs.ProgramError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    if out.get("has_program"):
+        from slicbot import tag_notes, xref as _xref
+        notes = tag_notes.load(plc_id)
+        for t in out["tags"]:
+            n = notes.get(_xref.norm_address(t.get("address") or ""))
+            t["note"], t["units"] = (n.get("note", ""), n.get("units", "")) if n else ("", "")
+    if out.get("has_program"):  # where each tag is used: blocks + network numbers (one pass, ~0.1 s)
+        from slicbot import xref
+        index = xref.usage_index(programs.logic_document(plc_id))
+        for t in out["tags"]:
+            t["used_in"] = xref.used_in(index, t.get("address") or "", t.get("name") or "")
+    if live and out.get("has_program"):
+        from slicbot import live_values
+        out["live"] = live_values.merge_tags(out["tags"], live_values.fetch(plc_id), programs.logic_document(plc_id))
+        out["count"] = len(out["tags"])
+    return out
+
+
+@app.get("/plcs/{plc_id}/live-values", dependencies=[Depends(require_token)])
+def plc_live_values(plc_id: str, items: int = 0):
+    """Newest logged values for this PLC from SLIC cloud (read-only, one fixed query, cached 2 s)."""
+    from slicbot import live_values
+    _program_plc(plc_id)
+    out = dict(live_values.fetch(plc_id))
+    if items and out.get("ok") and out.get("values"):  # only when asked: it costs about a second
+        out["items"] = live_values.describe(out["values"], programs.logic_document(plc_id))
+    return out
+
+
+def _history(plc_id: str, tags: str, from_ms: int, to_ms: int, step: str, hold: bool = True):
+    from slicbot import history
+    _program_plc(plc_id)
+    try:
+        return history.fetch(plc_id, [t for t in (tags or "").split(",") if t.strip()], from_ms, to_ms, step,
+                             ir=programs.logic_document(plc_id), hold=hold)
+    except history.HistoryError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except RuntimeError as e:
+        raise HTTPException(status_code=502, detail=str(e))
+
+
+@app.get("/plcs/{plc_id}/history", dependencies=[Depends(require_token)])
+def plc_history(plc_id: str, tags: str = "", from_ms: int = 0, to_ms: int = 0, step: str = "auto", hold: int = 1):
+    """Logged values of the chosen tags between two times (read-only, bucketed, capped). Used for the graph.
+
+    hold=1 (default) carries each tag's last logged value forward, because the logger writes only on change."""
+    return _history(plc_id, tags, from_ms, to_ms, step, bool(hold))
+
+
+@app.get("/plcs/{plc_id}/history.csv", dependencies=[Depends(require_token)])
+def plc_history_csv(plc_id: str, tags: str = "", from_ms: int = 0, to_ms: int = 0, step: str = "auto", tz: str = "UTC"):
+    from slicbot import history
+    data = _history(plc_id, tags, from_ms, to_ms, step, hold=False)
+    row = _program_plc(plc_id)
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", str(row.get("name") or plc_id)).strip("_") or "plc"
+    stamp = datetime.fromtimestamp(data["from_ms"] / 1000, tz=timezone.utc).strftime("%Y%m%d-%H%M")
+    return Response(content=history.to_csv(data, tz), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{safe}-history-{stamp}.csv"'})
+
+
+class TagNoteBody(BaseModel):
+    address: str = Field(max_length=40)
+    note: str = Field(default="", max_length=600)
+    units: str = Field(default="", max_length=40)
+    user: str = Field(default="", max_length=80)
+
+
+@app.get("/plcs/{plc_id}/tag-notes", dependencies=[Depends(require_token)])
+def get_tag_notes(plc_id: str):
+    """Notes people wrote about tags of this PLC (what a value is, its units). Read-only for the PLC itself."""
+    from slicbot import tag_notes
+    _program_plc(plc_id)
+    return {"notes": tag_notes.load(plc_id)}
+
+
+@app.put("/plcs/{plc_id}/tag-notes", dependencies=[Depends(require_token)])
+def put_tag_note(plc_id: str, body: TagNoteBody):
+    """Add, change or remove (empty note and units) one tag note. Stored in the portal folder only."""
+    from slicbot import tag_notes
+    _program_plc(plc_id)
+    try:
+        entry = tag_notes.save_note(plc_id, body.address, body.note, body.units, body.user)
+    except tag_notes.NoteError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"ok": True, "address": tag_notes.norm_address(body.address), "entry": entry}
+
+
+@app.get("/plcs/{plc_id}/program/search", dependencies=[Depends(require_token)])
+def program_search(plc_id: str, q: str = ""):
+    """Symbol search + where-used for the active program: name or address in, address and uses out. Read-only."""
+    from slicbot import xref
+    _program_plc(plc_id)
+    query = (q or "").strip()
+    if len(query) < 2:
+        raise HTTPException(status_code=400, detail="Type at least 2 characters.")
+    ir = programs.logic_document(plc_id)
+    if not ir:
+        raise HTTPException(status_code=400, detail="This PLC has no program yet. Upload one under Admin → Programs.")
+    return xref.search(ir, query)
 
 
 @app.get("/plcs/{plc_id}/program-tags.csv", dependencies=[Depends(require_token)])
@@ -803,6 +973,30 @@ def program_refresh(plc_id: str):
         return result
     except programs.ProgramError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/plcs/{plc_id}/import-report", dependencies=[Depends(require_token)])
+def program_import_report(plc_id: str, text: bool = False):
+    """What the importer understood about the active program (written on every import)."""
+    from fastapi.responses import PlainTextResponse
+    from slicbot import import_report
+
+    _program_plc(plc_id)
+    current = programs.active_id(plc_id)
+    if not current:
+        raise HTTPException(status_code=404, detail="Upload a program first.")
+    folder = programs._plc_dir(plc_id) / current
+    report = import_report.read_report(folder)
+    if report is None:
+        # Older upload: build it from the stored logic.
+        from slicbot import logic_ir
+        ir = logic_ir.read(folder / "logic.json")
+        report = import_report.write_beside(folder, ir) if ir else None
+    if report is None:
+        raise HTTPException(status_code=404, detail="No import report for this program.")
+    if text:
+        return PlainTextResponse(import_report.render_text(report))
+    return report
 
 
 @app.get("/plcs/{plc_id}/programs", dependencies=[Depends(require_token)])
@@ -834,6 +1028,27 @@ async def programs_upload(
         return result
     except programs.ProgramError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+class DeleteProgramsBody(BaseModel):
+    confirm: str = Field(default="", max_length=40)
+    user: str = Field(default="", max_length=80)
+
+
+@app.post("/plcs/{plc_id}/programs/delete-all", dependencies=[Depends(require_token)])
+def programs_delete_all(plc_id: str, body: DeleteProgramsBody):
+    """Temporary admin tool: remove all program versions, the tag list and the tag notes of one PLC.
+
+    Moves them to program_versions/_deleted (recoverable by hand).  The portal checks the admin's password first."""
+    _program_plc(plc_id)
+    if body.confirm != "DELETE ALL":
+        raise HTTPException(status_code=400, detail='Send confirm = "DELETE ALL".')
+    try:
+        out = programs.delete_all(plc_id, by=body.user)
+    except programs.ProgramError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    _invalidate_rigs()
+    return out
 
 
 @app.get("/plcs/{plc_id}/programs/template/download", dependencies=[Depends(require_token)])
@@ -887,20 +1102,37 @@ def knowledge_file(doc_id: str):
 
 
 class AskRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=4000)
+    question: str = Field(default="", max_length=4000)
     role: str = "Technician"
     user_name: str = "web"
     conversation_id: str | None = None
+    request_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{8,64}$")  # lets the portal show live status lines
     history: list[dict] = Field(default_factory=list)
     opc_url: str | None = None
     rig_id: str | None = None
     plc_id: str | None = None
     # responsive may ask one clarifying question; non_responsive answers in one shot (faster).
     response_mode: str | None = None
+    # Optional pasted screenshot (not stored by the API; Laravel may keep a copy for history).
+    image_base64: str | None = Field(default=None, max_length=14_000_000)
+    image_mime: str | None = Field(default=None, pattern=r"^image/(png|jpeg|webp)$")
+
+
+_IMAGE_LOG_COLUMN_READY = False
+
+
+def _ensure_image_log_column() -> None:
+    """questions.image_attached: 1 when a picture came with the question (never the picture itself)."""
+    global _IMAGE_LOG_COLUMN_READY
+    if _IMAGE_LOG_COLUMN_READY:
+        return
+    with logdb._conn() as c:
+        logdb._ensure_column(c, "questions", "image_attached", "INTEGER DEFAULT 0")
+    _IMAGE_LOG_COLUMN_READY = True
 
 
 def _fallback(snaps: list[dict], role: str, provider: str) -> dict:
-    technical = role in ai.TECHNICAL_ROLES
+    technical = ai.canonical_role(role) in ai.TECHNICAL_ROLES
     parts = []
     for snap in snaps:
         body = explain.offline_answer(snap, technical)
@@ -927,14 +1159,23 @@ def _read_for_question(rows: list[dict]) -> tuple[list[dict], str]:
     blocks: list[str] = []
     for row in rows:
         name = row.get("name") or row.get("id") or "PLC"
+        host = row.get("host") or ""
+        where = f"{name} ({host})" if host else name
+        from slicbot import chat_context, live_values
+        if row.get("id") and live_values.mapping(str(row["id"])) and slic_cloud.configured():
+            # Linked to battleship: its logged values are the only live source (no direct PLC read).
+            pid = str(row["id"])
+            text = chat_context.battleship_text(pid, programs.logic_document(pid)) or \
+                "BATTLESHIP LIVE VALUES: not available right now. The current state is UNKNOWN."
+            snaps.append({"error": "values come from battleship logging", "name": name, "plc_id": pid, "battleship": True})
+            blocks.append(f"=== {where} ===\n{text}")
+            continue
         if row.get("online") is False:
             snap = {"error": "PLC did not answer the last ping."}
         else:
             snap = _read_snapshot(row if row.get("opc_url") or row.get("id") else None)
         snap = {**snap, "name": name, "plc_id": row.get("id")}
         snaps.append(snap)
-        host = row.get("host") or ""
-        where = f"{name} ({host})" if host else name
         blocks.append(f"=== {where} ===\n{ai.live_text(snap)}")
     if len(snaps) > 1:
         intro = (
@@ -948,8 +1189,76 @@ def _read_for_question(rows: list[dict]) -> tuple[list[dict], str]:
     return snaps, intro + "\n\n".join(blocks)
 
 
+def _add_battleship_context(rows: list[dict], live_text: str, pack_text: str, question: str, rid: str | None = None, history: list | None = None) -> tuple[str, str]:
+    """Give the answer the battleship values and a lookup of anything the question names. Never raises."""
+    try:
+        from slicbot import chat_context, live_values
+        for row in rows:
+            pid = str(row.get("id") or "")
+            if not pid:
+                continue
+            ir = programs.logic_document(pid)
+            data = live_values.fetch(pid)
+            bt = "" if live_values.mapping(pid) and slic_cloud.has_keys() else chat_context.battleship_text(pid, ir, data)
+            if bt:
+                label = f"=== {row.get('name') or pid} ===\n" if len(rows) > 1 else ""
+                live_text = f"{live_text}\n\n{label}{bt}"
+            try:  # "what happened in the last hour": summarise the logged changes in that window
+                from slicbot import chat_history, chat_links
+                mins = chat_history.wants_window_in_chat(question, history)
+                if mins and live_values.mapping(pid) and slic_cloud.configured():
+                    progress.step(rid, "Reading the logged history for the last " + (f"{mins} min" if mins < 120 else f"{mins / 60:g} h"))
+                    ht = chat_history.summarize(pid, ir, mins, focus=chat_links.candidate_addresses(question, "", ir))
+                    if ht:
+                        live_text = f"{live_text}\n\n{ht}"
+            except Exception:  # noqa: BLE001
+                pass
+            try:
+                named = chat_context._queries(question, ir) if ir else []
+            except Exception:  # noqa: BLE001
+                named = []
+            if named:
+                progress.step(rid, "Looking up in the program: " + ", ".join(named[:4]))
+            sym = chat_context.symbol_text(question, ir, data.get("values") if data.get("ok") else None, pid)
+            if sym:
+                pack_text = f"{pack_text}\n\n{sym}" if pack_text else sym
+            vl = chat_context.values_logic_text(question, pid, ir, data, programs.logic_pack_doc(pid))
+            if vl:
+                progress.step(rid, "Reading the logic where the logged values are used")
+                pack_text = f"{pack_text}\n\n{vl}" if pack_text else vl
+        guide = chat_context.portal_guide(question)
+        if guide:
+            progress.step(rid, "Checking the portal guide")
+            pack_text = f"{pack_text}\n\n{guide}" if pack_text else guide
+    except Exception:  # noqa: BLE001 - extra context must never break an answer
+        pass
+    return live_text, pack_text
+
+
+@app.get("/chat/progress/{request_id}", dependencies=[Depends(require_token)])
+def chat_progress(request_id: str):
+    """Status lines for a question that is being answered (in memory, short text only)."""
+    if not progress.valid(request_id):
+        raise HTTPException(status_code=400, detail="Invalid request id.")
+    return progress.get(request_id)
+
+
 @app.post("/chat/ask", dependencies=[Depends(require_token)])
 def chat_ask(body: AskRequest):
+    question = (body.question or "").strip()
+    has_image = bool(body.image_base64 and body.image_mime)
+    if not question and not has_image:
+        raise HTTPException(status_code=400, detail="Type a question or attach an image.")
+    if not question:
+        question = "What does this image show that is relevant to this rig or its PLCs?"
+    if body.image_base64 and not body.image_mime:
+        raise HTTPException(status_code=400, detail="image_mime is required with image_base64.")
+    if body.image_mime and not body.image_base64:
+        raise HTTPException(status_code=400, detail="image_base64 is required with image_mime.")
+
+    rid = body.request_id
+    progress.start(rid)
+    progress.step(rid, "Reading your question" + (" and the picture" if has_image else ""))
     rows: list[dict] = []
     if body.plc_id:
         found = _find_plc(body.plc_id)
@@ -957,16 +1266,18 @@ def chat_ask(body: AskRequest):
             rows = [found]
     elif body.rig_id:
         on_rig = [p for p in _rigs_rows() if p.get("rig_id") == body.rig_id]
-        rows = choose_plcs(body.question, on_rig)
+        rows = choose_plcs(question, on_rig)
     if not rows and body.opc_url:
         rows = [{"opc_url": body.opc_url, "name": "PLC", "online": True}]
+    if rows:
+        progress.step(rid, "Working on: " + ", ".join(str(r.get("name") or "PLC") for r in rows[:3]))
     packs: list[str] = []
     versions: list[str] = []
     pack_parts: list[str] = []
     for row in rows:
         pack = _pack_name(row)
         # Each PLC uses only its own uploaded program; there is no shared pack between PLCs.
-        own = programs.pack_text(str(row.get("id") or ""), pack) if row.get("id") else None
+        own = programs.pack_text(str(row.get("id") or ""), pack, question) if row.get("id") else None
         if not own:
             continue
         key = f"{pack}@{row.get('id')}"
@@ -980,10 +1291,13 @@ def chat_ask(body: AskRequest):
             pack_parts.append(f"## {heading}\n{text}" if len(rows) > 1 else text)
     pack_text = "\n\n".join(pack_parts)
     pack_version = ", ".join(versions)[:80] or "none"
+    progress.step(rid, "Selecting the parts of the program that match your question")
+    progress.step(rid, "Reading the latest values logged from the rig")
     snaps, live_text = _read_for_question(rows)
     if not snaps:
         snaps = [{"error": "This rig has no PLCs.", "name": "PLC"}]
         live_text = ai.live_text(snaps[0])
+    live_text, pack_text = _add_battleship_context(rows, live_text, pack_text, question, rid, body.history)
     snap = snaps[0]
     provider = prefs.active_ai()
     conv_id = body.conversation_id or str(uuid.uuid4())
@@ -992,18 +1306,61 @@ def chat_ask(body: AskRequest):
     if explain.ai_block_reason():
         res, status = _fallback(snaps, role, provider), "no_ai"
     else:
+        progress.step(rid, "Asking the AI to write the answer (the slowest step, up to about a minute)")
         try:
             res = ai.ask(
-                body.question, pack_text, live_text, body.history or [],
+                question, pack_text, live_text, body.history or [],
                 provider=provider, role=role,
                 response_mode=body.response_mode or "non_responsive",
+                image_base64=body.image_base64 if has_image else None,
+                image_mime=body.image_mime if has_image else None,
             )
             status = "answered"
         except Exception:
             res, status = _fallback(snaps, role, provider), "error"
+    progress.done(rid)
+    try:  # every address in the answer reads as TagName (Address); wording only, never changes a value
+        from slicbot import chat_context
+        ir_main = programs.logic_document(str(rows[0].get("id"))) if rows and rows[0].get("id") else None
+        if ir_main and isinstance(res.get("answer"), str):
+            res["answer"] = chat_context.annotate_addresses(res["answer"], chat_context.symbol_map(ir_main))
+    except Exception:  # noqa: BLE001
+        pass
+
+    link = None
+    link_note = ""
+    try:  # one-click History link; built here from checked tags, never written by the AI
+        from slicbot import chat_context, chat_links, history, live_values
+        if not chat_links.wants_history(question):
+            link_note = "no graph/table wording in the question"
+        elif not (rows and rows[0].get("id")):
+            link_note = "no PLC selected"
+        else:
+            # the first PLC on this chat that is linked to battleship (the chat may cover several PLCs)
+            row_l = next((r for r in rows if r.get("id") and live_values.mapping(str(r["id"]))), rows[0])
+            pid = str(row_l["id"])
+            m = live_values.mapping(pid)
+            if m is None or not slic_cloud.configured():
+                link_note = f"PLC {row_l.get('name')} not linked to battleship, or battleship not configured"
+            else:
+                ir_l = programs.logic_document(pid)
+                logged = history.logged_columns(pid, m)
+                link = chat_links.build(question, res["answer"], ir_l, logged,
+                                        str(row_l.get("rig_id") or body.rig_id or ""), pid, body.history)
+                if link:
+                    res["answer"] += chat_links.markdown(link, chat_context.symbol_map(ir_l), chat_links.prefers_table(question))
+                else:
+                    link_note = (f"no link built (logged columns: {len(logged)}, history turns: {len(body.history or [])}, "
+                                 f"rig_id={str(row_l.get('rig_id') or body.rig_id or '')[:60]!r}, plc_id={pid[:60]!r}, "
+                                 f"first logged: {sorted(logged)[:3]})")
+    except Exception as exc:  # noqa: BLE001
+        link, link_note = None, "error: " + str(exc)[:200]
+    if link_note:
+        print(f"[history-link] none: {link_note}", flush=True)
 
     rig_id = body.rig_id or (rows[0].get("rig_id") if rows else None) or config.RIG_ID
-    logdb.ensure_conversation(conv_id, user_id=body.user_name or "web", role=role, rig_id=rig_id, title=body.question)
+    _ensure_image_log_column()
+    logdb.ensure_conversation(conv_id, user_id=body.user_name or "web", role=role, rig_id=rig_id, title=question)
     qid = logdb.log_question(
         conversation_id=conv_id,
         rig_id=rig_id,
@@ -1011,7 +1368,7 @@ def chat_ask(body: AskRequest):
         role=role,
         machine=", ".join(s.get("name") or "PLC" for s in snaps)[:80],
         pack_version=pack_version,
-        question_text=body.question,
+        question_text=question,
         tag_snapshot=snap,
         answer_text=res["answer"],
         status=status,
@@ -1024,6 +1381,7 @@ def chat_ask(body: AskRequest):
         latency_ms=res["latency_ms"],
         cache_hit=int(res["cache_hit"]),
         tech_notes=res.get("tech_notes") or "",
+        image_attached=int(has_image),
     )
     return {
         "conversation_id": conv_id,
@@ -1037,4 +1395,6 @@ def chat_ask(body: AskRequest):
         "latency_ms": res["latency_ms"],
         "status": status,
         "values": snap.get("values") or {},
+        "history_link": link,
+        "history_link_note": link_note,
     }

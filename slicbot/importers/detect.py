@@ -6,6 +6,8 @@ from pathlib import Path
 from slicbot.importers.base import Detection
 from slicbot.importers.l5x import looks_like_l5x
 from slicbot.importers.plcopen import looks_like_plcopen
+from slicbot.importers.step7 import looks_like_awl, looks_like_symbols
+from slicbot.importers.step7_project import looks_like_project as looks_like_s7_project
 from slicbot.importers.proficy import _is_pme_block_xml
 
 _AP_RE = (".ap11", ".ap12", ".ap13", ".ap14", ".ap15", ".ap16", ".ap17", ".ap18", ".ap19", ".ap20", ".ap21")
@@ -57,6 +59,22 @@ def detect_members(members: list[tuple[str, bytes]], file_name: str = "") -> Det
             label="Allen-Bradley / Rockwell L5X export",
             supported=True,
             message="Rockwell L5X ladder routines.",
+        )
+
+    # Siemens STEP 7 Classic exported sources (.awl + symbol table)
+    in_project = looks_like_s7_project(members)
+    # AWL files inside a project's s7asrcom folder are library samples, not the program.
+    if any(
+        looks_like_awl(name, data) and not (in_project and "/s7asrcom/" in "/" + name.replace("\\", "/").lower())
+        for name, data in members
+        if not (in_project and not name.lower().endswith(".awl"))
+    ):
+        return Detection(
+            vendor="step7",
+            format="step7_source",
+            label="Siemens STEP 7 Classic source (.awl)",
+            supported=True,
+            message="STEP 7 Classic AWL source with optional symbol table.",
         )
 
     # PLCopen XML ladder
@@ -153,7 +171,15 @@ def detect_members(members: list[tuple[str, bytes]], file_name: str = "") -> Det
             message="Omron importer is not implemented yet.",
         )
 
-    # Step7 classic
+    # Step7 classic project folder (SIMATIC Manager archive: dBase files)
+    if looks_like_s7_project(members):
+        return Detection(
+            vendor="step7",
+            format="step7_project",
+            label="Siemens STEP 7 Classic project",
+            supported=True,
+            message="STEP 7 Classic project: symbols, block list, interfaces and data block layouts.",
+        )
     if any(b.endswith((".s7p", ".s7wot", ".zip.bak")) for b in basenames) or any(
         "/s7/" in p or "step7" in p or p.endswith(".s7p") for p in lowers
     ):
@@ -162,7 +188,10 @@ def detect_members(members: list[tuple[str, bytes]], file_name: str = "") -> Det
             format="step7_project",
             label="Siemens Step7 classic project",
             supported=False,
-            message="Step7 classic importer is not implemented yet.",
+            message=(
+                "This STEP 7 project has no readable block database (ombstx/offline/.../BAUSTEIN.DBF). "
+                "Upload the whole project folder, or the exported .awl sources and symbol table."
+            ),
         )
 
     # Loose .xml that looks like SimaticML

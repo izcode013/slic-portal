@@ -165,7 +165,7 @@ def test_breakout_golden(sample_ir):
     assert makeup.get("warning") == "cross-reference out of date: validate the project in Machine Edition"
     from slicbot import ladder
 
-    html, _height = ladder.sheet_html({}, "BreakOut", ir=sample_ir)
+    html, _height = ladder.sheet_html({}, "BreakOut", ir=sample_ir, view="grid")
     assert "cross-reference out of date: validate the project in Machine Edition" in html
     assert "Approximate layout" not in html
     assert "DIV_INT" in html
@@ -226,13 +226,13 @@ def test_stale_xref_rule_keeps_other_mismatches_approximate():
 def test_grid_renderer_draws_aa_and_pulldown(sample_ir):
     from slicbot import ladder
 
-    html, _height = ladder.sheet_html({}, "AAHydraulicsAddressing", ir=sample_ir)
+    html, _height = ladder.sheet_html({}, "AAHydraulicsAddressing", ir=sample_ir, view="grid")
     assert "MOVE_INT" in html
     assert "AI1006" in html
     assert "%AI1006" in html
     assert "Pressure Tranducer Inputs" in html
     assert "grid-sheet" in html
-    pull, _height = ladder.sheet_html({}, "PullDown", ir=sample_ir)
+    pull, _height = ladder.sheet_html({}, "PullDown", ir=sample_ir, view="grid")
     assert "SCALE_INT" in pull
     assert "PD_Enable" in pull
     assert "Approximate layout" not in pull
@@ -248,6 +248,6 @@ def test_tia_sheet_stays_on_branch_drawing():
     key = "TP1" if logic_ir.block_for_sheet(ir, "TP1") else (ir["blocks"][0]["key"] if ir.get("blocks") else "")
     if not key:
         pytest.skip("no TIA block")
-    html, _height = ladder.sheet_html({}, key, ir=ir)
+    html, _height = ladder.sheet_html({}, key, ir=ir, view="grid")
     assert 'class="grid-sheet"' not in html
     assert 'class="network"' in html

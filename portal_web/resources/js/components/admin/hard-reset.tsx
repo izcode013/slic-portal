@@ -61,7 +61,7 @@ export function HardReset() {
                 {running ? 'Resetting…' : 'Hard reset'}
             </Button>
 
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <p className="text-sm text-destructive-text">{error}</p>}
             {result && (
                 <div className="space-y-1 rounded-md bg-muted p-3 text-sm">
                     <p className="font-medium">
@@ -76,7 +76,7 @@ export function HardReset() {
                         the new check.
                     </p>
                     {result.failed.map((f) => (
-                        <p key={f} className="text-destructive">
+                        <p key={f} className="text-destructive-text">
                             {f}
                         </p>
                     ))}

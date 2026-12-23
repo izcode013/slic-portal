@@ -98,8 +98,8 @@ function RigCard({ rig }: { rig: Rig }) {
                     <Badge
                         className={
                             online
-                                ? 'border-transparent bg-emerald-600 text-white'
-                                : 'border-transparent bg-red-600 text-white'
+                                ? 'border-transparent bg-emerald-600 text-white dark:bg-success dark:text-success-foreground'
+                                : 'border-transparent bg-red-600 text-white dark:bg-muted dark:text-foreground'
                         }
                     >
                         <StatusDot

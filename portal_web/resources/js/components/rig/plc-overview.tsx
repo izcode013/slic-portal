@@ -1,30 +1,41 @@
-import { Deferred, router, usePage } from '@inertiajs/react';
+import { Deferred, Link, router, usePage } from '@inertiajs/react';
 import { useEcho } from '@laravel/echo-react';
 import {
-    Binary,
+    ArrowLeft,
     BookOpen,
-    Download,
+    ChevronDown,
+    ChevronUp,
     GitBranch,
     List,
     RefreshCw,
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useConfirmDownload } from '@/components/download-confirm';
 import { DocList } from '@/components/rig/knowledge-sheet';
 import { PlcDetails } from '@/components/rig/plc-details';
-import { PlcLadder } from '@/components/rig/plc-ladder';
-import { PlcProgramTags } from '@/components/rig/plc-program-tags';
+import { type LadderJumpTarget, PlcLadder } from '@/components/rig/plc-ladder';
+import {
+    PlcProgramTags,
+    TAG_NOTE_ROLES,
+} from '@/components/rig/plc-program-tags';
 import { StatusDot } from '@/components/status-dot';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { toast } from 'sonner';
-import { localTime, rigParam, sendJson } from '@/lib/http';
-import { cn } from '@/lib/utils';
+import { fileStem } from '@/lib/download';
+import { rigParam, sendJson } from '@/lib/http';
+import {
+    type HistoryTag,
+    type HistoryView,
+    openHistoryPage,
+} from '@/lib/tag-history';
+import { normTagAddress, useTagSelection } from '@/lib/tag-selection';
 import { live } from '@/routes/rigs';
 import type { KbDoc, Plc, PlcSnapshot, Rig } from '@/types/portal';
 
-type Panel = 'ladder' | 'tags' | 'program-tags' | 'docs' | null;
+type Panel = PlcPanel | null;
 
 function changeText(changes?: {
     blocks_added?: string[];
@@ -80,41 +91,98 @@ function programLine(plc: Plc): string {
         : 'No program yet';
 }
 
-function PlcRow({
+export const PANELS = ['ladder', 'program-tags', 'docs'] as const;
+
+export type PlcPanel = (typeof PANELS)[number];
+
+export function parsePanel(value: string | null | undefined): Panel {
+    // Old ?panel=tags links (the former separate live values panel) open Tags.
+    if (value === 'tags') {
+        return 'program-tags';
+    }
+    // Old symbol search links open the ladder; its search box takes the ?q= text.
+    if (value === 'symbol-search') {
+        return 'ladder';
+    }
+
+    return PANELS.includes(value as PlcPanel) ? (value as PlcPanel) : null;
+}
+
+/** Short label for the PLCs tab: the part before " - ", else the whole name, clipped. */
+export function plcTabLabel(name: string, max = 18): string {
+    const trimmed = name.trim();
+    const dash = trimmed.indexOf(' - ');
+    const base = dash > 0 ? trimmed.slice(0, dash).trim() : trimmed;
+
+    return base.length > max ? `${base.slice(0, max - 1).trimEnd()}…` : base;
+}
+
+function uptimeText(plc: Plc): string {
+    return plc.online ? plc.uptime_label || '—' : 'Offline';
+}
+
+/** One selected PLC, full width: summary, tools and the open panel (ladder, tags, …). */
+export function PlcDetail({
     plc,
     snap,
-    selected,
     docs,
     onSplit,
+    onBack,
+    initialPanel = null,
+    initialTarget = null,
+    onPanelChange,
 }: {
     plc: Plc;
     snap?: PlcSnapshot;
-    selected: boolean;
     docs?: KbDoc[];
     onSplit?: (doc: KbDoc) => void;
+    onBack: () => void;
+    initialPanel?: Panel;
+    initialTarget?: LadderJumpTarget | null;
+    onPanelChange?: (panel: Panel) => void;
 }) {
-    const [open, setOpen] = useState(false);
-    const [panel, setPanel] = useState<Panel>(null);
-    const ref = useRef<HTMLLIElement>(null);
+    const [panel, setPanel] = useState<Panel>(initialPanel);
+    // Details collapse while a panel is open so the ladder gets the height.
+    const [detailsOpen, setDetailsOpen] = useState(false);
+    const panelChange = useRef(onPanelChange);
 
     useEffect(() => {
-        if (selected) {
-            ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    }, [selected]);
+        panelChange.current = onPanelChange;
+    });
+
+    useEffect(() => {
+        panelChange.current?.(panel);
+    }, [panel]);
 
     function togglePanel(next: Panel) {
         setPanel((cur) => (cur === next ? null : next));
     }
 
     const hasProgram = Boolean(plc.program?.has_program);
-    const [csvError, setCsvError] = useState<string | null>(null);
-    const [csvBusy, setCsvBusy] = useState(false);
-    const role = usePage().props.auth.user?.role;
+    const download = useConfirmDownload();
+    const user = usePage().props.auth.user;
+    const userId = user?.id ?? 'anon';
+    const selection = useTagSelection(userId, plc.id);
+    const openHistory = (view: HistoryView) =>
+        openHistoryPage(
+            plc.rig_id,
+            plc.id,
+            selection.addresses.map((address) => ({ address, name: address })),
+            view,
+            (url) => router.visit(url),
+        );
+    const historyKeys = useMemo(
+        () => new Set(selection.addresses.map(normTagAddress)),
+        [selection.addresses],
+    );
+    const role = user?.role;
     const canRefresh = role === 'Admin' || role === 'Technician';
     const [refreshBusy, setRefreshBusy] = useState(false);
     const [refreshError, setRefreshError] = useState<string | null>(null);
     const [ladderReload, setLadderReload] = useState(0);
+    const [ladderTarget, setLadderTarget] = useState<LadderJumpTarget | null>(
+        initialTarget,
+    );
     const [refreshedAt, setRefreshedAt] = useState(
         plc.program?.refreshed_at ?? null,
     );
@@ -170,152 +238,128 @@ function PlcRow({
         }
     };
 
-    const downloadCsv = async () => {
-        setCsvBusy(true);
-        setCsvError(null);
-        try {
-            const res = await fetch(
-                `/rigs/${rigParam(plc.rig_id)}/plcs/${encodeURIComponent(plc.id)}/program-tags.csv`,
-                { credentials: 'same-origin' },
-            );
-            if (!res.ok) {
-                const body = (await res.json().catch(() => ({}))) as {
-                    message?: string;
-                };
-                throw new Error(body.message || `CSV failed (${res.status})`);
-            }
-            const blob = await res.blob();
-            const header = res.headers.get('Content-Disposition') || '';
-            const match = header.match(/filename="?([^";]+)"?/i);
-            const href = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = href;
-            link.download = match?.[1] || `${plc.name}-program-tags.csv`;
-            link.click();
-            URL.revokeObjectURL(href);
-        } catch (e) {
-            setCsvError(e instanceof Error ? e.message : String(e));
-        } finally {
-            setCsvBusy(false);
+    const downloadTagList = () =>
+        download.ask({
+            url: `/rigs/${rigParam(plc.rig_id)}/plcs/${encodeURIComponent(plc.id)}/program-tags.csv`,
+            filename: `${fileStem(plc.name)}-program-tags.csv`,
+            detail: 'every tag in the active uploaded program',
+        });
+
+    const toggleHistoryTag = (tag: HistoryTag, on: boolean) => {
+        if (on) {
+            selection.add(tag.address);
+        } else {
+            selection.remove(tag.address);
         }
     };
-    // Ladder can open offline to show structure (or a clear format message). Live tags still need online.
+    // Ladder can open offline to show structure (or a clear format message).
+    // Battleship live values do not need the PLC online.
     const canLadder = plc.online || hasProgram;
 
-    return (
-        <li
-            ref={ref}
-            className={cn(
-                'overflow-hidden rounded-xl border bg-card transition-shadow',
-                selected && 'ring-2 ring-primary',
-            )}
-        >
-            <button
-                type="button"
-                aria-expanded={open}
-                onClick={() => setOpen((o) => !o)}
-                className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-muted/50"
-            >
-                <StatusDot online={plc.online} className="mt-1.5" />
-                <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium">{plc.name}</span>
-                        <Badge variant={plc.online ? 'default' : 'secondary'}>
-                            {plc.online ? 'Online' : 'Offline'}
-                        </Badge>
-                    </div>
-                    {plc.equipment && (
-                        <p className="mt-0.5 text-sm font-semibold">
-                            {plc.equipment}
-                        </p>
-                    )}
-                    <p className="truncate font-mono text-xs text-muted-foreground">
-                        {plc.host}
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                        {programLine(plc)}
-                    </p>
-                </div>
-                <dl className="hidden shrink-0 grid-cols-2 gap-x-4 gap-y-0.5 text-right text-xs sm:grid">
-                    <dt className="text-muted-foreground">Uptime</dt>
-                    <dd className="tabular-nums">
-                        {plc.online ? plc.uptime_label || '—' : 'Offline'}
-                    </dd>
-                    <dt className="text-muted-foreground">Ping</dt>
-                    <dd className="tabular-nums">
-                        {plc.latency_ms != null
-                            ? `${Math.round(plc.latency_ms)} ms`
-                            : '—'}
-                    </dd>
-                </dl>
-            </button>
+    const showDetails = panel === null || detailsOpen;
 
-            {open && (
-                <div className="space-y-3 border-t px-4 py-3">
-                    <section className="space-y-2">
-                        <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                            Overview
-                        </h3>
-                        <dl className="grid gap-2 text-sm sm:grid-cols-2">
-                            <div>
-                                <dt className="text-xs text-muted-foreground">
-                                    Program
-                                </dt>
-                                <dd className="font-medium">
-                                    {plc.program?.has_program
-                                        ? plc.program.name ||
-                                          plc.program.pack ||
-                                          'Program'
-                                        : '—'}
-                                </dd>
-                            </div>
-                            <div>
-                                <dt className="text-xs text-muted-foreground">
-                                    Version
-                                </dt>
-                                <dd className="font-medium">
-                                    {plc.program?.has_program
-                                        ? `Version ${plc.program.number}`
-                                        : 'No program yet'}
-                                </dd>
-                            </div>
-                            <div>
-                                <dt className="text-xs text-muted-foreground">
-                                    Uptime
-                                </dt>
-                                <dd className="tabular-nums">
-                                    {plc.online
-                                        ? plc.uptime_label || '—'
-                                        : 'Offline'}
-                                </dd>
-                            </div>
-                            <div>
-                                <dt className="text-xs text-muted-foreground">
-                                    Ping
-                                </dt>
-                                <dd className="tabular-nums">
-                                    {plc.latency_ms != null
-                                        ? `${Math.round(plc.latency_ms)} ms`
-                                        : '—'}
-                                </dd>
-                            </div>
-                        </dl>
-                        <PlcDetails
-                            plc={plc}
-                            omit={['equipment']}
-                            className="border-t pt-3"
-                        />
-                        {plc.notes && (
-                            <p className="text-xs text-muted-foreground">
-                                {plc.notes}
+    return (
+        <div className="flex min-w-0 flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="-ml-2"
+                    onClick={onBack}
+                >
+                    <ArrowLeft />
+                    All PLCs
+                </Button>
+                <StatusDot online={plc.online} />
+                <h2 className="font-medium">{plc.name}</h2>
+                <Badge variant={plc.online ? 'default' : 'secondary'}>
+                    {plc.online ? 'Online' : 'Offline'}
+                </Badge>
+                {plc.equipment &&
+                    !plc.name
+                        .toLowerCase()
+                        .includes(plc.equipment.trim().toLowerCase()) && (
+                        <span className="text-sm font-semibold">
+                            {plc.equipment}
+                        </span>
+                    )}
+                {!showDetails && (
+                    <span className="text-xs text-muted-foreground">
+                        {programLine(plc)} · {uptimeText(plc)}
+                    </span>
+                )}
+                {panel !== null && (
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="ml-auto"
+                        aria-expanded={detailsOpen}
+                        onClick={() => setDetailsOpen((o) => !o)}
+                    >
+                        {detailsOpen ? <ChevronUp /> : <ChevronDown />}
+                        {detailsOpen ? 'Hide details' : 'Details'}
+                    </Button>
+                )}
+            </div>
+
+            {
+                <div className="space-y-3">
+                    {showDetails && (
+                        <section className="space-y-2 rounded-xl border bg-card px-4 py-3">
+                            <p className="truncate font-mono text-xs text-muted-foreground">
+                                {plc.host}
                             </p>
-                        )}
-                    </section>
+                            <dl className="grid gap-2 text-sm sm:grid-cols-3">
+                                <div>
+                                    <dt className="text-xs text-muted-foreground">
+                                        Program
+                                    </dt>
+                                    <dd className="font-medium">
+                                        {plc.program?.has_program
+                                            ? plc.program.name ||
+                                              plc.program.pack ||
+                                              'Program'
+                                            : '—'}
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt className="text-xs text-muted-foreground">
+                                        Version
+                                    </dt>
+                                    <dd className="font-medium">
+                                        {plc.program?.has_program
+                                            ? `Version ${plc.program.number}`
+                                            : 'No program yet'}
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt className="text-xs text-muted-foreground">
+                                        Uptime
+                                    </dt>
+                                    <dd className="tabular-nums">
+                                        {uptimeText(plc)}
+                                    </dd>
+                                </div>
+                            </dl>
+                            <PlcDetails
+                                plc={plc}
+                                omit={['equipment']}
+                                className="border-t pt-3"
+                            />
+                            {plc.notes && (
+                                <p className="text-xs text-muted-foreground">
+                                    {plc.notes}
+                                </p>
+                            )}
+                        </section>
+                    )}
 
                     <div
                         role="tablist"
                         aria-label={`${plc.name} tools`}
-                        className="flex flex-wrap gap-2"
+                        className="flex flex-wrap items-center justify-start gap-2"
                     >
                         <Button
                             type="button"
@@ -335,8 +379,9 @@ function PlcRow({
                             Ladder logic
                         </Button>
                         {canRefresh && (
+                            // The wrapper keeps the tooltip when the button is disabled.
                             <span
-                                className="inline-flex flex-col items-start gap-1"
+                                className="inline-flex"
                                 title={
                                     !hasProgram
                                         ? 'Upload a program first'
@@ -366,14 +411,6 @@ function PlcRow({
                                         <span className="absolute top-1 right-1 size-1.5 rounded-full bg-amber-500" />
                                     )}
                                 </Button>
-                                {hasProgram && (
-                                    <span className="text-[11px] text-muted-foreground">
-                                        {refreshedLabel(
-                                            refreshedAt,
-                                            readerVersion,
-                                        )}
-                                    </span>
-                                )}
                             </span>
                         )}
                         <Button
@@ -385,43 +422,13 @@ function PlcRow({
                             disabled={!hasProgram}
                             title={
                                 hasProgram
-                                    ? 'Tags from the uploaded program'
+                                    ? 'Tags from the uploaded program, with live values'
                                     : 'Upload a program under Admin → Programs'
                             }
                             onClick={() => togglePanel('program-tags')}
                         >
                             <List />
-                            Program tags
-                        </Button>
-                        <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            disabled={!hasProgram || csvBusy}
-                            title={
-                                hasProgram
-                                    ? `Create a CSV of the program tags for ${plc.name}`
-                                    : 'Upload a program under Admin → Programs'
-                            }
-                            onClick={() => void downloadCsv()}
-                        >
-                            {csvBusy ? <Spinner /> : <Download />}
-                            Create CSV
-                        </Button>
-                        <Button
-                            type="button"
-                            size="sm"
-                            variant={panel === 'tags' ? 'default' : 'outline'}
-                            disabled={!plc.online}
-                            title={
-                                plc.online
-                                    ? 'Live tag values'
-                                    : 'Connect to the PLC to read tags'
-                            }
-                            onClick={() => togglePanel('tags')}
-                        >
-                            <Binary />
-                            Live tag values
+                            Tags
                         </Button>
                         <Button
                             type="button"
@@ -433,12 +440,16 @@ function PlcRow({
                             Documentation
                         </Button>
                     </div>
+                    {canRefresh &&
+                        hasProgram &&
+                        refreshedLabel(refreshedAt, readerVersion) && (
+                            <p className="-mt-1 text-[11px] text-muted-foreground">
+                                {refreshedLabel(refreshedAt, readerVersion)}
+                            </p>
+                        )}
 
-                    {csvError && (
-                        <p className="text-sm text-destructive">{csvError}</p>
-                    )}
                     {refreshError && (
-                        <p className="text-sm text-destructive">
+                        <p className="text-sm text-destructive-text">
                             {refreshError}
                         </p>
                     )}
@@ -448,39 +459,38 @@ function PlcRow({
                             rigId={plc.rig_id}
                             plcId={plc.id}
                             plcName={plc.name}
+                            onOpenAddress={(address) => {
+                                setLadderTarget({
+                                    block: '',
+                                    network: null,
+                                    nonce: Date.now(),
+                                    searchQuery: address,
+                                });
+                                setPanel('ladder');
+                            }}
+                            selected={historyKeys}
+                            onToggleTag={toggleHistoryTag}
+                            onClearSelection={selection.clear}
+                            onPruneSelection={selection.prune}
+                            onOpenHistory={openHistory}
+                            onDownloadTagList={downloadTagList}
+                            canEditNotes={TAG_NOTE_ROLES.includes(role ?? '')}
                         />
                     )}
+
+                    {download.dialog}
 
                     {panel === 'ladder' && canLadder && (
                         <PlcLadder
                             rigId={plc.rig_id}
                             plcId={plc.id}
+                            online={plc.online}
+                            liveSource={plc.source}
+                            dataAgeS={plc.data_age_s}
                             tick={snap?.time}
                             reload={ladderReload}
+                            target={ladderTarget}
                         />
-                    )}
-
-                    {panel === 'tags' && plc.online && (
-                        <div className="space-y-1">
-                            {snap?.time && (
-                                <p className="text-xs text-muted-foreground">
-                                    {localTime(snap.time)}
-                                </p>
-                            )}
-                            {!snap ? (
-                                <p className="flex items-center gap-2 py-2 text-sm text-muted-foreground">
-                                    <Spinner /> Reading the PLC…
-                                </p>
-                            ) : snap.error ? (
-                                <p className="py-2 text-sm text-destructive">
-                                    {snap.error}
-                                </p>
-                            ) : (
-                                <pre className="max-h-[60vh] overflow-auto rounded-md bg-muted p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap">
-                                    {snap.live_text || 'No values returned.'}
-                                </pre>
-                            )}
-                        </div>
                     )}
 
                     {panel === 'docs' && (
@@ -493,30 +503,193 @@ function PlcRow({
                                 </div>
                             }
                         >
-                            <div className="-mx-4">
+                            <div className="overflow-hidden rounded-xl border">
                                 <DocList docs={docs ?? []} onSplit={onSplit} />
                             </div>
                         </Deferred>
                     )}
                 </div>
-            )}
-        </li>
+            }
+        </div>
     );
 }
 
-/** PLCs on one rig: open a row for overview, program, ladder, live tags and docs. */
+function ProgramCell({ plc }: { plc: Plc }) {
+    if (!plc.program) {
+        return <span className="text-muted-foreground">—</span>;
+    }
+
+    return (
+        <>
+            <span className="font-medium">
+                {plc.program.name || plc.program.pack || 'Program'}
+            </span>
+            <span className="text-muted-foreground">
+                {' '}
+                · {plc.program.has_program ? `v${plc.program.number}` : 'none'}
+            </span>
+        </>
+    );
+}
+
+/** Overview tab: one card per PLC. Opening a card selects it in the PLCs tab. */
+export function PlcCards({
+    plcs,
+    plcUrl,
+}: {
+    plcs: Plc[];
+    plcUrl: (plcId: string) => string;
+}) {
+    if (!plcs.length) {
+        return (
+            <p className="py-12 text-center text-sm text-muted-foreground">
+                This rig has no PLCs yet.
+            </p>
+        );
+    }
+
+    return (
+        <ul className="space-y-3">
+            {plcs.map((plc) => (
+                <li key={plc.id}>
+                    <Link
+                        href={plcUrl(plc.id)}
+                        prefetch
+                        title={`Open ${plc.name} in the PLCs tab`}
+                        className="flex w-full items-start gap-3 rounded-xl border bg-card px-4 py-3 text-left hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    >
+                        <StatusDot online={plc.online} className="mt-1.5" />
+                        <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-medium">{plc.name}</span>
+                                <Badge
+                                    variant={
+                                        plc.online ? 'default' : 'secondary'
+                                    }
+                                >
+                                    {plc.online ? 'Online' : 'Offline'}
+                                </Badge>
+                            </div>
+                            {plc.equipment && (
+                                <p className="mt-0.5 text-sm font-semibold">
+                                    {plc.equipment}
+                                </p>
+                            )}
+                            <p className="truncate font-mono text-xs text-muted-foreground">
+                                {plc.host}
+                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                                {programLine(plc)}
+                            </p>
+                        </div>
+                        <dl className="hidden shrink-0 grid-cols-2 gap-x-4 gap-y-0.5 text-right text-xs sm:grid">
+                            <dt className="text-muted-foreground">Uptime</dt>
+                            <dd className="tabular-nums">{uptimeText(plc)}</dd>
+                        </dl>
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+/** PLCs tab list view. Clicking a row selects that PLC. */
+function PlcTable({
+    plcs,
+    onSelect,
+}: {
+    plcs: Plc[];
+    onSelect: (plcId: string) => void;
+}) {
+    return (
+        <div className="overflow-x-auto rounded-lg border">
+            <table className="w-full text-sm">
+                <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+                    <tr>
+                        <th className="px-3 py-2 font-medium">PLC</th>
+                        <th className="px-3 py-2 font-medium">Equipment</th>
+                        <th className="px-3 py-2 font-medium">Program</th>
+                        <th className="px-3 py-2 font-medium">Address</th>
+                        <th className="px-3 py-2 font-medium">Uptime</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {plcs.map((plc) => (
+                        <tr
+                            key={plc.id}
+                            onClick={() => onSelect(plc.id)}
+                            className="cursor-pointer border-t hover:bg-muted/50"
+                        >
+                            <td className="px-3 py-2">
+                                <button
+                                    type="button"
+                                    title={`Open ${plc.name}`}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onSelect(plc.id);
+                                    }}
+                                    className="flex items-center gap-2 text-left font-medium hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                >
+                                    <StatusDot online={plc.online} />
+                                    {plc.name}
+                                </button>
+                            </td>
+                            <td className="px-3 py-2 font-semibold">
+                                {plc.equipment || (
+                                    <span className="font-normal text-muted-foreground">
+                                        —
+                                    </span>
+                                )}
+                            </td>
+                            <td className="px-3 py-2 text-xs">
+                                <ProgramCell plc={plc} />
+                            </td>
+                            <td className="px-3 py-2 font-mono text-xs">
+                                {plc.host}
+                            </td>
+                            <td className="px-3 py-2">{uptimeText(plc)}</td>
+                        </tr>
+                    ))}
+                    {plcs.length === 0 && (
+                        <tr>
+                            <td
+                                colSpan={5}
+                                className="px-3 py-6 text-center text-muted-foreground"
+                            >
+                                No PLCs on this rig yet.
+                            </td>
+                        </tr>
+                    )}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
+/**
+ * PLCs tab: the table of PLCs, or (when one is selected in the URL) that PLC's detail
+ * view taking over the whole tab.
+ */
 export function PlcOverview({
     rig,
     channel,
     selectedPlc,
+    initialPanel = null,
+    initialTarget = null,
     docs,
     onSplit,
+    onSelect,
+    onPanelChange,
 }: {
     rig: Rig;
     channel: string;
     selectedPlc?: string | null;
+    initialPanel?: Panel;
+    initialTarget?: LadderJumpTarget | null;
     docs?: KbDoc[];
     onSplit?: (doc: KbDoc) => void;
+    onSelect: (plcId: string | null) => void;
+    onPanelChange?: (panel: Panel) => void;
 }) {
     const [snaps, setSnaps] = useState<Record<string, PlcSnapshot>>({});
     const [loading, setLoading] = useState(false);
@@ -556,12 +729,35 @@ export function PlcOverview({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [rig.id]);
 
+    const selected = selectedPlc
+        ? rig.plcs.find((p) => p.id === selectedPlc)
+        : undefined;
+
+    if (selected) {
+        return (
+            <PlcDetail
+                key={selected.id}
+                plc={selected}
+                snap={snaps[selected.id]}
+                docs={docs}
+                onSplit={onSplit}
+                onBack={() => onSelect(null)}
+                initialPanel={initialPanel}
+                initialTarget={initialTarget}
+                onPanelChange={onPanelChange}
+            />
+        );
+    }
+
     return (
         <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
                 <p className="text-sm text-muted-foreground">
-                    {rig.plc_online}/{rig.plc_total} PLCs reporting. Open a PLC
-                    for its program, ladder, live tags and documentation.
+                    {selectedPlc
+                        ? 'That PLC is not on this rig any more. '
+                        : ''}
+                    {rig.plc_online}/{rig.plc_total} PLCs reporting. Select a
+                    PLC for its program, ladder, live tags and documentation.
                 </p>
                 <Button
                     variant="outline"
@@ -573,24 +769,8 @@ export function PlcOverview({
                     Refresh
                 </Button>
             </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <ul className="space-y-3">
-                {rig.plcs.map((plc) => (
-                    <PlcRow
-                        key={plc.id}
-                        plc={plc}
-                        snap={snaps[plc.id]}
-                        selected={plc.id === selectedPlc}
-                        docs={docs}
-                        onSplit={onSplit}
-                    />
-                ))}
-            </ul>
-            {!rig.plcs.length && (
-                <p className="py-12 text-center text-sm text-muted-foreground">
-                    This rig has no PLCs yet.
-                </p>
-            )}
+            {error && <p className="text-sm text-destructive-text">{error}</p>}
+            <PlcTable plcs={rig.plcs} onSelect={onSelect} />
         </div>
     );
 }

@@ -28,7 +28,7 @@ from slicbot.importers import import_archive
 ROOT = config.BASE_DIR / "program_versions" / "plcs"
 MAX_UPLOAD_BYTES = 40 * 1024 * 1024
 MAX_UNPACKED_BYTES = 200 * 1024 * 1024
-MAX_FILES = 500
+MAX_FILES = 5000  # a full TIA project export holds thousands of small files
 PLC_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
 PACK_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 ID_RE = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{6}$")
@@ -268,7 +268,7 @@ def _zip_members(body: bytes) -> list[tuple[str, bytes]]:
         raise ProgramError("That zip file could not be opened.") from exc
     members = [m for m in archive.infolist() if not m.is_dir()]
     if len(members) > MAX_FILES:
-        raise ProgramError(f"The archive holds more than {MAX_FILES} files.")
+        raise ProgramError(f"The archive holds {len(members)} files; the limit is {MAX_FILES}.")
     if sum(m.file_size for m in members) > MAX_UNPACKED_BYTES:
         raise ProgramError("The archive unpacks to more than 200 MB.")
     return [(m.filename, archive.read(m)) for m in members]
@@ -288,7 +288,7 @@ def _rar_members(body: bytes) -> list[tuple[str, bytes]]:
         try:
             members = [m for m in archive.infolist() if not m.is_dir()]
             if len(members) > MAX_FILES:
-                raise ProgramError(f"The archive holds more than {MAX_FILES} files.")
+                raise ProgramError(f"The archive holds {len(members)} files; the limit is {MAX_FILES}.")
             if sum(m.file_size for m in members) > MAX_UNPACKED_BYTES:
                 raise ProgramError("The archive unpacks to more than 200 MB.")
             return [(m.filename, archive.read(m)) for m in members]
@@ -331,7 +331,7 @@ def upload(plc_id: str, pack: str, file_name: str, body: bytes, *, uploaded_by: 
     uploaded = imported.files
     skipped = list(imported.skipped)
     # Carry forward pack/xml not present in this upload (not for full project replaces).
-    replace_formats = {"tia_project", "proficy_project", "plcopen_xml", "l5x"}
+    replace_formats = {"tia_project", "proficy_project", "plcopen_xml", "l5x", "step7_source", "step7_project"}
     merge_base = imported.detection.format not in replace_formats
     kinds = ("xml", "pack", "project")
     with _lock:
@@ -396,6 +396,7 @@ def upload(plc_id: str, pack: str, file_name: str, body: bytes, *, uploaded_by: 
             "message": imported.message,
         },
         "convert_log": (imported.convert_log or "")[-4000:],
+        "import_report": _report_brief(_plc_dir(plc_id) / meta["id"]),
     }
     if activate:
         result["activated"] = switch(plc_id, meta["id"], by=uploaded_by)
@@ -564,6 +565,9 @@ def reload_reader() -> None:
         "slicbot.importers.tia",
         "slicbot.importers.l5x",
         "slicbot.importers.plcopen",
+        "slicbot.importers.step7",
+        "slicbot.importers.mc7",
+        "slicbot.importers.step7_project",
         "slicbot.importers",
         "slicbot.ladder_gates",
     ]
@@ -577,7 +581,7 @@ def reload_reader() -> None:
 
 def _importer_versions() -> dict[str, str]:
     from slicbot import logic_ir as ir_mod
-    from slicbot.importers import l5x, plcopen, proficy, proficy_ld, tia
+    from slicbot.importers import l5x, plcopen, proficy, proficy_ld, step7, step7_project, tia
 
     return {
         "logic_ir": str(ir_mod.IMPORTER_VERSION),
@@ -586,6 +590,8 @@ def _importer_versions() -> dict[str, str]:
         "tia": str(tia.IMPORTER_VERSION),
         "l5x": str(l5x.IMPORTER_VERSION),
         "plcopen": str(plcopen.IMPORTER_VERSION),
+        "step7": str(step7.IMPORTER_VERSION),
+        "step7_project": str(step7_project.IMPORTER_VERSION),
     }
 
 
@@ -758,7 +764,19 @@ def refresh_logic(plc_id: str, *, row: dict | None = None, reload: bool = True) 
         "refreshed_at": stamp["refreshed_at"],
         "layout_source": rebuilt.get("layout_source"),
         "import_summary": summary,
+        "import_report": _report_brief(version_dir),
     }
+
+
+def _report_brief(version_dir: Path) -> dict | None:
+    """Status line of the import report written beside logic.json."""
+    from slicbot import import_report
+
+    report = import_report.read_report(version_dir)
+    if not report:
+        return None
+    failing = [b["key"] for b in report["blocks"] if b["status"] != "ok"]
+    return {"status": report["status"], "summary": report["summary"], "needs_attention": failing[:20]}
 
 
 def logic_document(plc_id: str) -> dict | None:
@@ -851,6 +869,22 @@ def _rebuild_ir(version_dir: Path, meta: dict, ir: dict | None) -> dict | None:
         if files:
             return plcopen_imp.ir_from_plcopen(files)
         return None
+    if fmt == "step7_project":
+        from slicbot.importers import step7_project as s7p_imp
+
+        folder = version_dir / "project"
+        files = {p.name: p.read_bytes() for p in folder.iterdir() if p.is_file()} if folder.is_dir() else {}
+        return s7p_imp.ir_from_step7_project(files) if "offline_BAUSTEIN.DBF" in files else None
+    if fmt == "step7_source":
+        from slicbot.importers import step7 as step7_imp
+
+        folder = version_dir / "project"
+        files = {}
+        if folder.is_dir():
+            files = {p.name: p.read_bytes() for p in folder.iterdir() if p.is_file()}
+        awl = {n: d for n, d in files.items() if step7_imp.looks_like_awl(n, d)}
+        syms = {n: d for n, d in files.items() if step7_imp.looks_like_symbols(n, d)}
+        return step7_imp.ir_from_step7(awl, syms) if awl else None
     if fmt == "l5x":
         from slicbot.importers import l5x as l5x_imp
 
@@ -864,8 +898,12 @@ def _rebuild_ir(version_dir: Path, meta: dict, ir: dict | None) -> dict | None:
     return None
 
 
-def pack_text(plc_id: str, pack: str) -> tuple[str, str] | None:
-    """(pack text, version label) from this PLC's active program, or None when it has none."""
+def pack_text(plc_id: str, pack: str, question: str = "") -> tuple[str, str] | None:
+    """(pack text, version label) from this PLC's active program, or None when it has none.
+
+    A program imported from a drawing (Proficy, TIA, ...) has no hand-written pack, so the
+    pack is the logic pack built at import: an index of every block plus the blocks that
+    match the question, written as conditions per output."""
     try:
         current = active_id(plc_id)
     except ProgramError:
@@ -877,12 +915,36 @@ def pack_text(plc_id: str, pack: str) -> tuple[str, str] | None:
     parts = [(folder / name).read_text(encoding="utf-8") for name in (main, operator) if (folder / name).is_file()]
     meta = _read_meta(_plc_dir(plc_id) / current)
     text = "\n\n".join(parts)
+    from slicbot import logic_pack
+
+    logic = logic_pack.read(_plc_dir(plc_id) / current)
+    if logic is None:
+        ir_now = logic_ir.read(_plc_dir(plc_id) / current / "logic.json")
+        if ir_now:
+            logic_pack.write_beside(_plc_dir(plc_id) / current, ir_now)
+            logic = logic_pack.read(_plc_dir(plc_id) / current)
+    if logic and logic.get("blocks"):
+        section = "PROGRAM LOGIC (from the uploaded program; networks written as conditions)\n" + logic_pack.select(logic, question)
+        text = f"{text}\n\n{section}" if text else section
     from slicbot.ladder_gates import approximate_note
 
     note = approximate_note(logic_ir.read(_plc_dir(plc_id) / current / "logic.json"))
     if note:
         text = f"{text}\n\n{note}" if text else note
     return text, f"v{meta['number']}"
+
+
+def logic_pack_doc(plc_id: str) -> dict | None:
+    """The stored logic pack (networks written as conditions) of the active program, or None."""
+    from slicbot import logic_pack
+
+    try:
+        current = active_id(plc_id)
+    except ProgramError:
+        return None
+    if not current:
+        return None
+    return logic_pack.read(_plc_dir(plc_id) / current)
 
 
 def summary(plc_id: str, pack: str | None = None) -> dict:
@@ -921,6 +983,42 @@ def summary(plc_id: str, pack: str | None = None) -> dict:
 
 
 # ---- list / download -----------------------------------------------------------------------
+
+TRASH = config.BASE_DIR / "program_versions" / "_deleted"
+
+
+def _clear_caches(plc_id: str) -> None:
+    """Forget anything kept in memory for this PLC's program (labels, live/history column lists)."""
+    from slicbot import chat_context, history, live_values
+    for cache in (chat_context._labels,):
+        for key in [k for k in list(cache) if plc_id in (k if isinstance(k, tuple) else (k,))]:
+            cache.pop(key, None)
+    for cache in (live_values._cache, live_values._last_cache, history._cols_cache):
+        cache.pop(plc_id, None)
+    for key in [k for k in list(history._cache) if k and k[0] == plc_id]:
+        history._cache.pop(key, None)
+
+
+def delete_all(plc_id: str, *, by: str = "") -> dict:
+    """Remove every uploaded program version for this PLC, its imported tag list and its tag notes.
+
+    Nothing is erased: the PLC's whole program folder is moved to program_versions/_deleted/<plc>-<time>, so an
+    administrator can restore it by moving it back.  The PLC itself is never touched."""
+    with _lock:
+        src = _plc_dir(plc_id)
+        if not src.is_dir():
+            raise ProgramError("This PLC has no program to delete.")
+        versions = len([p for p in src.iterdir() if p.is_dir() and (p / "meta.json").is_file()])
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        dest = TRASH / f"{plc_id}-{stamp}"
+        TRASH.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(src), str(dest))
+        (dest / "deleted.json").write_text(json.dumps({
+            "plc_id": plc_id, "by": by or "", "at": datetime.now().isoformat(timespec="seconds"), "versions": versions,
+        }, indent=2), encoding="utf-8")
+    _clear_caches(plc_id)
+    return {"ok": True, "versions": versions, "kept_as": dest.name}
+
 
 def listing(plc_id: str) -> dict:
     versions = _versions(plc_id)

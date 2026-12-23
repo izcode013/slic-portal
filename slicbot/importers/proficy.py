@@ -17,7 +17,7 @@ from pathlib import Path
 
 from slicbot import logic_ir
 
-IMPORTER_VERSION = "8"
+IMPORTER_VERSION = "13"
 from slicbot.importers.base import Detection, ImportResult
 
 _PROJECT_SUFFIXES = (".swxcf", ".swx", ".gef", ".gefanuc", ".pfx")
@@ -147,41 +147,135 @@ def ir_from_swxcf(data: bytes, *, file_name: str = "project.SwxCF") -> dict:
     ir = logic_ir.empty_ir(vendor="proficy", format="proficy_project", source=file_name)
     tags_by_id = _tag_map_from_swxcf(data)
     calls_by_id = _block_id_map(data)
-    ld_data = _ld_data_streams(data)
-    block_names = _ld_block_names(data)
+    documents = _ld_documents(data, tags_by_id, calls_by_id)
+    learned: dict[int, str] = {}
+    for attempt in range(2):
+        blocks, name_count = _build_ld_blocks(documents, tags_by_id, calls_by_id, file_name, learned)
+        if attempt == 0:
+            from slicbot import instruction_registry
 
-    xrefs = _parse_ole_block_xrefs(data, tags_by_id, calls_by_id)
-    blocks = []
-    for name in block_names:
-        blob = ld_data.get(name) or b""
-        if blob:
-            block = block_from_data(name, blob, tags_by_id, calls_by_id, file_name)
-            if name in xrefs:
-                block["xref"] = {str(k): v for k, v in xrefs[name].items()}
-            blocks.append(block)
-            continue
-        blocks.append({
-            "key": name,
-            "name": name,
-            "kind": "LD",
-            "file": file_name,
-            "layout_source": "approximate",
-            "networks": [{
-                "index": 1,
-                "title": "(no drawing stream)",
-                "branches": [[]],
-                "output": [],
-                "elements": [],
-                "wires": [],
-            }],
-        })
-    blocks.extend(_st_blocks(data, file_name))
+            proven = learn_instruction_ids(blocks)
+            # Ids proven by this project win; the rest come from the family seen before.
+            learned = {**instruction_registry.resolve(proven), **proven}
+            if not learned:
+                break
+            instruction_registry.remember(proven, file_name)
+    ir["learned_instruction_ids"] = {str(k): v for k, v in learned.items()}
     ir["blocks"] = blocks
+    return _finish_swxcf_ir(ir, data, tags_by_id, file_name)
+
+
+def _finish_swxcf_ir(ir: dict, data: bytes, tags_by_id: dict, file_name: str) -> dict:
+    ir["blocks"] = list(ir["blocks"]) + _st_blocks(data, file_name)
     ir["tags"] = _tags_from_map(tags_by_id) or _tags_from_swxcf(data)
     from slicbot.ladder_gates import apply_gates
 
     apply_gates(ir)
     return ir
+
+
+_CONTACT_COIL_OPS = {
+    "NOCON", "NCCON", "COIL", "SETCOIL", "RESETCOIL", "POSCOIL", "NEGCOIL", "NCCOIL",
+    "PTCON", "NTCON", "CALL", "ENCOIL",
+}
+
+
+def learn_instruction_ids(blocks: list[dict]) -> dict[int, str]:
+    """Learn instruction id -> opcode from rungs whose XRef names the function.
+
+    Controller families number instructions differently, so an id the built-in table
+    does not know is matched against the opcodes the project's own cross-reference
+    lists for the same rung. Only unanimous matches are kept.
+    """
+    import re as _re
+
+    votes: dict[int, dict[str, int]] = {}
+    for block in blocks:
+        xref = block.get("xref") or {}
+        for net in block.get("networks") or []:
+            ops = [
+                item["op"] for item in (xref.get(str(net.get("index"))) or [])
+                if item["op"] not in _CONTACT_COIL_OPS
+            ]
+            unknown: list[int] = []
+            for el in net.get("elements") or []:
+                if el.get("type") != "function":
+                    continue
+                name = str(el.get("instruction") or "")
+                found = _re.search(r"ID_(\d+)", name)
+                if found:
+                    unknown.append(int(found.group(1)))
+                else:
+                    # The XRef repeats an opcode once per operand; a known function
+                    # accounts for every repeat.
+                    ops = [op for op in ops if op != name]
+            distinct = sorted(set(ops))
+            if len(unknown) == 1 and len(distinct) == 1:
+                vote = votes.setdefault(unknown[0], {})
+                vote[distinct[0]] = vote.get(distinct[0], 0) + 1
+    out: dict[int, str] = {}
+    for ident, tally in votes.items():
+        if len(tally) == 1:
+            out[ident] = next(iter(tally))
+    return out
+
+
+def _build_ld_blocks(documents, tags_by_id, calls_by_id, file_name, learned):
+    from slicbot.importers.proficy_ld import LEARNED_IDS, block_from_data
+
+    token = LEARNED_IDS.set(dict(learned))
+    try:
+        return _build_ld_blocks_inner(documents, tags_by_id, calls_by_id, file_name, block_from_data)
+    finally:
+        LEARNED_IDS.reset(token)
+
+
+def _build_ld_blocks_inner(documents, tags_by_id, calls_by_id, file_name, block_from_data):
+    name_count: dict[str, int] = {}
+    for item in documents:
+        name_count[item["name"]] = name_count.get(item["name"], 0) + 1
+    # _MAIN first, then the rest in project order.
+    documents.sort(key=lambda item: (item["name"] != "_MAIN", 0))
+    blocks = []
+    used_keys: set[str] = set()
+    for item in documents:
+        name = item["name"]
+        blob = item["blob"]
+        key = name
+        if name_count[name] > 1:
+            # One project can hold several targets, each with its own _MAIN.
+            key = f"{item['target']}/{name}"
+        base_key, n = key, 2
+        while key in used_keys:
+            key = f"{base_key}#{n}"
+            n += 1
+        used_keys.add(key)
+        if blob:
+            block = block_from_data(name, blob, tags_by_id, calls_by_id, file_name)
+            if item["xref"]:
+                block["xref"] = {str(k): v for k, v in item["xref"].items()}
+        else:
+            block = {
+                "key": name,
+                "name": name,
+                "kind": "LD",
+                "file": file_name,
+                "layout_source": "approximate",
+                "networks": [{
+                    "index": 1,
+                    "title": "(no drawing stream)",
+                    "branches": [[]],
+                    "output": [],
+                    "elements": [],
+                    "wires": [],
+                }],
+            }
+        block["key"] = key
+        block["name"] = key if key != name else name
+        block["target"] = item["target"]
+        block["document"] = item["doc"]
+        blocks.append(block)
+    return blocks, name_count
 
 
 def _op_key(item) -> tuple:
@@ -366,6 +460,93 @@ def _block_id_map(data: bytes) -> dict[int, str]:
     return out
 
 
+# --- TagData records -----------------------------------------------------------------
+# Every variable is a record: scope word, variable id, [kind u16], description, [u32],
+# name, a list of cross-reference paths, then its reference address ("%R00608") as a
+# length-prefixed string. The scope word differs per project (and per target), so it is
+# found from the data. The address is read from the record's own bytes, up to the next
+# record; the old window search took a neighbouring record's address.
+_TAG_PRINT = set(range(32, 127)) | {9, 10, 13}
+_TAG_NAME_RE = re.compile(r"[#%A-Za-z_][A-Za-z0-9_#.\[\]$-]*")
+_TAG_ADDR_RE = re.compile(rb"\x09\x05\x00(.)\x00\x00\x00(%[A-Za-z][A-Za-z0-9]*)", re.S)
+_TAG_SCOPE_RE = re.compile(rb"\x09\x05\x00(.)\x00\x00\x00(%[A-Za-z][A-Za-z0-9]*)\x11.{4}.{4}(.{4})", re.S)
+
+
+def _tag_printable(raw: bytes) -> bool:
+    return all(c in _TAG_PRINT for c in raw)
+
+
+def _tag_scopes(blob: bytes) -> set[bytes]:
+    counts: dict[bytes, int] = {}
+    for m in _TAG_SCOPE_RE.finditer(blob):
+        if m.group(1)[0] == len(m.group(2)):
+            counts[m.group(3)] = counts.get(m.group(3), 0) + 1
+    top = max(counts.values()) if counts else 0
+    return {s for s, n in counts.items() if n >= max(3, top // 20)}
+
+
+def _tag_records(blob: bytes) -> list[dict]:
+    """Variables of a TagData stream: id, name, description, address, array flag."""
+    import struct
+
+    scopes = _tag_scopes(blob)
+    if not scopes:
+        return []
+    marks = [m.start() for m in re.finditer(b"|".join(re.escape(s) for s in scopes), blob)]
+    out: list[dict] = []
+    n = len(blob)
+    for k, mp in enumerate(marks):
+        q = mp + 4
+        if q + 12 > n:
+            continue
+        tid = struct.unpack_from("<I", blob, q)[0]
+        if not 1 <= tid <= 500_000:
+            continue
+        nxt = marks[k + 1] if k + 1 < len(marks) else n
+        found = None
+        for off in (4, 6):  # 6: arrays carry a kind WORD after the id
+            dl = struct.unpack_from("<I", blob, q + off)[0]
+            if not (1 <= dl <= 600 and q + off + 4 + dl <= n):
+                continue
+            raw = blob[q + off + 4 : q + off + 4 + dl]
+            if not _tag_printable(raw):
+                continue
+            desc = raw.decode("latin1").strip()
+            nat = q + off + 4 + dl
+            kind = None if off == 4 else struct.unpack_from("<H", blob, q + 4)[0]
+            name, end = "", nat
+            for skip in (0, 4):  # an extra u32 can sit between description and name
+                at = nat + skip
+                if at + 4 > n:
+                    continue
+                nl = struct.unpack_from("<I", blob, at)[0]
+                if 1 <= nl <= 80 and at + 4 + nl <= n and _tag_printable(blob[at + 4 : at + 4 + nl]):
+                    cand = blob[at + 4 : at + 4 + nl].decode("latin1").strip()
+                    if cand and " " not in cand and _TAG_NAME_RE.fullmatch(cand):
+                        name, end = cand, at + 4 + nl
+                        break
+            if not name:
+                if " " not in desc and _TAG_NAME_RE.fullmatch(desc):
+                    name, desc = desc, ""
+                else:
+                    continue
+            found = (kind, desc, name, end)
+            break
+        if not found:
+            continue
+        kind, desc, name, end = found
+        address = ""
+        for m in _TAG_ADDR_RE.finditer(blob[end:nxt]):
+            if m.group(1)[0] == len(m.group(2)):
+                address = m.group(2).decode()
+                break
+        if not address and re.fullmatch(r"[A-Z]{1,2}\d{4,5}", name):
+            address = "%" + name  # a variable named for its address
+        out.append({"tid": tid, "name": name, "desc": desc, "address": address, "array": kind is not None})
+    return out
+
+
+
 def _tag_map_from_swxcf(data: bytes) -> dict[int, dict]:
     """Map Machine Edition tag ids to names/addresses from TagData."""
     import olefile
@@ -427,7 +608,26 @@ def _tag_map_from_swxcf(data: bytes) -> dict[int, dict]:
             "comment": desc_s if desc_s != label else "",
         }
         i += 8 + dlen
-    _apply_display_addresses(blob, tags)
+    records = _tag_records(blob)
+    if records:
+        legacy = tags
+        tags = {}
+        for rec in records:
+            if rec["tid"] in tags:
+                continue
+            name = rec["name"] + "[0]" if rec["array"] else rec["name"]  # PME shows element 0
+            tags[rec["tid"]] = {
+                "name": name,
+                "address": rec["address"],
+                "datatype": "",
+                "comment": " ".join(rec["desc"].split()) if rec["desc"] and rec["desc"] != name else "",
+            }
+        for tid, info in legacy.items():  # pseudo-tags the record reader does not model
+            if tid not in tags:
+                lit = str(info.get("name") or "")
+                tags[tid] = {**info, "address": lit if lit.startswith("%") else ""}
+    else:
+        _apply_display_addresses(blob, tags)
     _apply_datatypes(blob, tags)
     _apply_member_datatypes(blob, tags)
     _apply_alias_datatypes(blob, tags)
@@ -834,6 +1034,84 @@ def _st_blocks(data: bytes, file_name: str) -> list[dict]:
             "networks": networks,
         })
     return blocks
+
+
+_RECORD_NAME = re.compile(rb"([A-Za-z0-9_]+) \[LD Block,'")
+
+
+def _target_from_xref(body: bytes) -> str:
+    """Target (resource) name written in front of every XRef record of a document.
+
+    Each record is length-prefixed, and the length byte can itself be a letter, so
+    the name shared by all records is the common ending of the candidates.
+    """
+    cands = [m.group(1).decode("latin-1") for m in _RECORD_NAME.finditer(body)]
+    if not cands:
+        return ""
+    common = cands[0]
+    for cand in cands[1:]:
+        while common and not cand.endswith(common):
+            common = common[1:]
+        if not common:
+            break
+    if len(set(cands)) == 1 and len(cands) < 2:
+        return common
+    return common
+
+
+def _ld_documents(
+    data: bytes,
+    tags_by_id: dict[int, dict] | None = None,
+    calls_by_id: dict[int, str] | None = None,
+) -> list[dict]:
+    """Every LD block of the project with its document, target and XRef.
+
+    A project holds one document per target (resource). Block names are only unique
+    inside a document, so blocks are addressed by (document, name).
+    """
+    import olefile
+
+    if not olefile.isOleFile(io.BytesIO(data)):
+        return [
+            {"doc": "", "name": name, "blob": b"", "xref": rungs, "target": ""}
+            for name, rungs in sorted(_parse_ldxref(data).items())
+        ]
+    ole = olefile.OleFileIO(io.BytesIO(data))
+    skip = {"Folders", "Properties", "Active", "Inactive"}
+    docs: dict[str, dict] = {}
+    for stream in ole.listdir():
+        if not (len(stream) >= 4 and str(stream[0]).startswith("Document") and stream[1] == "LDBlocks"):
+            continue
+        if stream[2] in skip:
+            continue
+        doc = docs.setdefault(stream[0], {"blocks": {}, "xref_raw": []})
+        if stream[-1] == "Data":
+            doc["blocks"].setdefault(stream[2], {})["blob"] = ole.openstream(stream).read()
+        elif stream[-1] == "XRef":
+            doc["xref_raw"].append(ole.openstream(stream).read())
+    out: list[dict] = []
+    for doc_name in sorted(docs, key=lambda d: int(re.sub(r"\D", "", d) or 0)):
+        doc = docs[doc_name]
+        xref: dict[str, dict[int, list]] = {}
+        bodies = b""
+        for raw in doc["xref_raw"]:
+            bodies += _unzip_ldxref(raw)
+            for blk, rungs in _xref_from_bytes(raw, tags_by_id, calls_by_id).items():
+                bucket = xref.setdefault(blk, {})
+                for index, ops in rungs.items():
+                    bucket[index] = list(ops)
+        target = _target_from_xref(bodies) or doc_name.replace("Document ", "Doc ")
+        for name, parts in doc["blocks"].items():
+            if "blob" not in parts:
+                continue
+            out.append({
+                "doc": doc_name,
+                "name": name,
+                "blob": parts["blob"],
+                "xref": xref.get(name) or {},
+                "target": target,
+            })
+    return out
 
 
 def _ld_block_names(data: bytes) -> list[str]:

@@ -1,12 +1,14 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { FileCode, ImageUp, Pencil, Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, useRef, useState } from 'react';
+import { ActivityLog } from '@/components/admin/activity-log';
 import { type ApiKey, ApiKeys } from '@/components/admin/api-keys';
 import {
     AnswerFilter,
     type AnswerFilterData,
 } from '@/components/admin/answer-filter';
 import { HardReset } from '@/components/admin/hard-reset';
+import { SignupAccessCode } from '@/components/admin/signup-access-code';
 import {
     ProgramVersions,
     type ProgramResult,
@@ -187,6 +189,7 @@ export default function AdminTools({
     programRig,
     programPlc,
     programResult,
+    signupAccessCode,
 }: {
     tab: Tab;
     apiKeys: ApiKey[];
@@ -196,6 +199,7 @@ export default function AdminTools({
     programRig: string | null;
     programPlc: string | null;
     programResult: ProgramResult;
+    signupAccessCode: string | null;
 }) {
     const { rigs, error: rigsError } = useRigs();
     const [mode, setMode] = useState<Mode | null>(null);
@@ -280,8 +284,7 @@ export default function AdminTools({
             }
             // Host / OPC optional for now so a PLC can be saved just to hold a program.
             const host = data.host.trim() || '0.0.0.0';
-            const opc =
-                data.opc_url.trim() || `opc.tcp://${host}:4840`;
+            const opc = data.opc_url.trim() || `opc.tcp://${host}:4840`;
             return {
                 rig_id: data.rig_id,
                 name: data.name,
@@ -421,8 +424,12 @@ export default function AdminTools({
                             <Heading
                                 variant="small"
                                 title="System"
-                                description="Maintenance for the SLICBOT service behind the portal."
+                                description="Maintenance and sign-up settings for the portal."
                             />
+                            <SignupAccessCode
+                                initialCode={signupAccessCode ?? ''}
+                            />
+                            <ActivityLog />
                             <HardReset />
                         </>
                     )}
@@ -445,7 +452,7 @@ export default function AdminTools({
                             </div>
 
                             {rigsError && (
-                                <p className="text-sm text-destructive">
+                                <p className="text-sm text-destructive-text">
                                     {rigsError}
                                 </p>
                             )}
@@ -661,7 +668,7 @@ export default function AdminTools({
                                 />
                                 {readNote && (
                                     <p
-                                        className={`mt-2 text-xs ${readNote.ok ? 'text-muted-foreground' : 'text-destructive'}`}
+                                        className={`mt-2 text-xs ${readNote.ok ? 'text-muted-foreground' : 'text-destructive-text'}`}
                                     >
                                         {readNote.text}
                                     </p>

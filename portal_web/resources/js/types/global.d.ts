@@ -14,6 +14,8 @@ declare module '@inertiajs/core' {
             auth: Auth;
             rigsStatus: RigsStatus | null;
             sidebarOpen: boolean;
+            // TEMPORARY dev tool, remove before rig deployment
+            devApiRestart?: boolean;
             [key: string]: unknown;
         };
     }

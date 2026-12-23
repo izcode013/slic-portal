@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\DevApiController;
 use App\Services\SlicApi;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -47,6 +48,8 @@ class HandleInertiaRequests extends Middleware
                 ? app(SlicApi::class)->rigs()
                 : null,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            // TEMPORARY dev tool, remove before rig deployment
+            'devApiRestart' => DevApiController::allowed() && (bool) $request->user()?->isAdmin(),
         ];
     }
 }

@@ -1,0 +1,3 @@
+126,Start_PB                ,I    0.0,BOOL    ,Start pushbutton
+126,Stop_PB                 ,I    0.1,BOOL    ,Stop pushbutton (NC)
+126,Motor_Run               ,Q    4.0,BOOL    ,Motor contactor

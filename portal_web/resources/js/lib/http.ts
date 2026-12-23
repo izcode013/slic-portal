@@ -1,6 +1,6 @@
 /** JSON request to a Laravel route with the session's CSRF token (XSRF-TOKEN cookie). */
 export async function sendJson<T>(
-    method: 'GET' | 'POST' | 'DELETE',
+    method: 'GET' | 'POST' | 'PUT' | 'DELETE',
     url: string,
     body?: unknown,
 ): Promise<T> {

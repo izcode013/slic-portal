@@ -1,0 +1,43 @@
+RefAddress = %S00001      ,Name = FST_SCN      ,Description = Set to 1 when the current sweep is the first sweep
+RefAddress = %S00002      ,Name = LST_SCN      ,Description = Reset from 1 to 0 when the current sweep is the last sweep
+RefAddress = %S00003      ,Name = T_10MS       ,Description = 0.01 second timer contact
+RefAddress = %S00004      ,Name = T_100MS      ,Description = 0.1 second timer contact
+RefAddress = %S00005      ,Name = T_SEC        ,Description = 1.0 second timer contact
+RefAddress = %S00006      ,Name = T_MIN        ,Description = 1.0 minute timer contact
+RefAddress = %S00007      ,Name = ALW_ON       ,Description = Always ON
+RefAddress = %S00008      ,Name = ALW_OFF      ,Description = Always OFF
+RefAddress = %S00009      ,Name = SY_FULL      ,Description = Set when the PLC fault table fills up
+RefAddress = %S00010      ,Name = IO_FULL      ,Description = Set when the I/O fault table fills up
+RefAddress = %S00011      ,Name = OVR_PRE      ,Description = Set when an override exists in %I, %Q, %M or %G memory
+RefAddress = %S00013      ,Name = PRG_CHK      ,Description = Set when background program check is active
+RefAddress = %S00014      ,Name = PLC_BAT      ,Description = Set to indicate a bad battery in a Release 4 or later CPU
+RefAddress = %S00017      ,Name = SNPXACT      ,Description = SNP-X host is actively attached to the CPU
+RefAddress = %S00018      ,Name = SNPX_RD      ,Description = SNP-X host has read data from the CPU
+RefAddress = %S00019      ,Name = SNPX_WT      ,Description = SNP-X host has written data to the CPU
+RefAddress = %S00020      ,Name = RLTN_OK      ,Description = Set ON when a relational function using REAL data is success
+RefAddress = %S00032      ,Name = CONTCON      ,Description = Reserved for use by the programming software for cont contact
+RefAddress = %SA0001      ,Name = PB_SUM       ,Description = Set when PLC checksum does not match app checksum
+RefAddress = %SA0002      ,Name = OV_SWP       ,Description = Set when PLC sweep time is longer than user specified sweep time
+RefAddress = %SA0003      ,Name = APL_FLT      ,Description = Set when an application fault occurs
+RefAddress = %SA0009      ,Name = CFG_MM       ,Description = Set when a config mismatch is detected during system powerup
+RefAddress = %SA0010      ,Name = HRD_CPU      ,Description = Set when the diagnostics detects a problem with the CPU hardware
+RefAddress = %SA0011      ,Name = LOW_BAT      ,Description = Set when a low battery fault occurs
+RefAddress = %SA0012      ,Name = LOS_RCK      ,Description = Set when an expansion rack stops communicating with the CPU
+RefAddress = %SA0014      ,Name = LOS_IOM      ,Description = Set when an I/O module stops communicating with the PLC CPU
+RefAddress = %SA0015      ,Name = LOS_SIO      ,Description = Set when an option module stops communicating with the PLC CPU
+RefAddress = %SA0017      ,Name = ADD_RCK      ,Description = Set when an expansion rack is added to the system
+RefAddress = %SA0019      ,Name = ADD_IOM      ,Description = Set when an I/O module is added to a rack
+RefAddress = %SA0020      ,Name = ADD_SIO      ,Description = Set when an option module is added to a rack
+RefAddress = %SA0027      ,Name = HRD_SIO      ,Description = Set when a hardware failure is detected in an option module
+RefAddress = %SA0031      ,Name = SFT_SIO      ,Description = Set when an unrecoverable fault is detected in an option module
+RefAddress = %SB0010      ,Name = BAD_RAM      ,Description = Set when the CPU detects corrupted RAM memory at powerup
+RefAddress = %SB0011      ,Name = BAD_PWD      ,Description = Set when a password violation occurs
+RefAddress = %SB0013      ,Name = SFT_CPU      ,Description = Set when the CPU detects an unrecoverable error in the software
+RefAddress = %SB0014      ,Name = STOR_ER      ,Description = Set when an error occurs during a programmer store operation
+RefAddress = %SC0009      ,Name = ANY_FLT      ,Description = Set when any fault occurs
+RefAddress = %SC0010      ,Name = SY_FLT       ,Description = Set when fault occurs where an entry is put in the PLC fault tbl
+RefAddress = %SC0011      ,Name = IO_FLT       ,Description = Set when fault occurs where an entry is put in the I/O fault tbl
+RefAddress = %SC0012      ,Name = SY_PRES      ,Description = Set as long as there is at least one entry in the PLC fault tbl
+RefAddress = %SC0013      ,Name = IO_PRES      ,Description = Set as long as there is at least one entry in the I/O fault tbl
+RefAddress = %SC0014      ,Name = HRD_FLT      ,Description = Set when a hardware fault occurs
+RefAddress = %SC0015      ,Name = SFT_FLT      ,Description = Set when a software fault occurs

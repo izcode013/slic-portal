@@ -67,4 +67,24 @@ return [
 
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | DevTools
+    |--------------------------------------------------------------------------
+    |
+    | Records one entry per request to disk for the Inertia DevTools extension.
+    | Disabled by default so large pages never duplicate props into PHP memory
+    | or storage/inertia-devtools. Always off when APP_DEBUG=false; opt in
+    | locally with INERTIA_DEVTOOLS_ENABLED=true while APP_DEBUG=true.
+    |
+    */
+
+    'devtools' => [
+
+        'enabled' => (bool) env('APP_DEBUG', false) && (bool) env('INERTIA_DEVTOOLS_ENABLED', false),
+
+        'except' => ['telescope*', 'horizon*', '_inertia/devtools*'],
+
+    ],
+
 ];

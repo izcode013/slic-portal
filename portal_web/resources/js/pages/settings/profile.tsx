@@ -130,7 +130,9 @@ export default function Profile() {
                         </div>
                     </div>
                     {photoError && (
-                        <p className="text-sm text-destructive">{photoError}</p>
+                        <p className="text-sm text-destructive-text">
+                            {photoError}
+                        </p>
                     )}
                 </div>
 

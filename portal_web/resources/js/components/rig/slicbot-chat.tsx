@@ -1,11 +1,26 @@
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { UserAvatar } from '@/components/user-avatar';
 import { useEcho } from '@laravel/echo-react';
-import { Bot, Eye, MessageSquarePlus, SendHorizonal } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import Markdown from 'react-markdown';
+import {
+    Bot,
+    Eye,
+    MessageSquarePlus,
+    Paperclip,
+    SendHorizonal,
+    Square,
+    X,
+} from 'lucide-react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Button } from '@/components/ui/button';
+import {
+    AnswerProgress,
+    newRequestId,
+    RetryButton,
+    TOO_SLOW_MESSAGE,
+} from '@/components/rig/answer-progress';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import {
     Select,
     SelectContent,
@@ -15,6 +30,7 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { isTagHistoryHref } from '@/lib/chat-links';
 import { localTime, rigParam, sendJson } from '@/lib/http';
 import { cn } from '@/lib/utils';
 import { clear, store } from '@/routes/rigs/chat';
@@ -42,6 +58,105 @@ const TEXT_SCALE: Record<(typeof TEXT_SIZES)[number], string> = {
     'Extra large': '1.3rem',
 };
 
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+const IMAGE_MAX_SIDE = 1600;
+const IMAGE_MAX_BYTES = 4 * 1024 * 1024;
+
+type Attachment = { blob: Blob; url: string };
+
+/** Shrink to IMAGE_MAX_SIDE; JPEG unless the PNG really uses transparency. */
+async function prepareImage(file: File): Promise<Blob> {
+    if (!IMAGE_TYPES.includes(file.type)) {
+        throw new Error('Only PNG, JPEG or WebP pictures can be sent.');
+    }
+
+    let bitmap: ImageBitmap;
+    try {
+        bitmap = await createImageBitmap(file);
+    } catch {
+        throw new Error('That picture could not be read.');
+    }
+
+    const scale = Math.min(
+        1,
+        IMAGE_MAX_SIDE / Math.max(bitmap.width, bitmap.height),
+    );
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+        bitmap.close();
+        throw new Error('That picture could not be read.');
+    }
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+
+    const keepPng = file.type === 'image/png' && hasTransparency(ctx, canvas);
+    if (!keepPng) {
+        // JPEG has no alpha; flatten onto white instead of black.
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(
+            resolve,
+            keepPng ? 'image/png' : 'image/jpeg',
+            keepPng ? undefined : 0.85,
+        ),
+    );
+    if (!blob) {
+        throw new Error('That picture could not be read.');
+    }
+    if (blob.size > IMAGE_MAX_BYTES) {
+        throw new Error('Image too large');
+    }
+
+    return blob;
+}
+
+function hasTransparency(
+    ctx: CanvasRenderingContext2D,
+    canvas: HTMLCanvasElement,
+): boolean {
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    for (let i = 3; i < data.length; i += 4) {
+        if (data[i] < 255) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/** Raw base64, without the data: prefix. */
+function blobToBase64(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const result =
+                typeof reader.result === 'string' ? reader.result : '';
+            resolve(result.slice(result.indexOf(',') + 1));
+        };
+        reader.onerror = () =>
+            reject(new Error('That picture could not be read.'));
+        reader.readAsDataURL(blob);
+    });
+}
+
+function firstImageFile(list: DataTransferItemList | FileList): File | null {
+    const files: (File | null)[] =
+        list instanceof FileList
+            ? Array.from(list)
+            : Array.from(list)
+                  .filter((item) => item.kind === 'file')
+                  .map((item) => item.getAsFile());
+
+    return files.find((f) => f?.type.startsWith('image/')) ?? null;
+}
+
 type Speed = (typeof SPEEDS)[number]['value'];
 type AnswerType = (typeof ANSWER_TYPES)[number]['value'];
 type TextSize = (typeof TEXT_SIZES)[number];
@@ -61,13 +176,72 @@ function storedChoice<T extends string>(
 }
 
 const MARKDOWN =
-    'leading-relaxed [&_a]:underline [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold [&_li]:my-0.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_table]:my-2 [&_table]:w-full [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_ul]:list-disc [&_ul]:pl-5 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0';
+    'leading-relaxed [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold [&_li]:my-0.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_table]:my-2 [&_table]:w-full [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_ul]:list-disc [&_ul]:pl-5 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0';
 
-function Answer({ m, fontSize }: { m: ChatMessage; fontSize: string }) {
+/** Render "Open graph" / "Open table" History page links as Inertia buttons; all other links as plain text. */
+function AnswerLink({
+    href,
+    children,
+}: {
+    href?: string;
+    children?: ReactNode;
+}) {
+    if (isTagHistoryHref(href)) {
+        return (
+            <Link
+                href={href}
+                className={cn(
+                    buttonVariants({ variant: 'outline', size: 'sm' }),
+                    'my-1 mr-2 inline-flex no-underline',
+                )}
+            >
+                {children}
+            </Link>
+        );
+    }
+
+    return <span>{children}</span>;
+}
+
+const ANSWER_COMPONENTS: Components = {
+    a: AnswerLink,
+};
+
+function Answer({
+    m,
+    fontSize,
+    onMessage,
+    onRetry,
+}: {
+    m: ChatMessage;
+    fontSize: string;
+    onMessage: (m: ChatMessage) => void;
+    /** Resend the same question; absent when it cannot be resent here. */
+    onRetry?: () => void;
+}) {
     if (m.status === 'pending') {
         return (
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Spinner /> SlicBot is reading the PLC and thinking…
+            <AnswerProgress
+                requestId={m.request_id ?? null}
+                createdAt={m.created_at}
+                fontSize={fontSize}
+                onMessage={onMessage}
+                onStale={() =>
+                    onMessage({
+                        ...m,
+                        status: 'error',
+                        answer: TOO_SLOW_MESSAGE,
+                        request_id: null,
+                    })
+                }
+            />
+        );
+    }
+
+    if (m.status === 'cancelled') {
+        return (
+            <p className="text-sm text-muted-foreground" style={{ fontSize }}>
+                Stopped.
             </p>
         );
     }
@@ -75,7 +249,10 @@ function Answer({ m, fontSize }: { m: ChatMessage; fontSize: string }) {
     return (
         <div className="space-y-2" style={{ fontSize }}>
             <div className={MARKDOWN}>
-                <Markdown remarkPlugins={[remarkGfm]}>
+                <Markdown
+                    remarkPlugins={[remarkGfm]}
+                    components={ANSWER_COMPONENTS}
+                >
                     {m.answer ?? ''}
                 </Markdown>
             </div>
@@ -85,7 +262,10 @@ function Answer({ m, fontSize }: { m: ChatMessage; fontSize: string }) {
                         Technician notes
                     </summary>
                     <div className={`${MARKDOWN} mt-2`}>
-                        <Markdown remarkPlugins={[remarkGfm]}>
+                        <Markdown
+                            remarkPlugins={[remarkGfm]}
+                            components={ANSWER_COMPONENTS}
+                        >
                             {m.tech_notes}
                         </Markdown>
                     </div>
@@ -105,6 +285,9 @@ function Answer({ m, fontSize }: { m: ChatMessage; fontSize: string }) {
                     .filter(Boolean)
                     .join(' · ')}
             </p>
+            {m.status === 'error' && onRetry && (
+                <RetryButton onRetry={onRetry} />
+            )}
         </div>
     );
 }
@@ -155,8 +338,36 @@ export function SlicbotChat({
         storedChoice('slic.chat.textSize', 'Medium', TEXT_SIZES),
     );
     const [sending, setSending] = useState(false);
+    const [stopping, setStopping] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [attachment, setAttachment] = useState<Attachment | null>(null);
+    const [preparing, setPreparing] = useState(false);
+    const [dragging, setDragging] = useState(false);
+    const [enlarged, setEnlarged] = useState<string | null>(null);
     const bottom = useRef<HTMLDivElement>(null);
+    const fileInput = useRef<HTMLInputElement>(null);
+
+    useEffect(
+        () => () => {
+            if (attachment) {
+                URL.revokeObjectURL(attachment.url);
+            }
+        },
+        [attachment],
+    );
+
+    async function attach(file: File) {
+        setError(null);
+        setPreparing(true);
+        try {
+            const blob = await prepareImage(file);
+            setAttachment({ blob, url: URL.createObjectURL(blob) });
+        } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+        } finally {
+            setPreparing(false);
+        }
+    }
 
     const upsert = (m: ChatMessage) =>
         setMessages((cur) =>
@@ -184,6 +395,7 @@ export function SlicbotChat({
     }, [messages]);
 
     const pending = messages.some((m) => m.status === 'pending');
+    const lastId = messages.length ? messages[messages.length - 1].id : null;
     const fontSize = TEXT_SCALE[textSize];
 
     useEffect(() => {
@@ -192,16 +404,16 @@ export function SlicbotChat({
         window.localStorage.setItem('slic.chat.textSize', textSize);
     }, [speed, answerType, textSize]);
 
-    async function send() {
-        const q = question.trim();
-
-        if (!q || sending) {
-            return;
-        }
-
+    /** Queue one question; true when the server accepted it. */
+    async function submit(body: {
+        question: string;
+        image?: string;
+        plc_id: string | null;
+        role: string | null;
+        response_mode: string | null;
+    }): Promise<boolean> {
         setSending(true);
         setError(null);
-
         try {
             // Another user's conversation is read-only: a question starts a new one.
             const target = viewing
@@ -211,23 +423,82 @@ export function SlicbotChat({
                 'POST',
                 store.url(rigParam(rig.id)),
                 {
-                    question: q,
-                    plc_id: plcId === ANY_PLC ? null : plcId,
-                    role: answerType,
-                    response_mode: speed,
+                    ...body,
                     conversation_id: target,
+                    request_id: newRequestId(),
                 },
             );
             if (res.message.conversation_id !== conversationRef.current) {
                 setConversationId(res.message.conversation_id);
             }
             upsert(res.message);
-            setQuestion('');
+
+            return true;
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
+
+            return false;
         } finally {
             setSending(false);
         }
+    }
+
+    async function send() {
+        const q = question.trim();
+
+        if ((!q && !attachment) || sending || preparing) {
+            return;
+        }
+
+        let image: string | undefined;
+        try {
+            image = attachment
+                ? await blobToBase64(attachment.blob)
+                : undefined;
+        } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+
+            return;
+        }
+        const ok = await submit({
+            question: q,
+            image,
+            plc_id: plcId === ANY_PLC ? null : plcId,
+            role: answerType,
+            response_mode: speed,
+        });
+        if (ok) {
+            setQuestion('');
+            setAttachment(null);
+        }
+    }
+
+    /** "Try again": the same question, PLC, answer type, speed and picture. */
+    async function retry(m: ChatMessage) {
+        if (sending || pending) {
+            return;
+        }
+        let image: string | undefined;
+        if (m.image_url) {
+            try {
+                const res = await fetch(m.image_url);
+                if (!res.ok) {
+                    throw new Error('The picture could not be loaded again.');
+                }
+                image = await blobToBase64(await res.blob());
+            } catch (e) {
+                setError(e instanceof Error ? e.message : String(e));
+
+                return;
+            }
+        }
+        await submit({
+            question: m.question,
+            image,
+            plc_id: m.plc_id,
+            role: m.answer_role,
+            response_mode: m.response_mode,
+        });
     }
 
     /** A fresh conversation id; earlier conversations stay in the history. */
@@ -251,6 +522,28 @@ export function SlicbotChat({
         }
     }
 
+    async function stopPending() {
+        const pendingMsg = [...messages]
+            .reverse()
+            .find((m) => m.status === 'pending');
+        if (!pendingMsg || stopping) {
+            return;
+        }
+        setStopping(true);
+        setError(null);
+        try {
+            const res = await sendJson<{ message: ChatMessage }>(
+                'POST',
+                `/rigs/${rigParam(rig.id)}/chat/messages/${pendingMsg.id}/stop`,
+            );
+            upsert(res.message);
+        } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+        } finally {
+            setStopping(false);
+        }
+    }
+
     return (
         <div
             className={cn(
@@ -270,20 +563,40 @@ export function SlicbotChat({
                     <div className="flex flex-col items-center gap-2 py-16 text-center text-muted-foreground">
                         <Bot className="size-8" />
                         <p className="text-sm">
-                            Ask SlicBot about {rig.name}. It reads the PLCs the
-                            question is about, and the rig's manuals, before
-                            answering.
+                            Ask SlicBot about {rig.name}. It checks the stored
+                            PLC programs, logged live values, and the rig's
+                            manuals before answering.
                         </p>
                     </div>
                 )}
                 {messages.map((m) => (
                     <div key={m.id} className="space-y-3">
                         <div className="flex items-end justify-end gap-3">
-                            <div
-                                className="w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2 whitespace-pre-wrap text-primary-foreground"
-                                style={{ fontSize }}
-                            >
-                                {m.question}
+                            <div className="flex max-w-[85%] flex-col items-end gap-1">
+                                {m.image_url && (
+                                    <button
+                                        type="button"
+                                        className="overflow-hidden rounded-xl border"
+                                        title="Open picture"
+                                        onClick={() =>
+                                            setEnlarged(m.image_url ?? null)
+                                        }
+                                    >
+                                        <img
+                                            src={m.image_url}
+                                            alt="Attached picture"
+                                            className="max-h-40 max-w-60 object-contain"
+                                        />
+                                    </button>
+                                )}
+                                {m.question && (
+                                    <div
+                                        className="w-fit rounded-2xl rounded-br-sm bg-primary px-4 py-2 whitespace-pre-wrap text-primary-foreground"
+                                        style={{ fontSize }}
+                                    >
+                                        {m.question}
+                                    </div>
+                                )}
                             </div>
                             <UserAvatar
                                 user={user}
@@ -295,7 +608,17 @@ export function SlicbotChat({
                                 <Bot className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <Answer m={m} fontSize={fontSize} />
+                                <Answer
+                                    m={m}
+                                    fontSize={fontSize}
+                                    onMessage={upsert}
+                                    onRetry={
+                                        (m.question || m.image_url) &&
+                                        m.id === lastId
+                                            ? () => void retry(m)
+                                            : undefined
+                                    }
+                                />
                             </div>
                         </div>
                     </div>
@@ -303,15 +626,105 @@ export function SlicbotChat({
                 <div ref={bottom} />
             </div>
 
+            <Dialog
+                open={enlarged !== null}
+                onOpenChange={(open) => !open && setEnlarged(null)}
+            >
+                <DialogContent className="sm:max-w-4xl">
+                    <DialogTitle>Attached picture</DialogTitle>
+                    {enlarged && (
+                        <img
+                            src={enlarged}
+                            alt="Attached picture"
+                            className="max-h-[75vh] w-full object-contain"
+                        />
+                    )}
+                </DialogContent>
+            </Dialog>
+
             <form
-                className="shrink-0 space-y-2 border-t bg-background p-3"
+                className={cn(
+                    'shrink-0 space-y-2 border-t bg-background p-3',
+                    dragging && 'bg-muted ring-2 ring-primary ring-inset',
+                )}
                 onSubmit={(e) => {
                     e.preventDefault();
                     void send();
                 }}
+                onDragOver={(e) => {
+                    if (e.dataTransfer.types.includes('Files')) {
+                        e.preventDefault();
+                        setDragging(true);
+                    }
+                }}
+                onDragLeave={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                        setDragging(false);
+                    }
+                }}
+                onDrop={(e) => {
+                    const file = firstImageFile(e.dataTransfer.files);
+                    setDragging(false);
+                    if (file) {
+                        e.preventDefault();
+                        void attach(file);
+                    }
+                }}
             >
+                {(attachment || preparing) && (
+                    <div className="flex items-start gap-2">
+                        {attachment ? (
+                            <div className="relative">
+                                <img
+                                    src={attachment.url}
+                                    alt="Picture to send"
+                                    className="h-16 max-w-32 rounded-md border object-cover"
+                                />
+                                <button
+                                    type="button"
+                                    className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-foreground text-background"
+                                    title="Remove picture"
+                                    onClick={() => setAttachment(null)}
+                                >
+                                    <X className="size-3" />
+                                    <span className="sr-only">
+                                        Remove picture
+                                    </span>
+                                </button>
+                            </div>
+                        ) : (
+                            <div className="flex h-16 w-20 items-center justify-center rounded-md border">
+                                <Spinner />
+                            </div>
+                        )}
+                    </div>
+                )}
+                <input
+                    ref={fileInput}
+                    type="file"
+                    accept={IMAGE_TYPES.join(',')}
+                    className="hidden"
+                    onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = '';
+                        if (file) {
+                            void attach(file);
+                        }
+                    }}
+                />
                 <Textarea
                     value={question}
+                    onPaste={(e) => {
+                        // Excel and Word put a picture next to the text; text wins.
+                        if (e.clipboardData.types.includes('text/plain')) {
+                            return;
+                        }
+                        const file = firstImageFile(e.clipboardData.items);
+                        if (file) {
+                            e.preventDefault();
+                            void attach(file);
+                        }
+                    }}
                     onChange={(e) => setQuestion(e.target.value)}
                     onKeyDown={(e) => {
                         if (e.key === 'Enter' && !e.shiftKey) {
@@ -319,12 +732,14 @@ export function SlicbotChat({
                             void send();
                         }
                     }}
-                    placeholder="Ask about alarms, values or procedures…"
+                    placeholder="Ask about alarms, values or procedures… (you can paste a picture)"
                     className="max-h-48 resize-none md:text-[1em]"
                     style={{ fontSize }}
                     maxLength={4000}
                 />
-                {error && <p className="text-sm text-destructive">{error}</p>}
+                {error && (
+                    <p className="text-sm text-destructive-text">{error}</p>
+                )}
                 <div className="flex flex-wrap items-center gap-2">
                     <Select value={plcId} onValueChange={setPlcId}>
                         <SelectTrigger size="sm" className="w-48">
@@ -423,14 +838,48 @@ export function SlicbotChat({
                         New conversation
                     </Button>
                     <Button
-                        type="submit"
+                        type="button"
+                        variant="ghost"
                         size="sm"
-                        className="ml-auto"
-                        disabled={!question.trim() || sending}
+                        title="Attach picture"
+                        onClick={() => fileInput.current?.click()}
+                        disabled={preparing || sending}
                     >
-                        {sending ? <Spinner /> : <SendHorizonal />}
-                        Ask SlicBot
+                        <Paperclip />
+                        Attach picture
                     </Button>
+                    {pending ? (
+                        <Button
+                            type="button"
+                            size="sm"
+                            variant="destructive"
+                            className="ml-auto"
+                            disabled={stopping}
+                            title="Stop SlicBot"
+                            onClick={() => void stopPending()}
+                        >
+                            {stopping ? (
+                                <Spinner />
+                            ) : (
+                                <Square className="size-3.5 fill-current" />
+                            )}
+                            Stop
+                        </Button>
+                    ) : (
+                        <Button
+                            type="submit"
+                            size="sm"
+                            className="ml-auto"
+                            disabled={
+                                (!question.trim() && !attachment) ||
+                                sending ||
+                                preparing
+                            }
+                        >
+                            {sending ? <Spinner /> : <SendHorizonal />}
+                            Ask SlicBot
+                        </Button>
+                    )}
                 </div>
             </form>
         </div>

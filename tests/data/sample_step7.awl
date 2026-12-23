@@ -1,0 +1,41 @@
+ORGANIZATION_BLOCK OB 1
+TITLE = "Main Program Sweep (Cycle)"
+//Main cycle
+VERSION : 0.1
+
+BEGIN
+NETWORK
+TITLE =Motor start/stop
+//Seal-in motor
+      A     "Start_PB";
+      O     "Motor_Run";
+      AN    "Stop_PB";
+      =     "Motor_Run";
+NETWORK
+TITLE =Pump
+      A     I      0.2;
+      A     "Start_PB";
+      O;
+      A     M      1.0;
+      =     Q      4.1;
+      S     M      2.0;
+NETWORK
+TITLE =Scale pressure
+      L     PIW   256;
+      L     27648;
+      /I;
+      T     MW    10;
+      CALL  FC 5 (
+       IN := MW10);
+NETWORK
+TITLE =Call
+      CALL "Motor_FB", DB10;
+END_ORGANIZATION_BLOCK
+
+DATA_BLOCK DB 10
+STRUCT
+  Speed : INT;
+END_STRUCT;
+BEGIN
+Speed := 0;
+END_DATA_BLOCK

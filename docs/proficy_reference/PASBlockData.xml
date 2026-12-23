@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Used by the PAS Toolchest Extension. (PASToolchestExt.ocx) in source file PAStcExt.pas -->
+<PASDATA>
+
+    <!-- The Name of the PAS drawer, even though it should be invisible. -->
+	<PASDRAWER>Process Automation Instructions</PASDRAWER>
+	<NAVFOLDER>Process_Function_Blocks</NAVFOLDER>
+
+    <!-- Destination Folders -->
+    <!-- These are the required destination folders. The associated GUIDS need to be static for each are are defined below. -->
+    <!-- A number of these folders should already exist. These are not modified if they do. -->
+	<FOLDERSET>
+		<FOLDER>
+			<NAME>Control</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4BC-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+			<FBD_GUID>{6AF634A8-E383-4d59-B373-078BC69F49A6}</FBD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+		</FOLDER>
+		<FOLDER>
+			<NAME>Comparison</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4BD-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+			<FBD_GUID>{6AF634A9-E383-4d59-B373-078BC69F49A6}</FBD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+		</FOLDER>
+		<FOLDER>
+			<NAME>Bit Operations</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4BE-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+			<FBD_GUID>{6AF634AA-E383-4d59-B373-078BC69F49A6}</FBD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+		</FOLDER>
+		<FOLDER>
+			<NAME>Advanced Math</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4BF-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+			<FBD_GUID>{6AF634AB-E383-4d59-B373-078BC69F49A6}</FBD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+		</FOLDER>
+		<FOLDER>
+			<NAME>Timers</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4C0-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+			<FBD_GUID>{6AF634AC-E383-4d59-B373-078BC69F49A6}</FBD_GUID> <!-- These are the GUIDs for the required destination folders ONLY if they need to be created. -->
+		</FOLDER>
+		<FOLDER>
+			<NAME>I/O</NAME>											<!-- REQUIRED: Folder name. Case Sensitive. Spaces Allowed. -->
+			<LD_GUID>{CF0AE4C3-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID>	<!-- REQUIRED: FolderGUID for LD Drawer.  This GUID needs to be static and should not already exist as a TC object. -->
+			<FBD_GUID>{6AF634AF-E383-4d59-B373-078BC69F49A6}</FBD_GUID>	<!-- REQUIRED: FolderGUID for FBD Drawer. This GUID needs to be static and should not already exist as a TC object. -->
+		</FOLDER>
+		<FOLDER>
+			<NAME>Alarms</NAME>
+			<LD_GUID>{CF0AE4C4-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID>
+			<FBD_GUID>{6AF634B0-E383-4d59-B373-078BC69F49A6}</FBD_GUID>
+		</FOLDER>
+		<FOLDER>
+			<NAME>Device Control</NAME>
+			<LD_GUID>{CF0AE4C5-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID>
+			<FBD_GUID>{6AF634B1-E383-4d59-B373-078BC69F49A6}</FBD_GUID>
+		</FOLDER>
+		<FOLDER>
+			<NAME>HMI</NAME>
+			<LD_GUID>{CF0AE4C6-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID>
+			<FBD_GUID>{6AF634B2-E383-4d59-B373-078BC69F49A6}</FBD_GUID>
+		</FOLDER>
+		<FOLDER>
+			<NAME>Diagnostics</NAME>
+			<LD_GUID>{CF0AE4CA-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID>
+			<FBD_GUID>{6AF634B6-E383-4d59-B373-078BC69F49A6}</FBD_GUID>
+		</FOLDER>
+		<FOLDER>
+			<NAME>Counters</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4C7-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> 
+			<FBD_GUID>{6AF634B3-E383-4d59-B373-078BC69F49A6}</FBD_GUID> 
+		</FOLDER>
+		<FOLDER>
+			<NAME>Data Move</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4C8-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> 
+			<FBD_GUID>{6AF634B4-E383-4d59-B373-078BC69F49A6}</FBD_GUID> 
+		</FOLDER>
+		<FOLDER>
+			<NAME>Program Flow</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4C9-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> 
+			<FBD_GUID>{6AF634B5-E383-4d59-B373-078BC69F49A6}</FBD_GUID> 
+		</FOLDER>
+		<FOLDER>
+			<NAME>Batch</NAME> <!-- Should Already Exist in TC! Technically, this should not be needed.-->
+			<LD_GUID>{CF0AE4C9-7B82-44c6-A65A-70E8DCD13C3E}</LD_GUID> 
+			<FBD_GUID>{6AF634B5-E383-4d59-B373-078BC69F49A6}</FBD_GUID> 
+		</FOLDER>
+
+	</FOLDERSET>
+	
+    <!-- This is the base GUID for a newly generated fxClasses. Each new fxClass will have this GUID plus some increment. -->
+    <BASECLASSGUID>
+		<CLASSGUID>{7A7091EA-00B5-4522-899E-E91D64959D1D}</CLASSGUID>
+	</BASECLASSGUID>
+
+    <!-- Instructions 
+         If there is no entry here, a PAS instruction will not be distributed to other drawers, even if it exists in the PAS drawer.
+         Additionally, it will not be added to a new PAS target.
+         NOTE! The order that these instructions appear will be the order that they are added to the Toolchest and/or Navigator
+           MAINTAIN this order to keep any dependencies straight.
+           EG: AI_DINT requires ALARM_A to be added before it is added. 
+           
+         <ALARM_D>                                 - Unique Instruction Identifier.  Same as the actual Instruction name.
+           <NAME>ALARM_D</NAME>                    - REQUIRED: Instruction Name (NO SPACES!)
+           <FOLDERCATEGORY>Alarms</FOLDERCATEGORY> - REQUIRED: Destination folder name. Case Sensitive. Must be same as defined above.
+           <F1HELPCHM>Instr_PPS.chm</F1HELPCHM>	   - OPTIONAL: Main Help filename, if any 
+           <F1HELPID>330</F1HELPID>					       - OPTIONAL: Main Help ID, if any. From Instr_PPS.hm
+           <CHELPCHM>chInstr_PPS.chm</CHELPCHM>	   - OPTIONAL: Companion Help filename, if any
+           <CHELPID>330</CHELPID>						       - OPTIONAL: Companion Help ID, if any. From chInstr_PPS.hm
+           <ICON>113</ICON>							           - OPTIONAL: Icon number. 38=Block, 53=Page, 113=UDFB Block, 11=Folders, 37=Books, 41=Cabinet, 12=Tray. Defaults to 38.
+         </ALARM_D>
+    -->       
+	<INSTRUCTIONSET>
+		<MAVG>
+			<NAME>MAVG</NAME>
+			<FOLDERCATEGORY>Advanced Math</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>460</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>460</CHELPID>
+			<ICON>113</ICON>
+		</MAVG>
+		
+		<ALARM_D>										
+			<NAME>ALARM_D</NAME>			
+			<FOLDERCATEGORY>Alarms</FOLDERCATEGORY>	
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>330</F1HELPID>				
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>330</CHELPID>					
+			<ICON>113</ICON>							
+		</ALARM_D>
+		<ALARM_A>
+			<NAME>ALARM_A</NAME>
+			<FOLDERCATEGORY>Alarms</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>320</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>320</CHELPID>
+			<ICON>113</ICON>
+		</ALARM_A>
+
+		<CMPDB>
+			<NAME>CMPDB</NAME>
+			<FOLDERCATEGORY>Comparison</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>350</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>350</CHELPID>
+			<ICON>113</ICON>
+		</CMPDB>
+		<CMPERDB>
+			<NAME>CMPERDB</NAME>
+			<FOLDERCATEGORY>Comparison</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>360</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>360</CHELPID>
+			<ICON>113</ICON>
+		</CMPERDB>
+
+		<ADAPT> 
+			<NAME>ADAPT</NAME> 
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY> 
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM> 
+			<F1HELPID>300</F1HELPID> 
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM> 
+			<CHELPID>300</CHELPID> 
+			<ICON>113</ICON> 
+		</ADAPT>
+		<ADV_PID> 
+			<NAME>ADV_PID</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>480</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>480</CHELPID>
+			<ICON>113</ICON>
+		</ADV_PID>
+		<DEADTIME>
+			<NAME>DEADTIME</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>390</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>390</CHELPID>
+			<ICON>113</ICON>
+		</DEADTIME>
+		<FUNCTION>
+			<NAME>FUNCTION</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>420</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>420</CHELPID>
+			<ICON>113</ICON>
+		</FUNCTION>
+		<LEADLAG>
+			<NAME>LEADLAG</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>450</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>450</CHELPID>
+			<ICON>113</ICON>
+		</LEADLAG>
+		<PID>
+			<NAME>PID</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>490</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>490</CHELPID>
+			<ICON>113</ICON>
+		</PID>
+		<PWM>
+			<NAME>PWM</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>500</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>500</CHELPID>
+			<ICON>113</ICON>
+		</PWM>
+		<RAMPSOAK20>
+			<NAME>RAMPSOAK20</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>510</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>510</CHELPID>
+			<ICON>113</ICON>
+		</RAMPSOAK20>
+		<RATELIMIT>
+			<NAME>RATELIMIT</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>520</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>520</CHELPID>
+			<ICON>113</ICON>
+		</RATELIMIT>
+		<SCHEDULER>
+			<NAME>SCHEDULER</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>530</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>530</CHELPID>
+			<ICON>113</ICON>
+		</SCHEDULER>
+		<SIGNAL>
+			<NAME>SIGNAL</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>550</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>550</CHELPID>
+			<ICON>113</ICON>
+		</SIGNAL>
+		<SIMULATE>
+			<NAME>SIMULATE</NAME>
+			<FOLDERCATEGORY>Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>560</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>560</CHELPID>
+			<ICON>113</ICON>
+		</SIMULATE>
+		<TOTALIZE>
+			<NAME>TOTALIZE</NAME>
+			<FOLDERCATEGORY>Counters</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>580</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>580</CHELPID>
+			<ICON>113</ICON>
+		</TOTALIZE>
+
+		<XFER>
+			<NAME>XFER</NAME>
+			<FOLDERCATEGORY>Data Move</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>590</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>590</CHELPID>
+			<ICON>113</ICON>
+		</XFER>
+
+		<DC2S>
+			<NAME>DC2S</NAME>
+			<FOLDERCATEGORY>Device Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>370</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>370</CHELPID>
+			<ICON>113</ICON>
+		</DC2S>
+
+		<DC3S>
+			<NAME>DC3S</NAME>
+			<FOLDERCATEGORY>Device Control</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>380</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>380</CHELPID>
+			<ICON>113</ICON>
+		</DC3S>
+
+		<IND_D>
+			<NAME>IND_D</NAME>
+			<FOLDERCATEGORY>HMI</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>430</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>430</CHELPID>
+			<ICON>113</ICON>
+		</IND_D>
+
+    <IND_A>
+      <NAME>IND_A</NAME>
+      <FOLDERCATEGORY>HMI</FOLDERCATEGORY>
+      <F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+      <F1HELPID>425</F1HELPID>
+      <CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+      <CHELPID>425</CHELPID>
+      <ICON>113</ICON>
+    </IND_A>
+
+    <PBUTTON>
+			<NAME>PBUTTON</NAME>
+			<FOLDERCATEGORY>HMI</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>470</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>470</CHELPID>
+			<ICON>113</ICON>
+		</PBUTTON>
+		
+		<AI_DINT>
+			<NAME>AI_DINT</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>310</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>310</CHELPID>
+			<ICON>113</ICON>
+		</AI_DINT>
+		<AI_INT>
+			<NAME>AI_INT</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>310</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>310</CHELPID>
+			<ICON>113</ICON>
+		</AI_INT>
+		<AI_REAL>
+			<NAME>AI_REAL</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>310</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>310</CHELPID>
+			<ICON>113</ICON>
+		</AI_REAL>
+		<AI_UINT>
+			<NAME>AI_UINT</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>310</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>310</CHELPID>
+			<ICON>113</ICON>
+		</AI_UINT>
+		<AO_DINT>
+			<NAME>AO_DINT</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>340</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>340</CHELPID>
+			<ICON>113</ICON>
+		</AO_DINT>
+		<AO_INT>
+			<NAME>AO_INT</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>340</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>340</CHELPID>
+			<ICON>113</ICON>
+		</AO_INT>
+		<AO_REAL>
+			<NAME>AO_REAL</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>340</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>340</CHELPID>
+			<ICON>113</ICON>
+		</AO_REAL>
+		<AO_UINT>
+			<NAME>AO_UINT</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>340</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>340</CHELPID>
+			<ICON>113</ICON>
+		</AO_UINT>
+		<DI>
+			<NAME>DI</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>400</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>400</CHELPID>
+			<ICON>113</ICON>
+		</DI>
+		<DOUT>
+			<NAME>DOUT</NAME>
+			<FOLDERCATEGORY>I/O</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>410</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>410</CHELPID>
+			<ICON>113</ICON>
+		</DOUT>
+				
+		<SEQ_START>
+			<NAME>SEQ_START</NAME>
+			<FOLDERCATEGORY>Program Flow</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>543</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>543</CHELPID>
+			<ICON>113</ICON>
+		</SEQ_START>
+		<SEQ_END>
+			<NAME>SEQ_END</NAME>
+			<FOLDERCATEGORY>Program Flow</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>541</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>541</CHELPID>
+			<ICON>113</ICON>
+		</SEQ_END>
+		<SEQ_JUMP>
+			<NAME>SEQ_JUMP</NAME>
+			<FOLDERCATEGORY>Program Flow</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>542</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>542</CHELPID>
+			<ICON>113</ICON>
+		</SEQ_JUMP>
+		<SEQ_STEP>
+			<NAME>SEQ_STEP</NAME>
+			<FOLDERCATEGORY>Program Flow</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>544</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>544</CHELPID>
+			<ICON>113</ICON>
+		</SEQ_STEP>
+		
+		<TIMED_EVT>
+			<NAME>TIMED_EVT</NAME>
+			<FOLDERCATEGORY>Timers</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>570</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>570</CHELPID>
+			<ICON>113</ICON>
+		</TIMED_EVT>
+		<LATCH>
+			<NAME>LATCH</NAME>
+			<FOLDERCATEGORY>Bit Operations</FOLDERCATEGORY>
+			<F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+			<F1HELPID>440</F1HELPID>
+			<CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+			<CHELPID>440</CHELPID>
+			<ICON>113</ICON>
+		</LATCH>
+
+    <MANUAL_SP>
+      <NAME>MANUAL_SP</NAME>
+      <FOLDERCATEGORY>HMI</FOLDERCATEGORY>
+      <F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+      <F1HELPID>455</F1HELPID>
+      <CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+      <CHELPID>455</CHELPID>
+      <ICON>113</ICON>
+    </MANUAL_SP>
+    
+    <PLI>
+      <NAME>PLI</NAME>
+      <FOLDERCATEGORY>Batch</FOLDERCATEGORY>
+      <F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+      <F1HELPID>495</F1HELPID>
+      <CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+      <CHELPID>495</CHELPID>
+      <ICON>113</ICON>
+   </PLI>
+   <WDOG>
+      <NAME>WDOG</NAME>
+      <FOLDERCATEGORY>Batch</FOLDERCATEGORY>
+      <F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+      <F1HELPID>585</F1HELPID>
+      <CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+      <CHELPID>585</CHELPID>
+      <ICON>113</ICON>
+   </WDOG>		
+
+
+    <CMD>
+      <NAME>CMD</NAME>
+      <FOLDERCATEGORY>HMI</FOLDERCATEGORY>
+      <F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+      <F1HELPID>600</F1HELPID>
+      <CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+      <CHELPID>600</CHELPID>
+      <ICON>113</ICON>
+    </CMD>
+
+
+    <STATUS>
+      <NAME>STATUS</NAME>
+      <FOLDERCATEGORY>HMI</FOLDERCATEGORY>
+      <F1HELPCHM>Instr_PPS.chm</F1HELPCHM>
+      <F1HELPID>610</F1HELPID>
+      <CHELPCHM>chInstr_PPS.chm</CHELPCHM>
+      <CHELPID>610</CHELPID>
+      <ICON>113</ICON>
+    </STATUS>
+
+    <OVERRIDE> 
+	<NAME>OVERRIDE</NAME> 
+	<FOLDERCATEGORY>Control</FOLDERCATEGORY> 
+	<F1HELPCHM>Instr_PPS.chm</F1HELPCHM> 
+	<F1HELPID>630</F1HELPID> 
+	<CHELPCHM>chInstr_PPS.chm</CHELPCHM> 
+	<CHELPID>630</CHELPID> 
+        <ICON>113</ICON> 
+    </OVERRIDE>
+
+    <INTERLOCK> 
+	<NAME>INTERLOCK</NAME> 
+	<FOLDERCATEGORY>Device Control</FOLDERCATEGORY> 
+	<F1HELPCHM>Instr_PPS.chm</F1HELPCHM> 
+	<F1HELPID>620</F1HELPID> 
+	<CHELPCHM>chInstr_PPS.chm</CHELPCHM> 
+	<CHELPID>620</CHELPID> 
+        <ICON>113</ICON> 
+    </INTERLOCK>
+
+    <CTRL_STAT> 
+	<NAME>CTRL_STAT</NAME> 
+	<FOLDERCATEGORY>Diagnostics</FOLDERCATEGORY> 
+	<F1HELPCHM>Instr_PPS.chm</F1HELPCHM> 
+	<F1HELPID>640</F1HELPID> 
+	<CHELPCHM>chInstr_PPS.chm</CHELPCHM> 
+	<CHELPID>640</CHELPID> 
+        <ICON>113</ICON> 
+    </CTRL_STAT>
+
+
+    <SPLITRANGE> 
+	<NAME>SPLITRANGE</NAME> 
+	<FOLDERCATEGORY>Control</FOLDERCATEGORY> 
+	<F1HELPCHM>Instr_PPS.chm</F1HELPCHM> 
+	<F1HELPID>650</F1HELPID> 
+	<CHELPCHM>chInstr_PPS.chm</CHELPCHM> 
+	<CHELPID>650</CHELPID> 
+        <ICON>113</ICON> 
+    </SPLITRANGE>
+   
+</INSTRUCTIONSET>
+</PASDATA>

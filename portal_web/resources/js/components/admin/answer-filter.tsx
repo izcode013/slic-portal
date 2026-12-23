@@ -107,7 +107,7 @@ function Tester() {
                 {busy ? <Spinner /> : <FlaskConical />}
                 Check
             </Button>
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <p className="text-sm text-destructive-text">{error}</p>}
             {result && (
                 <div className="space-y-2 text-sm">
                     <div className="flex flex-wrap items-center gap-1">
@@ -123,7 +123,7 @@ function Tester() {
                                 </Badge>
                             ))
                         ) : (
-                            <span className="text-emerald-600 dark:text-emerald-400">
+                            <span className="text-emerald-600 dark:text-success">
                                 nothing, the answer is clean
                             </span>
                         )}
@@ -196,7 +196,7 @@ function RecentRow({ r }: { r: RecentAnswer }) {
 export function AnswerFilter({ data }: { data: AnswerFilterData | null }) {
     if (!data || data.error) {
         return (
-            <p className="text-sm text-destructive">
+            <p className="text-sm text-destructive-text">
                 {data?.error ?? 'The answer filter could not be loaded.'}
             </p>
         );

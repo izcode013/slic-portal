@@ -32,6 +32,14 @@ class ChatConversation extends Model
 
     protected $keyType = 'string';
 
+    /** Removing a conversation from the history (soft or hard) deletes its pictures. */
+    protected static function booted(): void
+    {
+        static::deleting(function (ChatConversation $c) {
+            $c->messages()->whereNotNull('image_path')->get()->each->deleteImage();
+        });
+    }
+
     /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {

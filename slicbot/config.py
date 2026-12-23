@@ -40,6 +40,9 @@ PRICES = {
 }
 
 MAX_TOKENS = int(os.getenv("MAX_TOKENS", "1200"))
+# Longest the API waits for the AI service for one answer, in seconds. Keep it BELOW the portal job timeout
+# (AskSlicbot, 330 s) so the API ends the call and answers with a clear message instead of the job being killed.
+AI_TIMEOUT_S = float(os.getenv("AI_TIMEOUT_S", "300"))
 HISTORY_TURNS = int(os.getenv("HISTORY_TURNS", "4"))  # previous Q&A pairs resent for follow-ups
 
 # PLC (read-only OPC UA)
@@ -75,7 +78,7 @@ SLIC_INFLUX_DB = os.getenv("SLIC_INFLUX_DB", "slicone")
 SLIC_PUBLIC_KEY = os.getenv("SLIC_PUBLIC_KEY", "")
 SLIC_SECRET_KEY = os.getenv("SLIC_SECRET_KEY", "")
 # Logged with every question as "<version>-<role style>", for example "v2-driller".
-PROMPT_VERSION = "v7"
+PROMPT_VERSION = "v8"
 
 # TIA Portal Openness (Logic Refresh). Empty project path uses the default TPC .ap21.
 TIA_PROJECT = os.getenv(

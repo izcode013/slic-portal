@@ -67,6 +67,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // The rig PC's zone for display (Activity log). Empty = read it from Windows.
+    'local_timezone' => env('PORTAL_LOCAL_TIMEZONE', ''),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

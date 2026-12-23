@@ -181,4 +181,39 @@ class ChatHistoryTest extends TestCase
         $this->assertNull($message->toClient($user)['tech_notes']);
         $this->assertSame('TP1_CNTRL Network 6', $message->toClient(User::factory()->create())['tech_notes']);
     }
+
+    public function test_stop_cancels_a_pending_question()
+    {
+        $user = User::factory()->create();
+        $pending = $this->actingAs($user)
+            ->postJson(self::RIG.'/chat', ['question' => 'Why is the pump tripping?'])
+            ->assertAccepted()
+            ->json('message');
+
+        $this->postJson(self::RIG.'/chat/messages/'.$pending['id'].'/stop')
+            ->assertOk()
+            ->assertJsonPath('message.status', 'cancelled')
+            ->assertJsonPath('message.answer', 'Stopped.');
+
+        $this->assertSame('cancelled', ChatMessage::find($pending['id'])?->status);
+    }
+
+    public function test_stop_rejects_answered_questions_and_other_users()
+    {
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $answered = $this->conversation($owner, 'Already done')->messages()->first();
+
+        $this->actingAs($owner)
+            ->postJson(self::RIG.'/chat/messages/'.$answered->id.'/stop')
+            ->assertStatus(409);
+
+        $pendingId = $this->actingAs($owner)
+            ->postJson(self::RIG.'/chat', ['question' => 'Still thinking?'])
+            ->json('message.id');
+
+        $this->actingAs($other)
+            ->postJson(self::RIG.'/chat/messages/'.$pendingId.'/stop')
+            ->assertForbidden();
+    }
 }

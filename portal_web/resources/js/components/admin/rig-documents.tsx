@@ -152,7 +152,9 @@ export function RigDocuments({
                     </div>
                 </div>
             )}
-            {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
+            {error && (
+                <p className="mt-2 text-xs text-destructive-text">{error}</p>
+            )}
 
             <CollapsibleContent>
                 {docs.length === 0 && (

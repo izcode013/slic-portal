@@ -399,4 +399,117 @@ class AdminToolsTest extends TestCase
         Http::assertSent(fn ($request) => $request->method() === 'DELETE'
             && str_ends_with($request->url(), '/knowledge/doc-1'));
     }
+
+    public function test_programs_page_strips_gate_results_and_sends_only_compact_block_index()
+    {
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake([
+            'http://slic.test/rigs*' => Http::response([
+                'rigs' => [],
+                'summary' => ['rigs_online' => 0, 'rigs_total' => 0, 'plcs_online' => 0, 'plcs_total' => 0, 'questions_today' => 0],
+            ]),
+            'http://slic.test/plcs/plc-big/programs' => Http::response([
+                'plc_id' => 'plc-big',
+                'plc_name' => 'MAIN',
+                'rig_id' => 'Akita 28',
+                'pack' => 'TPC',
+                'active_id' => 'v1',
+                'has_program' => true,
+                'versions' => [[
+                    'id' => 'v1',
+                    'number' => 1,
+                    'source' => 'upload',
+                    'label' => 'Upload: Akita.zip',
+                    'uploaded_at' => '2026-12-16T11:00:00',
+                    'uploaded_by' => 'admin',
+                    'file_name' => 'Akita.zip',
+                    'notes' => '',
+                    'xml_files' => [],
+                    'pack_files' => [],
+                    'project_files' => ['Akita.zip'],
+                    'size_bytes' => 1024,
+                    'changed' => ['Akita.zip'],
+                    'activations' => [],
+                    'active' => true,
+                    'vendor' => 'step7',
+                    'format' => 'step7_project',
+                    'has_logic_ir' => true,
+                    'gate_results' => array_fill(0, 200, ['block' => 'FB1', 'gates' => [['id' => 1, 'detail' => str_repeat('x', 500)]]]),
+                    'import_summary' => [
+                        'blocks' => 150,
+                        'exact' => 100,
+                        'decoded_mc7' => 40,
+                        'approximate' => 10,
+                        'changed_rungs' => array_map(fn ($i) => "FB1 rung $i", range(1, 80)),
+                    ],
+                ]],
+            ]),
+            'http://slic.test/plcs/plc-big/import-report' => Http::response([
+                'status' => 'ok',
+                'importer_version' => '14',
+                'summary' => ['blocks' => 2, 'ok' => 2, 'attention' => 0, 'failed' => 0, 'rungs' => 19],
+                'blocks' => [
+                    ['key' => 'OB1', 'name' => 'OB1', 'kind' => 'STL', 'layout_source' => 'decoded_mc7', 'rungs' => 12, 'networks' => [['elements' => ['should_not_leak']]]],
+                    ['key' => 'DB1', 'name' => 'DB1', 'kind' => 'DB', 'layout_source' => 'exact', 'rungs' => 7],
+                ],
+            ]),
+        ]);
+
+        $admin = User::factory()->create(['role' => 'Admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.edit', ['tab' => 'programs', 'rig' => 'Akita 28', 'plc' => 'plc-big']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('admin')
+                ->where('programs.blocks.0', [
+                    'key' => 'OB1',
+                    'name' => 'OB1',
+                    'kind' => 'STL',
+                    'layout_source' => 'decoded_mc7',
+                    'networks' => 12,
+                ])
+                ->where('programs.blocks.1.networks', 7)
+                ->where('programs.report_summary.blocks', 2)
+                ->missing('programs.versions.0.gate_results')
+                ->where('programs.versions.0.import_summary.decoded_mc7', 40)
+                ->has('programs.versions.0.import_summary.changed_rungs', 24));
+    }
+
+    public function test_admins_can_fetch_a_single_program_block_on_demand()
+    {
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake([
+            'http://slic.test/plcs/plc-big/ladder*' => Http::response([
+                'plc_id' => 'plc-big',
+                'block' => 'OB1',
+                'view' => 'readable',
+                'layout_source' => 'decoded_mc7',
+                'warning' => '',
+                'html' => '<div>OB1 rung 1</div>',
+                'height' => 320,
+                'blocks' => [['id' => 'OB1', 'label' => 'OB1']],
+            ]),
+        ]);
+
+        $admin = User::factory()->create(['role' => 'Admin']);
+        $tech = User::factory()->create();
+
+        $this->actingAs($tech)
+            ->getJson(route('admin.programs.block', ['plc' => 'plc-big', 'block' => 'OB1']))
+            ->assertForbidden();
+
+        $this->actingAs($admin)
+            ->getJson(route('admin.programs.block', ['plc' => 'plc-big', 'block' => 'OB1']))
+            ->assertOk()
+            ->assertJsonPath('block', 'OB1')
+            ->assertJsonPath('html', '<div>OB1 rung 1</div>')
+            ->assertJsonMissingPath('blocks');
+    }
+
+    public function test_inertia_devtools_is_off_by_default()
+    {
+        $this->assertFalse(config('inertia.devtools.enabled'));
+        $this->assertFalse(\Inertia\DevTools\DevTools::enabled());
+    }
 }

@@ -1,0 +1,10923 @@
+[
+{
+"block": "FB1",
+"hex": "10014160000ffe6f000bbe5b00207e670010be5b00407e670014be5b00807e670018be5b00a07e67001c3d5d700b00108700003087000080870000a0870000c0870000e08700005087000100fe6b000b7e630020be5f01b01002",
+"temps": {
+"0": [
+"tempint",
+2
+],
+"2": [
+"tempdint",
+4
+],
+"6": [
+"tempreal",
+4
+]
+},
+"statics": {
+"0": [
+"I_XducerInput",
+2
+],
+"2.0": [
+"I_CommOK",
+0
+],
+"2.1": [
+"I_SIU0_NonSIU1",
+0
+],
+"2.2": [
+"I_IsFarenheit",
+0
+],
+"2.3": [
+"I_DisableAL",
+0
+],
+"2.4": [
+"I_LatchAL",
+0
+],
+"4": [
+"I_InpLow",
+4
+],
+"8": [
+"I_InpHigh",
+4
+],
+"12": [
+"I_NonSIUCoeff",
+4
+],
+"16": [
+"I_ScaleLowLimit",
+4
+],
+"20": [
+"I_ScaleHighLimit",
+4
+],
+"24": [
+"I_AlarmDelayTime",
+4
+],
+"28": [
+"I_HiHiAlarm",
+4
+],
+"32": [
+"I_HiWarn",
+4
+],
+"36": [
+"I_LoWarn",
+4
+],
+"40": [
+"I_LoLoAlarm",
+4
+],
+"44.0": [
+"Q_HiHiAL",
+0
+],
+"44.1": [
+"Q_HiWarn",
+0
+],
+"44.2": [
+"Q_OOR_AL",
+0
+],
+"44.3": [
+"Q_LoWarn",
+0
+],
+"44.4": [
+"Q_LoLoAL",
+0
+],
+"45": [
+"Q_Status",
+1
+],
+"46": [
+"IQ_XdcrOut",
+4
+],
+"50": [
+"IQ_HMI_Value",
+4
+],
+"54": [
+"S_ScaledValue",
+4
+],
+"58.0": [
+"S_HiHiEnable",
+0
+],
+"58.1": [
+"S_HiEnable",
+0
+],
+"58.2": [
+"S_LoEnable",
+0
+],
+"58.3": [
+"S_LoLoEnable",
+0
+],
+"58.4": [
+"S_HiHiAL",
+0
+],
+"58.5": [
+"S_LoLoAL",
+0
+],
+"58.6": [
+"S_WireBreak",
+0
+],
+"60": [
+"S_InputReal",
+4
+],
+"64": [
+"ton0",
+22
+],
+"inst.64": [
+"ton0",
+22
+],
+"64.0": [
+"ton0.IN",
+0
+],
+"66": [
+"ton0.PT",
+4
+],
+"70.0": [
+"ton0.Q",
+0
+],
+"72": [
+"ton0.ET",
+4
+],
+"76": [
+"ton0.STATE",
+1
+],
+"78": [
+"ton0.STIME",
+4
+],
+"82": [
+"ton0.ATIME",
+4
+],
+"86": [
+"ton1",
+22
+],
+"inst.86": [
+"ton1",
+22
+],
+"86.0": [
+"ton1.IN",
+0
+],
+"88": [
+"ton1.PT",
+4
+],
+"92.0": [
+"ton1.Q",
+0
+],
+"94": [
+"ton1.ET",
+4
+],
+"98": [
+"ton1.STATE",
+1
+],
+"100": [
+"ton1.STIME",
+4
+],
+"104": [
+"ton1.ATIME",
+4
+],
+"108": [
+"ton2",
+22
+],
+"inst.108": [
+"ton2",
+22
+],
+"108.0": [
+"ton2.IN",
+0
+],
+"110": [
+"ton2.PT",
+4
+],
+"114.0": [
+"ton2.Q",
+0
+],
+"116": [
+"ton2.ET",
+4
+],
+"120": [
+"ton2.STATE",
+1
+],
+"122": [
+"ton2.STIME",
+4
+],
+"126": [
+"ton2.ATIME",
+4
+],
+"130": [
+"ton3",
+22
+],
+"inst.130": [
+"ton3",
+22
+],
+"130.0": [
+"ton3.IN",
+0
+],
+"132": [
+"ton3.PT",
+4
+],
+"136.0": [
+"ton3.Q",
+0
+],
+"138": [
+"ton3.ET",
+4
+],
+"142": [
+"ton3.STATE",
+1
+],
+"144": [
+"ton3.STIME",
+4
+],
+"148": [
+"ton3.ATIME",
+4
+],
+"152": [
+"ton4",
+22
+],
+"inst.152": [
+"ton4",
+22
+],
+"152.0": [
+"ton4.IN",
+0
+],
+"154": [
+"ton4.PT",
+4
+],
+"158.0": [
+"ton4.Q",
+0
+],
+"160": [
+"ton4.ET",
+4
+],
+"164": [
+"ton4.STATE",
+1
+],
+"166": [
+"ton4.STIME",
+4
+],
+"170": [
+"ton4.ATIME",
+4
+]
+},
+"callee_key": "FC93",
+"callee": {
+"order": [
+[
+"XInput",
+"VAR_INPUT",
+"REAL"
+],
+[
+"XLow",
+"VAR_INPUT",
+"REAL"
+],
+[
+"XHigh",
+"VAR_INPUT",
+"REAL"
+],
+[
+"YLow",
+"VAR_INPUT",
+"REAL"
+],
+[
+"YHigh",
+"VAR_INPUT",
+"REAL"
+],
+[
+"LIMIT",
+"VAR_INPUT",
+"BOOL"
+],
+[
+"YOutput",
+"VAR_OUTPUT",
+"REAL"
+]
+],
+"statics": {}
+},
+"expected": [
+[
+"XInput",
+"in",
+"#tempreal",
+""
+],
+[
+"XLow",
+"in",
+"#I_InpLow",
+""
+],
+[
+"XHigh",
+"in",
+"#I_InpHigh",
+""
+],
+[
+"YLow",
+"in",
+"#I_ScaleLowLimit",
+""
+],
+[
+"YHigh",
+"in",
+"#I_ScaleHighLimit",
+""
+],
+[
+"LIMIT",
+"in",
+"L 10.0",
+"L10.0"
+],
+[
+"YOutput",
+"out",
+"#S_ScaledValue",
+""
+]
+],
+"operand": "FC93",
+"multi": false,
+"instance": null
+},
+{
+"block": "FB1",
+"hex": "101041600011fb4d7e66000ffb7cfb69000ffe6f000b0060000a79da0200be4b00c0be5f0210fe0a0200fb760004fe6b000b7958023079ca01d4fb7c1011",
+"temps": {
+"0": [
+"tempint",
+2
+],
+"2": [
+"tempdint",
+4
+],
+"6": [
+"tempreal",
+4
+]
+},
+"statics": {
+"0": [
+"I_XducerInput",
+2
+],
+"2.0": [
+"I_CommOK",
+0
+],
+"2.1": [
+"I_SIU0_NonSIU1",
+0
+],
+"2.2": [
+"I_IsFarenheit",
+0
+],
+"2.3": [
+"I_DisableAL",
+0
+],
+"2.4": [
+"I_LatchAL",
+0
+],
+"4": [
+"I_InpLow",
+4
+],
+"8": [
+"I_InpHigh",
+4
+],
+"12": [
+"I_NonSIUCoeff",
+4
+],
+"16": [
+"I_ScaleLowLimit",
+4
+],
+"20": [
+"I_ScaleHighLimit",
+4
+],
+"24": [
+"I_AlarmDelayTime",
+4
+],
+"28": [
+"I_HiHiAlarm",
+4
+],
+"32": [
+"I_HiWarn",
+4
+],
+"36": [
+"I_LoWarn",
+4
+],
+"40": [
+"I_LoLoAlarm",
+4
+],
+"44.0": [
+"Q_HiHiAL",
+0
+],
+"44.1": [
+"Q_HiWarn",
+0
+],
+"44.2": [
+"Q_OOR_AL",
+0
+],
+"44.3": [
+"Q_LoWarn",
+0
+],
+"44.4": [
+"Q_LoLoAL",
+0
+],
+"45": [
+"Q_Status",
+1
+],
+"46": [
+"IQ_XdcrOut",
+4
+],
+"50": [
+"IQ_HMI_Value",
+4
+],
+"54": [
+"S_ScaledValue",
+4
+],
+"58.0": [
+"S_HiHiEnable",
+0
+],
+"58.1": [
+"S_HiEnable",
+0
+],
+"58.2": [
+"S_LoEnable",
+0
+],
+"58.3": [
+"S_LoLoEnable",
+0
+],
+"58.4": [
+"S_HiHiAL",
+0
+],
+"58.5": [
+"S_LoLoAL",
+0
+],
+"58.6": [
+"S_WireBreak",
+0
+],
+"60": [
+"S_InputReal",
+4
+],
+"64": [
+"ton0",
+22
+],
+"inst.64": [
+"ton0",
+22
+],
+"64.0": [
+"ton0.IN",
+0
+],
+"66": [
+"ton0.PT",
+4
+],
+"70.0": [
+"ton0.Q",
+0
+],
+"72": [
+"ton0.ET",
+4
+],
+"76": [
+"ton0.STATE",
+1
+],
+"78": [
+"ton0.STIME",
+4
+],
+"82": [
+"ton0.ATIME",
+4
+],
+"86": [
+"ton1",
+22
+],
+"inst.86": [
+"ton1",
+22
+],
+"86.0": [
+"ton1.IN",
+0
+],
+"88": [
+"ton1.PT",
+4
+],
+"92.0": [
+"ton1.Q",
+0
+],
+"94": [
+"ton1.ET",
+4
+],
+"98": [
+"ton1.STATE",
+1
+],
+"100": [
+"ton1.STIME",
+4
+],
+"104": [
+"ton1.ATIME",
+4
+],
+"108": [
+"ton2",
+22
+],
+"inst.108": [
+"ton2",
+22
+],
+"108.0": [
+"ton2.IN",
+0
+],
+"110": [
+"ton2.PT",
+4
+],
+"114.0": [
+"ton2.Q",
+0
+],
+"116": [
+"ton2.ET",
+4
+],
+"120": [
+"ton2.STATE",
+1
+],
+"122": [
+"ton2.STIME",
+4
+],
+"126": [
+"ton2.ATIME",
+4
+],
+"130": [
+"ton3",
+22
+],
+"inst.130": [
+"ton3",
+22
+],
+"130.0": [
+"ton3.IN",
+0
+],
+"132": [
+"ton3.PT",
+4
+],
+"136.0": [
+"ton3.Q",
+0
+],
+"138": [
+"ton3.ET",
+4
+],
+"142": [
+"ton3.STATE",
+1
+],
+"144": [
+"ton3.STIME",
+4
+],
+"148": [
+"ton3.ATIME",
+4
+],
+"152": [
+"ton4",
+22
+],
+"inst.152": [
+"ton4",
+22
+],
+"152.0": [
+"ton4.IN",
+0
+],
+"154": [
+"ton4.PT",
+4
+],
+"158.0": [
+"ton4.Q",
+0
+],
+"160": [
+"ton4.ET",
+4
+],
+"164": [
+"ton4.STATE",
+1
+],
+"166": [
+"ton4.STIME",
+4
+],
+"170": [
+"ton4.ATIME",
+4
+]
+},
+"callee_key": "SFB4",
+"callee": {
+"order": [
+[
+"IN",
+"VAR",
+"BOOL"
+],
+[
+"PT",
+"VAR",
+"TIME"
+],
+[
+"Q",
+"VAR",
+"BOOL"
+],
+[
+"ET",
+"VAR",
+"TIME"
+],
+[
+"STATE",
+"VAR",
+"BYTE"
+],
+[
+"STIME",
+"VAR",
+"TIME"
+],
+[
+"ATIME",
+"VAR",
+"TIME"
+]
+],
+"statics": {
+"0.0": [
+"IN",
+0
+],
+"2": [
+"PT",
+4
+],
+"6.0": [
+"Q",
+0
+],
+"8": [
+"ET",
+4
+],
+"12": [
+"STATE",
+1
+],
+"14": [
+"STIME",
+4
+],
+"18": [
+"ATIME",
+4
+]
+}
+},
+"expected": [
+[
+"IN",
+"in",
+"L 10.0",
+"L10.0"
+],
+[
+"PT",
+"in",
+"#I_AlarmDelayTime",
+""
+],
+[
+"Q",
+"out",
+"#S_HiHiAL",
+""
+]
+],
+"operand": "#ton0",
+"multi": true,
+"instance": null
+},
+{
+"block": "FB175",
+"hex": "100e41600012fb4d7e660010fb7cfb690010fe6f000cfb7900657e530070fb690010be5f0000681d79da0020681c79da0021681c79da0022681c79da0023380300000000be5f003038033f800000be5f0050380340a00000be5f0070380300000000be5f009038033f800000be5f00b0fb7901777e530000fb690010be5f00d0fb7901777e530004fb690010be5f00f0fb7901777e530008fb690010be5f0110fb7901777e53000cfb690010be5f0130fb7901777e530010fb690010be5f0160fe0a0000750bfe6b000cbe590158fb7901db7e550000fb690010be5b0160fb7901777e570010fb690010fb7c100f",
+"temps": {
+"0": [
+"tempreal",
+4
+],
+"4": [
+"tempdint",
+4
+],
+"8.0": [
+"tempbit",
+0
+],
+"10": [
+"tempword",
+2
+]
+},
+"statics": {
+"0": [
+"raq1.I_RealInput",
+4
+],
+"inst.0": [
+"raq1",
+102
+],
+"4.0": [
+"raq1.I_CommOK",
+0
+],
+"4.1": [
+"raq1.I_SIU0_NonSIU1",
+0
+],
+"4.2": [
+"raq1.I_IsFarenheit",
+0
+],
+"4.3": [
+"raq1.I_DisableAL",
+0
+],
+"6": [
+"raq1.I_InpLow",
+4
+],
+"10": [
+"raq1.I_InpHigh",
+4
+],
+"14": [
+"raq1.I_NonSIUCoeff",
+4
+],
+"18": [
+"raq1.I_ScaleLowLimit",
+4
+],
+"22": [
+"raq1.I_ScaleHighLimit",
+4
+],
+"26": [
+"raq1.I_HiHiAlarm",
+4
+],
+"30": [
+"raq1.I_HiWarn",
+4
+],
+"34": [
+"raq1.I_LoWarn",
+4
+],
+"38": [
+"raq1.I_LoLoAlarm",
+4
+],
+"42.0": [
+"raq1.Q_HiHiAL",
+0
+],
+"42.1": [
+"raq1.Q_HiWarn",
+0
+],
+"42.2": [
+"raq1.Q_OOR_AL",
+0
+],
+"42.3": [
+"raq1.Q_LoWarn",
+0
+],
+"42.4": [
+"raq1.Q_LoLoAL",
+0
+],
+"43": [
+"raq1.Q_Status",
+1
+],
+"44": [
+"raq1.IQ_ScaledValue",
+4
+],
+"48": [
+"raq1.S_ScaledValue",
+4
+],
+"52": [
+"raq1.S_ErrorCode",
+2
+],
+"54": [
+"raq1.S_ErrorCodeInt",
+2
+],
+"56": [
+"raq1.TOFF2",
+22
+],
+"78": [
+"raq1.TOFF1",
+22
+],
+"100.0": [
+"raq1.S_HiHiEnable",
+0
+],
+"100.1": [
+"raq1.S_HiEnable",
+0
+],
+"100.2": [
+"raq1.S_LoEnable",
+0
+],
+"100.3": [
+"raq1.S_LoLoEnable",
+0
+],
+"102": [
+"raq2.I_RealInput",
+4
+],
+"inst.102": [
+"raq2",
+102
+],
+"106.0": [
+"raq2.I_CommOK",
+0
+],
+"106.1": [
+"raq2.I_SIU0_NonSIU1",
+0
+],
+"106.2": [
+"raq2.I_IsFarenheit",
+0
+],
+"106.3": [
+"raq2.I_DisableAL",
+0
+],
+"108": [
+"raq2.I_InpLow",
+4
+],
+"112": [
+"raq2.I_InpHigh",
+4
+],
+"116": [
+"raq2.I_NonSIUCoeff",
+4
+],
+"120": [
+"raq2.I_ScaleLowLimit",
+4
+],
+"124": [
+"raq2.I_ScaleHighLimit",
+4
+],
+"128": [
+"raq2.I_HiHiAlarm",
+4
+],
+"132": [
+"raq2.I_HiWarn",
+4
+],
+"136": [
+"raq2.I_LoWarn",
+4
+],
+"140": [
+"raq2.I_LoLoAlarm",
+4
+],
+"144.0": [
+"raq2.Q_HiHiAL",
+0
+],
+"144.1": [
+"raq2.Q_HiWarn",
+0
+],
+"144.2": [
+"raq2.Q_OOR_AL",
+0
+],
+"144.3": [
+"raq2.Q_LoWarn",
+0
+],
+"144.4": [
+"raq2.Q_LoLoAL",
+0
+],
+"145": [
+"raq2.Q_Status",
+1
+],
+"146": [
+"raq2.IQ_ScaledValue",
+4
+],
+"150": [
+"raq2.S_ScaledValue",
+4
+],
+"154": [
+"raq2.S_ErrorCode",
+2
+],
+"156": [
+"raq2.S_ErrorCodeInt",
+2
+],
+"158": [
+"raq2.TOFF2",
+22
+],
+"180": [
+"raq2.TOFF1",
+22
+],
+"202.0": [
+"raq2.S_HiHiEnable",
+0
+],
+"202.1": [
+"raq2.S_HiEnable",
+0
+],
+"202.2": [
+"raq2.S_LoEnable",
+0
+],
+"202.3": [
+"raq2.S_LoLoEnable",
+0
+],
+"204": [
+"raq3.I_RealInput",
+4
+],
+"inst.204": [
+"raq3",
+102
+],
+"208.0": [
+"raq3.I_CommOK",
+0
+],
+"208.1": [
+"raq3.I_SIU0_NonSIU1",
+0
+],
+"208.2": [
+"raq3.I_IsFarenheit",
+0
+],
+"208.3": [
+"raq3.I_DisableAL",
+0
+],
+"210": [
+"raq3.I_InpLow",
+4
+],
+"214": [
+"raq3.I_InpHigh",
+4
+],
+"218": [
+"raq3.I_NonSIUCoeff",
+4
+],
+"222": [
+"raq3.I_ScaleLowLimit",
+4
+],
+"226": [
+"raq3.I_ScaleHighLimit",
+4
+],
+"230": [
+"raq3.I_HiHiAlarm",
+4
+],
+"234": [
+"raq3.I_HiWarn",
+4
+],
+"238": [
+"raq3.I_LoWarn",
+4
+],
+"242": [
+"raq3.I_LoLoAlarm",
+4
+],
+"246.0": [
+"raq3.Q_HiHiAL",
+0
+],
+"246.1": [
+"raq3.Q_HiWarn",
+0
+],
+"246.2": [
+"raq3.Q_OOR_AL",
+0
+],
+"246.3": [
+"raq3.Q_LoWarn",
+0
+],
+"246.4": [
+"raq3.Q_LoLoAL",
+0
+],
+"247": [
+"raq3.Q_Status",
+1
+],
+"248": [
+"raq3.IQ_ScaledValue",
+4
+],
+"252": [
+"raq3.S_ScaledValue",
+4
+],
+"256": [
+"raq3.S_ErrorCode",
+2
+],
+"258": [
+"raq3.S_ErrorCodeInt",
+2
+],
+"260": [
+"raq3.TOFF2",
+22
+],
+"282": [
+"raq3.TOFF1",
+22
+],
+"304.0": [
+"raq3.S_HiHiEnable",
+0
+],
+"304.1": [
+"raq3.S_HiEnable",
+0
+],
+"304.2": [
+"raq3.S_LoEnable",
+0
+],
+"304.3": [
+"raq3.S_LoLoEnable",
+0
+],
+"306": [
+"raq4.I_RealInput",
+4
+],
+"inst.306": [
+"raq4",
+102
+],
+"310.0": [
+"raq4.I_CommOK",
+0
+],
+"310.1": [
+"raq4.I_SIU0_NonSIU1",
+0
+],
+"310.2": [
+"raq4.I_IsFarenheit",
+0
+],
+"310.3": [
+"raq4.I_DisableAL",
+0
+],
+"312": [
+"raq4.I_InpLow",
+4
+],
+"316": [
+"raq4.I_InpHigh",
+4
+],
+"320": [
+"raq4.I_NonSIUCoeff",
+4
+],
+"324": [
+"raq4.I_ScaleLowLimit",
+4
+],
+"328": [
+"raq4.I_ScaleHighLimit",
+4
+],
+"332": [
+"raq4.I_HiHiAlarm",
+4
+],
+"336": [
+"raq4.I_HiWarn",
+4
+],
+"340": [
+"raq4.I_LoWarn",
+4
+],
+"344": [
+"raq4.I_LoLoAlarm",
+4
+],
+"348.0": [
+"raq4.Q_HiHiAL",
+0
+],
+"348.1": [
+"raq4.Q_HiWarn",
+0
+],
+"348.2": [
+"raq4.Q_OOR_AL",
+0
+],
+"348.3": [
+"raq4.Q_LoWarn",
+0
+],
+"348.4": [
+"raq4.Q_LoLoAL",
+0
+],
+"349": [
+"raq4.Q_Status",
+1
+],
+"350": [
+"raq4.IQ_ScaledValue",
+4
+],
+"354": [
+"raq4.S_ScaledValue",
+4
+],
+"358": [
+"raq4.S_ErrorCode",
+2
+],
+"360": [
+"raq4.S_ErrorCodeInt",
+2
+],
+"362": [
+"raq4.TOFF2",
+22
+],
+"384": [
+"raq4.TOFF1",
+22
+],
+"406.0": [
+"raq4.S_HiHiEnable",
+0
+],
+"406.1": [
+"raq4.S_HiEnable",
+0
+],
+"406.2": [
+"raq4.S_LoEnable",
+0
+],
+"406.3": [
+"raq4.S_LoLoEnable",
+0
+],
+"408": [
+"raq5.I_RealInput",
+4
+],
+"inst.408": [
+"raq5",
+102
+],
+"412.0": [
+"raq5.I_CommOK",
+0
+],
+"412.1": [
+"raq5.I_SIU0_NonSIU1",
+0
+],
+"412.2": [
+"raq5.I_IsFarenheit",
+0
+],
+"412.3": [
+"raq5.I_DisableAL",
+0
+],
+"414": [
+"raq5.I_InpLow",
+4
+],
+"418": [
+"raq5.I_InpHigh",
+4
+],
+"422": [
+"raq5.I_NonSIUCoeff",
+4
+],
+"426": [
+"raq5.I_ScaleLowLimit",
+4
+],
+"430": [
+"raq5.I_ScaleHighLimit",
+4
+],
+"434": [
+"raq5.I_HiHiAlarm",
+4
+],
+"438": [
+"raq5.I_HiWarn",
+4
+],
+"442": [
+"raq5.I_LoWarn",
+4
+],
+"446": [
+"raq5.I_LoLoAlarm",
+4
+],
+"450.0": [
+"raq5.Q_HiHiAL",
+0
+],
+"450.1": [
+"raq5.Q_HiWarn",
+0
+],
+"450.2": [
+"raq5.Q_OOR_AL",
+0
+],
+"450.3": [
+"raq5.Q_LoWarn",
+0
+],
+"450.4": [
+"raq5.Q_LoLoAL",
+0
+],
+"451": [
+"raq5.Q_Status",
+1
+],
+"452": [
+"raq5.IQ_ScaledValue",
+4
+],
+"456": [
+"raq5.S_ScaledValue",
+4
+],
+"460": [
+"raq5.S_ErrorCode",
+2
+],
+"462": [
+"raq5.S_ErrorCodeInt",
+2
+],
+"464": [
+"raq5.TOFF2",
+22
+],
+"486": [
+"raq5.TOFF1",
+22
+],
+"508.0": [
+"raq5.S_HiHiEnable",
+0
+],
+"508.1": [
+"raq5.S_HiEnable",
+0
+],
+"508.2": [
+"raq5.S_LoEnable",
+0
+],
+"508.3": [
+"raq5.S_LoLoEnable",
+0
+],
+"510": [
+"raq6.I_RealInput",
+4
+],
+"inst.510": [
+"raq6",
+102
+],
+"514.0": [
+"raq6.I_CommOK",
+0
+],
+"514.1": [
+"raq6.I_SIU0_NonSIU1",
+0
+],
+"514.2": [
+"raq6.I_IsFarenheit",
+0
+],
+"514.3": [
+"raq6.I_DisableAL",
+0
+],
+"516": [
+"raq6.I_InpLow",
+4
+],
+"520": [
+"raq6.I_InpHigh",
+4
+],
+"524": [
+"raq6.I_NonSIUCoeff",
+4
+],
+"528": [
+"raq6.I_ScaleLowLimit",
+4
+],
+"532": [
+"raq6.I_ScaleHighLimit",
+4
+],
+"536": [
+"raq6.I_HiHiAlarm",
+4
+],
+"540": [
+"raq6.I_HiWarn",
+4
+],
+"544": [
+"raq6.I_LoWarn",
+4
+],
+"548": [
+"raq6.I_LoLoAlarm",
+4
+],
+"552.0": [
+"raq6.Q_HiHiAL",
+0
+],
+"552.1": [
+"raq6.Q_HiWarn",
+0
+],
+"552.2": [
+"raq6.Q_OOR_AL",
+0
+],
+"552.3": [
+"raq6.Q_LoWarn",
+0
+],
+"552.4": [
+"raq6.Q_LoLoAL",
+0
+],
+"553": [
+"raq6.Q_Status",
+1
+],
+"554": [
+"raq6.IQ_ScaledValue",
+4
+],
+"558": [
+"raq6.S_ScaledValue",
+4
+],
+"562": [
+"raq6.S_ErrorCode",
+2
+],
+"564": [
+"raq6.S_ErrorCodeInt",
+2
+],
+"566": [
+"raq6.TOFF2",
+22
+],
+"588": [
+"raq6.TOFF1",
+22
+],
+"610.0": [
+"raq6.S_HiHiEnable",
+0
+],
+"610.1": [
+"raq6.S_HiEnable",
+0
+],
+"610.2": [
+"raq6.S_LoEnable",
+0
+],
+"610.3": [
+"raq6.S_LoLoEnable",
+0
+],
+"612": [
+"raq7.I_RealInput",
+4
+],
+"inst.612": [
+"raq7",
+102
+],
+"616.0": [
+"raq7.I_CommOK",
+0
+],
+"616.1": [
+"raq7.I_SIU0_NonSIU1",
+0
+],
+"616.2": [
+"raq7.I_IsFarenheit",
+0
+],
+"616.3": [
+"raq7.I_DisableAL",
+0
+],
+"618": [
+"raq7.I_InpLow",
+4
+],
+"622": [
+"raq7.I_InpHigh",
+4
+],
+"626": [
+"raq7.I_NonSIUCoeff",
+4
+],
+"630": [
+"raq7.I_ScaleLowLimit",
+4
+],
+"634": [
+"raq7.I_ScaleHighLimit",
+4
+],
+"638": [
+"raq7.I_HiHiAlarm",
+4
+],
+"642": [
+"raq7.I_HiWarn",
+4
+],
+"646": [
+"raq7.I_LoWarn",
+4
+],
+"650": [
+"raq7.I_LoLoAlarm",
+4
+],
+"654.0": [
+"raq7.Q_HiHiAL",
+0
+],
+"654.1": [
+"raq7.Q_HiWarn",
+0
+],
+"654.2": [
+"raq7.Q_OOR_AL",
+0
+],
+"654.3": [
+"raq7.Q_LoWarn",
+0
+],
+"654.4": [
+"raq7.Q_LoLoAL",
+0
+],
+"655": [
+"raq7.Q_Status",
+1
+],
+"656": [
+"raq7.IQ_ScaledValue",
+4
+],
+"660": [
+"raq7.S_ScaledValue",
+4
+],
+"664": [
+"raq7.S_ErrorCode",
+2
+],
+"666": [
+"raq7.S_ErrorCodeInt",
+2
+],
+"668": [
+"raq7.TOFF2",
+22
+],
+"690": [
+"raq7.TOFF1",
+22
+],
+"712.0": [
+"raq7.S_HiHiEnable",
+0
+],
+"712.1": [
+"raq7.S_HiEnable",
+0
+],
+"712.2": [
+"raq7.S_LoEnable",
+0
+],
+"712.3": [
+"raq7.S_LoLoEnable",
+0
+],
+"714": [
+"raq8.I_RealInput",
+4
+],
+"inst.714": [
+"raq8",
+102
+],
+"718.0": [
+"raq8.I_CommOK",
+0
+],
+"718.1": [
+"raq8.I_SIU0_NonSIU1",
+0
+],
+"718.2": [
+"raq8.I_IsFarenheit",
+0
+],
+"718.3": [
+"raq8.I_DisableAL",
+0
+],
+"720": [
+"raq8.I_InpLow",
+4
+],
+"724": [
+"raq8.I_InpHigh",
+4
+],
+"728": [
+"raq8.I_NonSIUCoeff",
+4
+],
+"732": [
+"raq8.I_ScaleLowLimit",
+4
+],
+"736": [
+"raq8.I_ScaleHighLimit",
+4
+],
+"740": [
+"raq8.I_HiHiAlarm",
+4
+],
+"744": [
+"raq8.I_HiWarn",
+4
+],
+"748": [
+"raq8.I_LoWarn",
+4
+],
+"752": [
+"raq8.I_LoLoAlarm",
+4
+],
+"756.0": [
+"raq8.Q_HiHiAL",
+0
+],
+"756.1": [
+"raq8.Q_HiWarn",
+0
+],
+"756.2": [
+"raq8.Q_OOR_AL",
+0
+],
+"756.3": [
+"raq8.Q_LoWarn",
+0
+],
+"756.4": [
+"raq8.Q_LoLoAL",
+0
+],
+"757": [
+"raq8.Q_Status",
+1
+],
+"758": [
+"raq8.IQ_ScaledValue",
+4
+],
+"762": [
+"raq8.S_ScaledValue",
+4
+],
+"766": [
+"raq8.S_ErrorCode",
+2
+],
+"768": [
+"raq8.S_ErrorCodeInt",
+2
+],
+"770": [
+"raq8.TOFF2",
+22
+],
+"792": [
+"raq8.TOFF1",
+22
+],
+"814.0": [
+"raq8.S_HiHiEnable",
+0
+],
+"814.1": [
+"raq8.S_HiEnable",
+0
+],
+"814.2": [
+"raq8.S_LoEnable",
+0
+],
+"814.3": [
+"raq8.S_LoLoEnable",
+0
+],
+"816": [
+"raq9.I_RealInput",
+4
+],
+"inst.816": [
+"raq9",
+102
+],
+"820.0": [
+"raq9.I_CommOK",
+0
+],
+"820.1": [
+"raq9.I_SIU0_NonSIU1",
+0
+],
+"820.2": [
+"raq9.I_IsFarenheit",
+0
+],
+"820.3": [
+"raq9.I_DisableAL",
+0
+],
+"822": [
+"raq9.I_InpLow",
+4
+],
+"826": [
+"raq9.I_InpHigh",
+4
+],
+"830": [
+"raq9.I_NonSIUCoeff",
+4
+],
+"834": [
+"raq9.I_ScaleLowLimit",
+4
+],
+"838": [
+"raq9.I_ScaleHighLimit",
+4
+],
+"842": [
+"raq9.I_HiHiAlarm",
+4
+],
+"846": [
+"raq9.I_HiWarn",
+4
+],
+"850": [
+"raq9.I_LoWarn",
+4
+],
+"854": [
+"raq9.I_LoLoAlarm",
+4
+],
+"858.0": [
+"raq9.Q_HiHiAL",
+0
+],
+"858.1": [
+"raq9.Q_HiWarn",
+0
+],
+"858.2": [
+"raq9.Q_OOR_AL",
+0
+],
+"858.3": [
+"raq9.Q_LoWarn",
+0
+],
+"858.4": [
+"raq9.Q_LoLoAL",
+0
+],
+"859": [
+"raq9.Q_Status",
+1
+],
+"860": [
+"raq9.IQ_ScaledValue",
+4
+],
+"864": [
+"raq9.S_ScaledValue",
+4
+],
+"868": [
+"raq9.S_ErrorCode",
+2
+],
+"870": [
+"raq9.S_ErrorCodeInt",
+2
+],
+"872": [
+"raq9.TOFF2",
+22
+],
+"894": [
+"raq9.TOFF1",
+22
+],
+"916.0": [
+"raq9.S_HiHiEnable",
+0
+],
+"916.1": [
+"raq9.S_HiEnable",
+0
+],
+"916.2": [
+"raq9.S_LoEnable",
+0
+],
+"916.3": [
+"raq9.S_LoLoEnable",
+0
+],
+"918": [
+"raq10.I_RealInput",
+4
+],
+"inst.918": [
+"raq10",
+102
+],
+"922.0": [
+"raq10.I_CommOK",
+0
+],
+"922.1": [
+"raq10.I_SIU0_NonSIU1",
+0
+],
+"922.2": [
+"raq10.I_IsFarenheit",
+0
+],
+"922.3": [
+"raq10.I_DisableAL",
+0
+],
+"924": [
+"raq10.I_InpLow",
+4
+],
+"928": [
+"raq10.I_InpHigh",
+4
+],
+"932": [
+"raq10.I_NonSIUCoeff",
+4
+],
+"936": [
+"raq10.I_ScaleLowLimit",
+4
+],
+"940": [
+"raq10.I_ScaleHighLimit",
+4
+],
+"944": [
+"raq10.I_HiHiAlarm",
+4
+],
+"948": [
+"raq10.I_HiWarn",
+4
+],
+"952": [
+"raq10.I_LoWarn",
+4
+],
+"956": [
+"raq10.I_LoLoAlarm",
+4
+],
+"960.0": [
+"raq10.Q_HiHiAL",
+0
+],
+"960.1": [
+"raq10.Q_HiWarn",
+0
+],
+"960.2": [
+"raq10.Q_OOR_AL",
+0
+],
+"960.3": [
+"raq10.Q_LoWarn",
+0
+],
+"960.4": [
+"raq10.Q_LoLoAL",
+0
+],
+"961": [
+"raq10.Q_Status",
+1
+],
+"962": [
+"raq10.IQ_ScaledValue",
+4
+],
+"966": [
+"raq10.S_ScaledValue",
+4
+],
+"970": [
+"raq10.S_ErrorCode",
+2
+],
+"972": [
+"raq10.S_ErrorCodeInt",
+2
+],
+"974": [
+"raq10.TOFF2",
+22
+],
+"996": [
+"raq10.TOFF1",
+22
+],
+"1018.0": [
+"raq10.S_HiHiEnable",
+0
+],
+"1018.1": [
+"raq10.S_HiEnable",
+0
+],
+"1018.2": [
+"raq10.S_LoEnable",
+0
+],
+"1018.3": [
+"raq10.S_LoLoEnable",
+0
+],
+"1020": [
+"raq11.I_RealInput",
+4
+],
+"inst.1020": [
+"raq11",
+102
+],
+"1024.0": [
+"raq11.I_CommOK",
+0
+],
+"1024.1": [
+"raq11.I_SIU0_NonSIU1",
+0
+],
+"1024.2": [
+"raq11.I_IsFarenheit",
+0
+],
+"1024.3": [
+"raq11.I_DisableAL",
+0
+],
+"1026": [
+"raq11.I_InpLow",
+4
+],
+"1030": [
+"raq11.I_InpHigh",
+4
+],
+"1034": [
+"raq11.I_NonSIUCoeff",
+4
+],
+"1038": [
+"raq11.I_ScaleLowLimit",
+4
+],
+"1042": [
+"raq11.I_ScaleHighLimit",
+4
+],
+"1046": [
+"raq11.I_HiHiAlarm",
+4
+],
+"1050": [
+"raq11.I_HiWarn",
+4
+],
+"1054": [
+"raq11.I_LoWarn",
+4
+],
+"1058": [
+"raq11.I_LoLoAlarm",
+4
+],
+"1062.0": [
+"raq11.Q_HiHiAL",
+0
+],
+"1062.1": [
+"raq11.Q_HiWarn",
+0
+],
+"1062.2": [
+"raq11.Q_OOR_AL",
+0
+],
+"1062.3": [
+"raq11.Q_LoWarn",
+0
+],
+"1062.4": [
+"raq11.Q_LoLoAL",
+0
+],
+"1063": [
+"raq11.Q_Status",
+1
+],
+"1064": [
+"raq11.IQ_ScaledValue",
+4
+],
+"1068": [
+"raq11.S_ScaledValue",
+4
+],
+"1072": [
+"raq11.S_ErrorCode",
+2
+],
+"1074": [
+"raq11.S_ErrorCodeInt",
+2
+],
+"1076": [
+"raq11.TOFF2",
+22
+],
+"1098": [
+"raq11.TOFF1",
+22
+],
+"1120.0": [
+"raq11.S_HiHiEnable",
+0
+],
+"1120.1": [
+"raq11.S_HiEnable",
+0
+],
+"1120.2": [
+"raq11.S_LoEnable",
+0
+],
+"1120.3": [
+"raq11.S_LoLoEnable",
+0
+],
+"1122": [
+"raq12.I_RealInput",
+4
+],
+"inst.1122": [
+"raq12",
+102
+],
+"1126.0": [
+"raq12.I_CommOK",
+0
+],
+"1126.1": [
+"raq12.I_SIU0_NonSIU1",
+0
+],
+"1126.2": [
+"raq12.I_IsFarenheit",
+0
+],
+"1126.3": [
+"raq12.I_DisableAL",
+0
+],
+"1128": [
+"raq12.I_InpLow",
+4
+],
+"1132": [
+"raq12.I_InpHigh",
+4
+],
+"1136": [
+"raq12.I_NonSIUCoeff",
+4
+],
+"1140": [
+"raq12.I_ScaleLowLimit",
+4
+],
+"1144": [
+"raq12.I_ScaleHighLimit",
+4
+],
+"1148": [
+"raq12.I_HiHiAlarm",
+4
+],
+"1152": [
+"raq12.I_HiWarn",
+4
+],
+"1156": [
+"raq12.I_LoWarn",
+4
+],
+"1160": [
+"raq12.I_LoLoAlarm",
+4
+],
+"1164.0": [
+"raq12.Q_HiHiAL",
+0
+],
+"1164.1": [
+"raq12.Q_HiWarn",
+0
+],
+"1164.2": [
+"raq12.Q_OOR_AL",
+0
+],
+"1164.3": [
+"raq12.Q_LoWarn",
+0
+],
+"1164.4": [
+"raq12.Q_LoLoAL",
+0
+],
+"1165": [
+"raq12.Q_Status",
+1
+],
+"1166": [
+"raq12.IQ_ScaledValue",
+4
+],
+"1170": [
+"raq12.S_ScaledValue",
+4
+],
+"1174": [
+"raq12.S_ErrorCode",
+2
+],
+"1176": [
+"raq12.S_ErrorCodeInt",
+2
+],
+"1178": [
+"raq12.TOFF2",
+22
+],
+"1200": [
+"raq12.TOFF1",
+22
+],
+"1222.0": [
+"raq12.S_HiHiEnable",
+0
+],
+"1222.1": [
+"raq12.S_HiEnable",
+0
+],
+"1222.2": [
+"raq12.S_LoEnable",
+0
+],
+"1222.3": [
+"raq12.S_LoLoEnable",
+0
+],
+"1224": [
+"raq13.I_RealInput",
+4
+],
+"inst.1224": [
+"raq13",
+102
+],
+"1228.0": [
+"raq13.I_CommOK",
+0
+],
+"1228.1": [
+"raq13.I_SIU0_NonSIU1",
+0
+],
+"1228.2": [
+"raq13.I_IsFarenheit",
+0
+],
+"1228.3": [
+"raq13.I_DisableAL",
+0
+],
+"1230": [
+"raq13.I_InpLow",
+4
+],
+"1234": [
+"raq13.I_InpHigh",
+4
+],
+"1238": [
+"raq13.I_NonSIUCoeff",
+4
+],
+"1242": [
+"raq13.I_ScaleLowLimit",
+4
+],
+"1246": [
+"raq13.I_ScaleHighLimit",
+4
+],
+"1250": [
+"raq13.I_HiHiAlarm",
+4
+],
+"1254": [
+"raq13.I_HiWarn",
+4
+],
+"1258": [
+"raq13.I_LoWarn",
+4
+],
+"1262": [
+"raq13.I_LoLoAlarm",
+4
+],
+"1266.0": [
+"raq13.Q_HiHiAL",
+0
+],
+"1266.1": [
+"raq13.Q_HiWarn",
+0
+],
+"1266.2": [
+"raq13.Q_OOR_AL",
+0
+],
+"1266.3": [
+"raq13.Q_LoWarn",
+0
+],
+"1266.4": [
+"raq13.Q_LoLoAL",
+0
+],
+"1267": [
+"raq13.Q_Status",
+1
+],
+"1268": [
+"raq13.IQ_ScaledValue",
+4
+],
+"1272": [
+"raq13.S_ScaledValue",
+4
+],
+"1276": [
+"raq13.S_ErrorCode",
+2
+],
+"1278": [
+"raq13.S_ErrorCodeInt",
+2
+],
+"1280": [
+"raq13.TOFF2",
+22
+],
+"1302": [
+"raq13.TOFF1",
+22
+],
+"1324.0": [
+"raq13.S_HiHiEnable",
+0
+],
+"1324.1": [
+"raq13.S_HiEnable",
+0
+],
+"1324.2": [
+"raq13.S_LoEnable",
+0
+],
+"1324.3": [
+"raq13.S_LoLoEnable",
+0
+],
+"1326": [
+"raq14.I_RealInput",
+4
+],
+"inst.1326": [
+"raq14",
+102
+],
+"1330.0": [
+"raq14.I_CommOK",
+0
+],
+"1330.1": [
+"raq14.I_SIU0_NonSIU1",
+0
+],
+"1330.2": [
+"raq14.I_IsFarenheit",
+0
+],
+"1330.3": [
+"raq14.I_DisableAL",
+0
+],
+"1332": [
+"raq14.I_InpLow",
+4
+],
+"1336": [
+"raq14.I_InpHigh",
+4
+],
+"1340": [
+"raq14.I_NonSIUCoeff",
+4
+],
+"1344": [
+"raq14.I_ScaleLowLimit",
+4
+],
+"1348": [
+"raq14.I_ScaleHighLimit",
+4
+],
+"1352": [
+"raq14.I_HiHiAlarm",
+4
+],
+"1356": [
+"raq14.I_HiWarn",
+4
+],
+"1360": [
+"raq14.I_LoWarn",
+4
+],
+"1364": [
+"raq14.I_LoLoAlarm",
+4
+],
+"1368.0": [
+"raq14.Q_HiHiAL",
+0
+],
+"1368.1": [
+"raq14.Q_HiWarn",
+0
+],
+"1368.2": [
+"raq14.Q_OOR_AL",
+0
+],
+"1368.3": [
+"raq14.Q_LoWarn",
+0
+],
+"1368.4": [
+"raq14.Q_LoLoAL",
+0
+],
+"1369": [
+"raq14.Q_Status",
+1
+],
+"1370": [
+"raq14.IQ_ScaledValue",
+4
+],
+"1374": [
+"raq14.S_ScaledValue",
+4
+],
+"1378": [
+"raq14.S_ErrorCode",
+2
+],
+"1380": [
+"raq14.S_ErrorCodeInt",
+2
+],
+"1382": [
+"raq14.TOFF2",
+22
+],
+"1404": [
+"raq14.TOFF1",
+22
+],
+"1426.0": [
+"raq14.S_HiHiEnable",
+0
+],
+"1426.1": [
+"raq14.S_HiEnable",
+0
+],
+"1426.2": [
+"raq14.S_LoEnable",
+0
+],
+"1426.3": [
+"raq14.S_LoLoEnable",
+0
+],
+"1428": [
+"raq15.I_RealInput",
+4
+],
+"inst.1428": [
+"raq15",
+102
+],
+"1432.0": [
+"raq15.I_CommOK",
+0
+],
+"1432.1": [
+"raq15.I_SIU0_NonSIU1",
+0
+],
+"1432.2": [
+"raq15.I_IsFarenheit",
+0
+],
+"1432.3": [
+"raq15.I_DisableAL",
+0
+],
+"1434": [
+"raq15.I_InpLow",
+4
+],
+"1438": [
+"raq15.I_InpHigh",
+4
+],
+"1442": [
+"raq15.I_NonSIUCoeff",
+4
+],
+"1446": [
+"raq15.I_ScaleLowLimit",
+4
+],
+"1450": [
+"raq15.I_ScaleHighLimit",
+4
+],
+"1454": [
+"raq15.I_HiHiAlarm",
+4
+],
+"1458": [
+"raq15.I_HiWarn",
+4
+],
+"1462": [
+"raq15.I_LoWarn",
+4
+],
+"1466": [
+"raq15.I_LoLoAlarm",
+4
+],
+"1470.0": [
+"raq15.Q_HiHiAL",
+0
+],
+"1470.1": [
+"raq15.Q_HiWarn",
+0
+],
+"1470.2": [
+"raq15.Q_OOR_AL",
+0
+],
+"1470.3": [
+"raq15.Q_LoWarn",
+0
+],
+"1470.4": [
+"raq15.Q_LoLoAL",
+0
+],
+"1471": [
+"raq15.Q_Status",
+1
+],
+"1472": [
+"raq15.IQ_ScaledValue",
+4
+],
+"1476": [
+"raq15.S_ScaledValue",
+4
+],
+"1480": [
+"raq15.S_ErrorCode",
+2
+],
+"1482": [
+"raq15.S_ErrorCodeInt",
+2
+],
+"1484": [
+"raq15.TOFF2",
+22
+],
+"1506": [
+"raq15.TOFF1",
+22
+],
+"1528.0": [
+"raq15.S_HiHiEnable",
+0
+],
+"1528.1": [
+"raq15.S_HiEnable",
+0
+],
+"1528.2": [
+"raq15.S_LoEnable",
+0
+],
+"1528.3": [
+"raq15.S_LoLoEnable",
+0
+],
+"1530": [
+"raq16.I_RealInput",
+4
+],
+"inst.1530": [
+"raq16",
+102
+],
+"1534.0": [
+"raq16.I_CommOK",
+0
+],
+"1534.1": [
+"raq16.I_SIU0_NonSIU1",
+0
+],
+"1534.2": [
+"raq16.I_IsFarenheit",
+0
+],
+"1534.3": [
+"raq16.I_DisableAL",
+0
+],
+"1536": [
+"raq16.I_InpLow",
+4
+],
+"1540": [
+"raq16.I_InpHigh",
+4
+],
+"1544": [
+"raq16.I_NonSIUCoeff",
+4
+],
+"1548": [
+"raq16.I_ScaleLowLimit",
+4
+],
+"1552": [
+"raq16.I_ScaleHighLimit",
+4
+],
+"1556": [
+"raq16.I_HiHiAlarm",
+4
+],
+"1560": [
+"raq16.I_HiWarn",
+4
+],
+"1564": [
+"raq16.I_LoWarn",
+4
+],
+"1568": [
+"raq16.I_LoLoAlarm",
+4
+],
+"1572.0": [
+"raq16.Q_HiHiAL",
+0
+],
+"1572.1": [
+"raq16.Q_HiWarn",
+0
+],
+"1572.2": [
+"raq16.Q_OOR_AL",
+0
+],
+"1572.3": [
+"raq16.Q_LoWarn",
+0
+],
+"1572.4": [
+"raq16.Q_LoLoAL",
+0
+],
+"1573": [
+"raq16.Q_Status",
+1
+],
+"1574": [
+"raq16.IQ_ScaledValue",
+4
+],
+"1578": [
+"raq16.S_ScaledValue",
+4
+],
+"1582": [
+"raq16.S_ErrorCode",
+2
+],
+"1584": [
+"raq16.S_ErrorCodeInt",
+2
+],
+"1586": [
+"raq16.TOFF2",
+22
+],
+"1608": [
+"raq16.TOFF1",
+22
+],
+"1630.0": [
+"raq16.S_HiHiEnable",
+0
+],
+"1630.1": [
+"raq16.S_HiEnable",
+0
+],
+"1630.2": [
+"raq16.S_LoEnable",
+0
+],
+"1630.3": [
+"raq16.S_LoLoEnable",
+0
+],
+"1632": [
+"raq17.I_RealInput",
+4
+],
+"inst.1632": [
+"raq17",
+102
+],
+"1636.0": [
+"raq17.I_CommOK",
+0
+],
+"1636.1": [
+"raq17.I_SIU0_NonSIU1",
+0
+],
+"1636.2": [
+"raq17.I_IsFarenheit",
+0
+],
+"1636.3": [
+"raq17.I_DisableAL",
+0
+],
+"1638": [
+"raq17.I_InpLow",
+4
+],
+"1642": [
+"raq17.I_InpHigh",
+4
+],
+"1646": [
+"raq17.I_NonSIUCoeff",
+4
+],
+"1650": [
+"raq17.I_ScaleLowLimit",
+4
+],
+"1654": [
+"raq17.I_ScaleHighLimit",
+4
+],
+"1658": [
+"raq17.I_HiHiAlarm",
+4
+],
+"1662": [
+"raq17.I_HiWarn",
+4
+],
+"1666": [
+"raq17.I_LoWarn",
+4
+],
+"1670": [
+"raq17.I_LoLoAlarm",
+4
+],
+"1674.0": [
+"raq17.Q_HiHiAL",
+0
+],
+"1674.1": [
+"raq17.Q_HiWarn",
+0
+],
+"1674.2": [
+"raq17.Q_OOR_AL",
+0
+],
+"1674.3": [
+"raq17.Q_LoWarn",
+0
+],
+"1674.4": [
+"raq17.Q_LoLoAL",
+0
+],
+"1675": [
+"raq17.Q_Status",
+1
+],
+"1676": [
+"raq17.IQ_ScaledValue",
+4
+],
+"1680": [
+"raq17.S_ScaledValue",
+4
+],
+"1684": [
+"raq17.S_ErrorCode",
+2
+],
+"1686": [
+"raq17.S_ErrorCodeInt",
+2
+],
+"1688": [
+"raq17.TOFF2",
+22
+],
+"1710": [
+"raq17.TOFF1",
+22
+],
+"1732.0": [
+"raq17.S_HiHiEnable",
+0
+],
+"1732.1": [
+"raq17.S_HiEnable",
+0
+],
+"1732.2": [
+"raq17.S_LoEnable",
+0
+],
+"1732.3": [
+"raq17.S_LoLoEnable",
+0
+],
+"1734": [
+"raq18.I_RealInput",
+4
+],
+"inst.1734": [
+"raq18",
+102
+],
+"1738.0": [
+"raq18.I_CommOK",
+0
+],
+"1738.1": [
+"raq18.I_SIU0_NonSIU1",
+0
+],
+"1738.2": [
+"raq18.I_IsFarenheit",
+0
+],
+"1738.3": [
+"raq18.I_DisableAL",
+0
+],
+"1740": [
+"raq18.I_InpLow",
+4
+],
+"1744": [
+"raq18.I_InpHigh",
+4
+],
+"1748": [
+"raq18.I_NonSIUCoeff",
+4
+],
+"1752": [
+"raq18.I_ScaleLowLimit",
+4
+],
+"1756": [
+"raq18.I_ScaleHighLimit",
+4
+],
+"1760": [
+"raq18.I_HiHiAlarm",
+4
+],
+"1764": [
+"raq18.I_HiWarn",
+4
+],
+"1768": [
+"raq18.I_LoWarn",
+4
+],
+"1772": [
+"raq18.I_LoLoAlarm",
+4
+],
+"1776.0": [
+"raq18.Q_HiHiAL",
+0
+],
+"1776.1": [
+"raq18.Q_HiWarn",
+0
+],
+"1776.2": [
+"raq18.Q_OOR_AL",
+0
+],
+"1776.3": [
+"raq18.Q_LoWarn",
+0
+],
+"1776.4": [
+"raq18.Q_LoLoAL",
+0
+],
+"1777": [
+"raq18.Q_Status",
+1
+],
+"1778": [
+"raq18.IQ_ScaledValue",
+4
+],
+"1782": [
+"raq18.S_ScaledValue",
+4
+],
+"1786": [
+"raq18.S_ErrorCode",
+2
+],
+"1788": [
+"raq18.S_ErrorCodeInt",
+2
+],
+"1790": [
+"raq18.TOFF2",
+22
+],
+"1812": [
+"raq18.TOFF1",
+22
+],
+"1834.0": [
+"raq18.S_HiHiEnable",
+0
+],
+"1834.1": [
+"raq18.S_HiEnable",
+0
+],
+"1834.2": [
+"raq18.S_LoEnable",
+0
+],
+"1834.3": [
+"raq18.S_LoLoEnable",
+0
+],
+"1836": [
+"raq19.I_RealInput",
+4
+],
+"inst.1836": [
+"raq19",
+102
+],
+"1840.0": [
+"raq19.I_CommOK",
+0
+],
+"1840.1": [
+"raq19.I_SIU0_NonSIU1",
+0
+],
+"1840.2": [
+"raq19.I_IsFarenheit",
+0
+],
+"1840.3": [
+"raq19.I_DisableAL",
+0
+],
+"1842": [
+"raq19.I_InpLow",
+4
+],
+"1846": [
+"raq19.I_InpHigh",
+4
+],
+"1850": [
+"raq19.I_NonSIUCoeff",
+4
+],
+"1854": [
+"raq19.I_ScaleLowLimit",
+4
+],
+"1858": [
+"raq19.I_ScaleHighLimit",
+4
+],
+"1862": [
+"raq19.I_HiHiAlarm",
+4
+],
+"1866": [
+"raq19.I_HiWarn",
+4
+],
+"1870": [
+"raq19.I_LoWarn",
+4
+],
+"1874": [
+"raq19.I_LoLoAlarm",
+4
+],
+"1878.0": [
+"raq19.Q_HiHiAL",
+0
+],
+"1878.1": [
+"raq19.Q_HiWarn",
+0
+],
+"1878.2": [
+"raq19.Q_OOR_AL",
+0
+],
+"1878.3": [
+"raq19.Q_LoWarn",
+0
+],
+"1878.4": [
+"raq19.Q_LoLoAL",
+0
+],
+"1879": [
+"raq19.Q_Status",
+1
+],
+"1880": [
+"raq19.IQ_ScaledValue",
+4
+],
+"1884": [
+"raq19.S_ScaledValue",
+4
+],
+"1888": [
+"raq19.S_ErrorCode",
+2
+],
+"1890": [
+"raq19.S_ErrorCodeInt",
+2
+],
+"1892": [
+"raq19.TOFF2",
+22
+],
+"1914": [
+"raq19.TOFF1",
+22
+],
+"1936.0": [
+"raq19.S_HiHiEnable",
+0
+],
+"1936.1": [
+"raq19.S_HiEnable",
+0
+],
+"1936.2": [
+"raq19.S_LoEnable",
+0
+],
+"1936.3": [
+"raq19.S_LoLoEnable",
+0
+],
+"1938": [
+"raq20.I_RealInput",
+4
+],
+"inst.1938": [
+"raq20",
+102
+],
+"1942.0": [
+"raq20.I_CommOK",
+0
+],
+"1942.1": [
+"raq20.I_SIU0_NonSIU1",
+0
+],
+"1942.2": [
+"raq20.I_IsFarenheit",
+0
+],
+"1942.3": [
+"raq20.I_DisableAL",
+0
+],
+"1944": [
+"raq20.I_InpLow",
+4
+],
+"1948": [
+"raq20.I_InpHigh",
+4
+],
+"1952": [
+"raq20.I_NonSIUCoeff",
+4
+],
+"1956": [
+"raq20.I_ScaleLowLimit",
+4
+],
+"1960": [
+"raq20.I_ScaleHighLimit",
+4
+],
+"1964": [
+"raq20.I_HiHiAlarm",
+4
+],
+"1968": [
+"raq20.I_HiWarn",
+4
+],
+"1972": [
+"raq20.I_LoWarn",
+4
+],
+"1976": [
+"raq20.I_LoLoAlarm",
+4
+],
+"1980.0": [
+"raq20.Q_HiHiAL",
+0
+],
+"1980.1": [
+"raq20.Q_HiWarn",
+0
+],
+"1980.2": [
+"raq20.Q_OOR_AL",
+0
+],
+"1980.3": [
+"raq20.Q_LoWarn",
+0
+],
+"1980.4": [
+"raq20.Q_LoLoAL",
+0
+],
+"1981": [
+"raq20.Q_Status",
+1
+],
+"1982": [
+"raq20.IQ_ScaledValue",
+4
+],
+"1986": [
+"raq20.S_ScaledValue",
+4
+],
+"1990": [
+"raq20.S_ErrorCode",
+2
+],
+"1992": [
+"raq20.S_ErrorCodeInt",
+2
+],
+"1994": [
+"raq20.TOFF2",
+22
+],
+"2016": [
+"raq20.TOFF1",
+22
+],
+"2038.0": [
+"raq20.S_HiHiEnable",
+0
+],
+"2038.1": [
+"raq20.S_HiEnable",
+0
+],
+"2038.2": [
+"raq20.S_LoEnable",
+0
+],
+"2038.3": [
+"raq20.S_LoLoEnable",
+0
+],
+"2040": [
+"raq21.I_RealInput",
+4
+],
+"inst.2040": [
+"raq21",
+102
+],
+"2044.0": [
+"raq21.I_CommOK",
+0
+],
+"2044.1": [
+"raq21.I_SIU0_NonSIU1",
+0
+],
+"2044.2": [
+"raq21.I_IsFarenheit",
+0
+],
+"2044.3": [
+"raq21.I_DisableAL",
+0
+],
+"2046": [
+"raq21.I_InpLow",
+4
+],
+"2050": [
+"raq21.I_InpHigh",
+4
+],
+"2054": [
+"raq21.I_NonSIUCoeff",
+4
+],
+"2058": [
+"raq21.I_ScaleLowLimit",
+4
+],
+"2062": [
+"raq21.I_ScaleHighLimit",
+4
+],
+"2066": [
+"raq21.I_HiHiAlarm",
+4
+],
+"2070": [
+"raq21.I_HiWarn",
+4
+],
+"2074": [
+"raq21.I_LoWarn",
+4
+],
+"2078": [
+"raq21.I_LoLoAlarm",
+4
+],
+"2082.0": [
+"raq21.Q_HiHiAL",
+0
+],
+"2082.1": [
+"raq21.Q_HiWarn",
+0
+],
+"2082.2": [
+"raq21.Q_OOR_AL",
+0
+],
+"2082.3": [
+"raq21.Q_LoWarn",
+0
+],
+"2082.4": [
+"raq21.Q_LoLoAL",
+0
+],
+"2083": [
+"raq21.Q_Status",
+1
+],
+"2084": [
+"raq21.IQ_ScaledValue",
+4
+],
+"2088": [
+"raq21.S_ScaledValue",
+4
+],
+"2092": [
+"raq21.S_ErrorCode",
+2
+],
+"2094": [
+"raq21.S_ErrorCodeInt",
+2
+],
+"2096": [
+"raq21.TOFF2",
+22
+],
+"2118": [
+"raq21.TOFF1",
+22
+],
+"2140.0": [
+"raq21.S_HiHiEnable",
+0
+],
+"2140.1": [
+"raq21.S_HiEnable",
+0
+],
+"2140.2": [
+"raq21.S_LoEnable",
+0
+],
+"2140.3": [
+"raq21.S_LoLoEnable",
+0
+],
+"2142": [
+"raq22.I_RealInput",
+4
+],
+"inst.2142": [
+"raq22",
+102
+],
+"2146.0": [
+"raq22.I_CommOK",
+0
+],
+"2146.1": [
+"raq22.I_SIU0_NonSIU1",
+0
+],
+"2146.2": [
+"raq22.I_IsFarenheit",
+0
+],
+"2146.3": [
+"raq22.I_DisableAL",
+0
+],
+"2148": [
+"raq22.I_InpLow",
+4
+],
+"2152": [
+"raq22.I_InpHigh",
+4
+],
+"2156": [
+"raq22.I_NonSIUCoeff",
+4
+],
+"2160": [
+"raq22.I_ScaleLowLimit",
+4
+],
+"2164": [
+"raq22.I_ScaleHighLimit",
+4
+],
+"2168": [
+"raq22.I_HiHiAlarm",
+4
+],
+"2172": [
+"raq22.I_HiWarn",
+4
+],
+"2176": [
+"raq22.I_LoWarn",
+4
+],
+"2180": [
+"raq22.I_LoLoAlarm",
+4
+],
+"2184.0": [
+"raq22.Q_HiHiAL",
+0
+],
+"2184.1": [
+"raq22.Q_HiWarn",
+0
+],
+"2184.2": [
+"raq22.Q_OOR_AL",
+0
+],
+"2184.3": [
+"raq22.Q_LoWarn",
+0
+],
+"2184.4": [
+"raq22.Q_LoLoAL",
+0
+],
+"2185": [
+"raq22.Q_Status",
+1
+],
+"2186": [
+"raq22.IQ_ScaledValue",
+4
+],
+"2190": [
+"raq22.S_ScaledValue",
+4
+],
+"2194": [
+"raq22.S_ErrorCode",
+2
+],
+"2196": [
+"raq22.S_ErrorCodeInt",
+2
+],
+"2198": [
+"raq22.TOFF2",
+22
+],
+"2220": [
+"raq22.TOFF1",
+22
+],
+"2242.0": [
+"raq22.S_HiHiEnable",
+0
+],
+"2242.1": [
+"raq22.S_HiEnable",
+0
+],
+"2242.2": [
+"raq22.S_LoEnable",
+0
+],
+"2242.3": [
+"raq22.S_LoLoEnable",
+0
+],
+"2244": [
+"raq23.I_RealInput",
+4
+],
+"inst.2244": [
+"raq23",
+102
+],
+"2248.0": [
+"raq23.I_CommOK",
+0
+],
+"2248.1": [
+"raq23.I_SIU0_NonSIU1",
+0
+],
+"2248.2": [
+"raq23.I_IsFarenheit",
+0
+],
+"2248.3": [
+"raq23.I_DisableAL",
+0
+],
+"2250": [
+"raq23.I_InpLow",
+4
+],
+"2254": [
+"raq23.I_InpHigh",
+4
+],
+"2258": [
+"raq23.I_NonSIUCoeff",
+4
+],
+"2262": [
+"raq23.I_ScaleLowLimit",
+4
+],
+"2266": [
+"raq23.I_ScaleHighLimit",
+4
+],
+"2270": [
+"raq23.I_HiHiAlarm",
+4
+],
+"2274": [
+"raq23.I_HiWarn",
+4
+],
+"2278": [
+"raq23.I_LoWarn",
+4
+],
+"2282": [
+"raq23.I_LoLoAlarm",
+4
+],
+"2286.0": [
+"raq23.Q_HiHiAL",
+0
+],
+"2286.1": [
+"raq23.Q_HiWarn",
+0
+],
+"2286.2": [
+"raq23.Q_OOR_AL",
+0
+],
+"2286.3": [
+"raq23.Q_LoWarn",
+0
+],
+"2286.4": [
+"raq23.Q_LoLoAL",
+0
+],
+"2287": [
+"raq23.Q_Status",
+1
+],
+"2288": [
+"raq23.IQ_ScaledValue",
+4
+],
+"2292": [
+"raq23.S_ScaledValue",
+4
+],
+"2296": [
+"raq23.S_ErrorCode",
+2
+],
+"2298": [
+"raq23.S_ErrorCodeInt",
+2
+],
+"2300": [
+"raq23.TOFF2",
+22
+],
+"2322": [
+"raq23.TOFF1",
+22
+],
+"2344.0": [
+"raq23.S_HiHiEnable",
+0
+],
+"2344.1": [
+"raq23.S_HiEnable",
+0
+],
+"2344.2": [
+"raq23.S_LoEnable",
+0
+],
+"2344.3": [
+"raq23.S_LoLoEnable",
+0
+],
+"2346": [
+"raq24.I_RealInput",
+4
+],
+"inst.2346": [
+"raq24",
+102
+],
+"2350.0": [
+"raq24.I_CommOK",
+0
+],
+"2350.1": [
+"raq24.I_SIU0_NonSIU1",
+0
+],
+"2350.2": [
+"raq24.I_IsFarenheit",
+0
+],
+"2350.3": [
+"raq24.I_DisableAL",
+0
+],
+"2352": [
+"raq24.I_InpLow",
+4
+],
+"2356": [
+"raq24.I_InpHigh",
+4
+],
+"2360": [
+"raq24.I_NonSIUCoeff",
+4
+],
+"2364": [
+"raq24.I_ScaleLowLimit",
+4
+],
+"2368": [
+"raq24.I_ScaleHighLimit",
+4
+],
+"2372": [
+"raq24.I_HiHiAlarm",
+4
+],
+"2376": [
+"raq24.I_HiWarn",
+4
+],
+"2380": [
+"raq24.I_LoWarn",
+4
+],
+"2384": [
+"raq24.I_LoLoAlarm",
+4
+],
+"2388.0": [
+"raq24.Q_HiHiAL",
+0
+],
+"2388.1": [
+"raq24.Q_HiWarn",
+0
+],
+"2388.2": [
+"raq24.Q_OOR_AL",
+0
+],
+"2388.3": [
+"raq24.Q_LoWarn",
+0
+],
+"2388.4": [
+"raq24.Q_LoLoAL",
+0
+],
+"2389": [
+"raq24.Q_Status",
+1
+],
+"2390": [
+"raq24.IQ_ScaledValue",
+4
+],
+"2394": [
+"raq24.S_ScaledValue",
+4
+],
+"2398": [
+"raq24.S_ErrorCode",
+2
+],
+"2400": [
+"raq24.S_ErrorCodeInt",
+2
+],
+"2402": [
+"raq24.TOFF2",
+22
+],
+"2424": [
+"raq24.TOFF1",
+22
+],
+"2446.0": [
+"raq24.S_HiHiEnable",
+0
+],
+"2446.1": [
+"raq24.S_HiEnable",
+0
+],
+"2446.2": [
+"raq24.S_LoEnable",
+0
+],
+"2446.3": [
+"raq24.S_LoLoEnable",
+0
+],
+"2448": [
+"raq25.I_RealInput",
+4
+],
+"inst.2448": [
+"raq25",
+102
+],
+"2452.0": [
+"raq25.I_CommOK",
+0
+],
+"2452.1": [
+"raq25.I_SIU0_NonSIU1",
+0
+],
+"2452.2": [
+"raq25.I_IsFarenheit",
+0
+],
+"2452.3": [
+"raq25.I_DisableAL",
+0
+],
+"2454": [
+"raq25.I_InpLow",
+4
+],
+"2458": [
+"raq25.I_InpHigh",
+4
+],
+"2462": [
+"raq25.I_NonSIUCoeff",
+4
+],
+"2466": [
+"raq25.I_ScaleLowLimit",
+4
+],
+"2470": [
+"raq25.I_ScaleHighLimit",
+4
+],
+"2474": [
+"raq25.I_HiHiAlarm",
+4
+],
+"2478": [
+"raq25.I_HiWarn",
+4
+],
+"2482": [
+"raq25.I_LoWarn",
+4
+],
+"2486": [
+"raq25.I_LoLoAlarm",
+4
+],
+"2490.0": [
+"raq25.Q_HiHiAL",
+0
+],
+"2490.1": [
+"raq25.Q_HiWarn",
+0
+],
+"2490.2": [
+"raq25.Q_OOR_AL",
+0
+],
+"2490.3": [
+"raq25.Q_LoWarn",
+0
+],
+"2490.4": [
+"raq25.Q_LoLoAL",
+0
+],
+"2491": [
+"raq25.Q_Status",
+1
+],
+"2492": [
+"raq25.IQ_ScaledValue",
+4
+],
+"2496": [
+"raq25.S_ScaledValue",
+4
+],
+"2500": [
+"raq25.S_ErrorCode",
+2
+],
+"2502": [
+"raq25.S_ErrorCodeInt",
+2
+],
+"2504": [
+"raq25.TOFF2",
+22
+],
+"2526": [
+"raq25.TOFF1",
+22
+],
+"2548.0": [
+"raq25.S_HiHiEnable",
+0
+],
+"2548.1": [
+"raq25.S_HiEnable",
+0
+],
+"2548.2": [
+"raq25.S_LoEnable",
+0
+],
+"2548.3": [
+"raq25.S_LoLoEnable",
+0
+],
+"2550": [
+"raq26.I_RealInput",
+4
+],
+"inst.2550": [
+"raq26",
+102
+],
+"2554.0": [
+"raq26.I_CommOK",
+0
+],
+"2554.1": [
+"raq26.I_SIU0_NonSIU1",
+0
+],
+"2554.2": [
+"raq26.I_IsFarenheit",
+0
+],
+"2554.3": [
+"raq26.I_DisableAL",
+0
+],
+"2556": [
+"raq26.I_InpLow",
+4
+],
+"2560": [
+"raq26.I_InpHigh",
+4
+],
+"2564": [
+"raq26.I_NonSIUCoeff",
+4
+],
+"2568": [
+"raq26.I_ScaleLowLimit",
+4
+],
+"2572": [
+"raq26.I_ScaleHighLimit",
+4
+],
+"2576": [
+"raq26.I_HiHiAlarm",
+4
+],
+"2580": [
+"raq26.I_HiWarn",
+4
+],
+"2584": [
+"raq26.I_LoWarn",
+4
+],
+"2588": [
+"raq26.I_LoLoAlarm",
+4
+],
+"2592.0": [
+"raq26.Q_HiHiAL",
+0
+],
+"2592.1": [
+"raq26.Q_HiWarn",
+0
+],
+"2592.2": [
+"raq26.Q_OOR_AL",
+0
+],
+"2592.3": [
+"raq26.Q_LoWarn",
+0
+],
+"2592.4": [
+"raq26.Q_LoLoAL",
+0
+],
+"2593": [
+"raq26.Q_Status",
+1
+],
+"2594": [
+"raq26.IQ_ScaledValue",
+4
+],
+"2598": [
+"raq26.S_ScaledValue",
+4
+],
+"2602": [
+"raq26.S_ErrorCode",
+2
+],
+"2604": [
+"raq26.S_ErrorCodeInt",
+2
+],
+"2606": [
+"raq26.TOFF2",
+22
+],
+"2628": [
+"raq26.TOFF1",
+22
+],
+"2650.0": [
+"raq26.S_HiHiEnable",
+0
+],
+"2650.1": [
+"raq26.S_HiEnable",
+0
+],
+"2650.2": [
+"raq26.S_LoEnable",
+0
+],
+"2650.3": [
+"raq26.S_LoLoEnable",
+0
+],
+"2652": [
+"raq27.I_RealInput",
+4
+],
+"inst.2652": [
+"raq27",
+102
+],
+"2656.0": [
+"raq27.I_CommOK",
+0
+],
+"2656.1": [
+"raq27.I_SIU0_NonSIU1",
+0
+],
+"2656.2": [
+"raq27.I_IsFarenheit",
+0
+],
+"2656.3": [
+"raq27.I_DisableAL",
+0
+],
+"2658": [
+"raq27.I_InpLow",
+4
+],
+"2662": [
+"raq27.I_InpHigh",
+4
+],
+"2666": [
+"raq27.I_NonSIUCoeff",
+4
+],
+"2670": [
+"raq27.I_ScaleLowLimit",
+4
+],
+"2674": [
+"raq27.I_ScaleHighLimit",
+4
+],
+"2678": [
+"raq27.I_HiHiAlarm",
+4
+],
+"2682": [
+"raq27.I_HiWarn",
+4
+],
+"2686": [
+"raq27.I_LoWarn",
+4
+],
+"2690": [
+"raq27.I_LoLoAlarm",
+4
+],
+"2694.0": [
+"raq27.Q_HiHiAL",
+0
+],
+"2694.1": [
+"raq27.Q_HiWarn",
+0
+],
+"2694.2": [
+"raq27.Q_OOR_AL",
+0
+],
+"2694.3": [
+"raq27.Q_LoWarn",
+0
+],
+"2694.4": [
+"raq27.Q_LoLoAL",
+0
+],
+"2695": [
+"raq27.Q_Status",
+1
+],
+"2696": [
+"raq27.IQ_ScaledValue",
+4
+],
+"2700": [
+"raq27.S_ScaledValue",
+4
+],
+"2704": [
+"raq27.S_ErrorCode",
+2
+],
+"2706": [
+"raq27.S_ErrorCodeInt",
+2
+],
+"2708": [
+"raq27.TOFF2",
+22
+],
+"2730": [
+"raq27.TOFF1",
+22
+],
+"2752.0": [
+"raq27.S_HiHiEnable",
+0
+],
+"2752.1": [
+"raq27.S_HiEnable",
+0
+],
+"2752.2": [
+"raq27.S_LoEnable",
+0
+],
+"2752.3": [
+"raq27.S_LoLoEnable",
+0
+],
+"2754": [
+"raq28.I_RealInput",
+4
+],
+"inst.2754": [
+"raq28",
+102
+],
+"2758.0": [
+"raq28.I_CommOK",
+0
+],
+"2758.1": [
+"raq28.I_SIU0_NonSIU1",
+0
+],
+"2758.2": [
+"raq28.I_IsFarenheit",
+0
+],
+"2758.3": [
+"raq28.I_DisableAL",
+0
+],
+"2760": [
+"raq28.I_InpLow",
+4
+],
+"2764": [
+"raq28.I_InpHigh",
+4
+],
+"2768": [
+"raq28.I_NonSIUCoeff",
+4
+],
+"2772": [
+"raq28.I_ScaleLowLimit",
+4
+],
+"2776": [
+"raq28.I_ScaleHighLimit",
+4
+],
+"2780": [
+"raq28.I_HiHiAlarm",
+4
+],
+"2784": [
+"raq28.I_HiWarn",
+4
+],
+"2788": [
+"raq28.I_LoWarn",
+4
+],
+"2792": [
+"raq28.I_LoLoAlarm",
+4
+],
+"2796.0": [
+"raq28.Q_HiHiAL",
+0
+],
+"2796.1": [
+"raq28.Q_HiWarn",
+0
+],
+"2796.2": [
+"raq28.Q_OOR_AL",
+0
+],
+"2796.3": [
+"raq28.Q_LoWarn",
+0
+],
+"2796.4": [
+"raq28.Q_LoLoAL",
+0
+],
+"2797": [
+"raq28.Q_Status",
+1
+],
+"2798": [
+"raq28.IQ_ScaledValue",
+4
+],
+"2802": [
+"raq28.S_ScaledValue",
+4
+],
+"2806": [
+"raq28.S_ErrorCode",
+2
+],
+"2808": [
+"raq28.S_ErrorCodeInt",
+2
+],
+"2810": [
+"raq28.TOFF2",
+22
+],
+"2832": [
+"raq28.TOFF1",
+22
+],
+"2854.0": [
+"raq28.S_HiHiEnable",
+0
+],
+"2854.1": [
+"raq28.S_HiEnable",
+0
+],
+"2854.2": [
+"raq28.S_LoEnable",
+0
+],
+"2854.3": [
+"raq28.S_LoLoEnable",
+0
+],
+"2856": [
+"raq29.I_RealInput",
+4
+],
+"inst.2856": [
+"raq29",
+102
+],
+"2860.0": [
+"raq29.I_CommOK",
+0
+],
+"2860.1": [
+"raq29.I_SIU0_NonSIU1",
+0
+],
+"2860.2": [
+"raq29.I_IsFarenheit",
+0
+],
+"2860.3": [
+"raq29.I_DisableAL",
+0
+],
+"2862": [
+"raq29.I_InpLow",
+4
+],
+"2866": [
+"raq29.I_InpHigh",
+4
+],
+"2870": [
+"raq29.I_NonSIUCoeff",
+4
+],
+"2874": [
+"raq29.I_ScaleLowLimit",
+4
+],
+"2878": [
+"raq29.I_ScaleHighLimit",
+4
+],
+"2882": [
+"raq29.I_HiHiAlarm",
+4
+],
+"2886": [
+"raq29.I_HiWarn",
+4
+],
+"2890": [
+"raq29.I_LoWarn",
+4
+],
+"2894": [
+"raq29.I_LoLoAlarm",
+4
+],
+"2898.0": [
+"raq29.Q_HiHiAL",
+0
+],
+"2898.1": [
+"raq29.Q_HiWarn",
+0
+],
+"2898.2": [
+"raq29.Q_OOR_AL",
+0
+],
+"2898.3": [
+"raq29.Q_LoWarn",
+0
+],
+"2898.4": [
+"raq29.Q_LoLoAL",
+0
+],
+"2899": [
+"raq29.Q_Status",
+1
+],
+"2900": [
+"raq29.IQ_ScaledValue",
+4
+],
+"2904": [
+"raq29.S_ScaledValue",
+4
+],
+"2908": [
+"raq29.S_ErrorCode",
+2
+],
+"2910": [
+"raq29.S_ErrorCodeInt",
+2
+],
+"2912": [
+"raq29.TOFF2",
+22
+],
+"2934": [
+"raq29.TOFF1",
+22
+],
+"2956.0": [
+"raq29.S_HiHiEnable",
+0
+],
+"2956.1": [
+"raq29.S_HiEnable",
+0
+],
+"2956.2": [
+"raq29.S_LoEnable",
+0
+],
+"2956.3": [
+"raq29.S_LoLoEnable",
+0
+],
+"2958": [
+"raq30.I_RealInput",
+4
+],
+"inst.2958": [
+"raq30",
+102
+],
+"2962.0": [
+"raq30.I_CommOK",
+0
+],
+"2962.1": [
+"raq30.I_SIU0_NonSIU1",
+0
+],
+"2962.2": [
+"raq30.I_IsFarenheit",
+0
+],
+"2962.3": [
+"raq30.I_DisableAL",
+0
+],
+"2964": [
+"raq30.I_InpLow",
+4
+],
+"2968": [
+"raq30.I_InpHigh",
+4
+],
+"2972": [
+"raq30.I_NonSIUCoeff",
+4
+],
+"2976": [
+"raq30.I_ScaleLowLimit",
+4
+],
+"2980": [
+"raq30.I_ScaleHighLimit",
+4
+],
+"2984": [
+"raq30.I_HiHiAlarm",
+4
+],
+"2988": [
+"raq30.I_HiWarn",
+4
+],
+"2992": [
+"raq30.I_LoWarn",
+4
+],
+"2996": [
+"raq30.I_LoLoAlarm",
+4
+],
+"3000.0": [
+"raq30.Q_HiHiAL",
+0
+],
+"3000.1": [
+"raq30.Q_HiWarn",
+0
+],
+"3000.2": [
+"raq30.Q_OOR_AL",
+0
+],
+"3000.3": [
+"raq30.Q_LoWarn",
+0
+],
+"3000.4": [
+"raq30.Q_LoLoAL",
+0
+],
+"3001": [
+"raq30.Q_Status",
+1
+],
+"3002": [
+"raq30.IQ_ScaledValue",
+4
+],
+"3006": [
+"raq30.S_ScaledValue",
+4
+],
+"3010": [
+"raq30.S_ErrorCode",
+2
+],
+"3012": [
+"raq30.S_ErrorCodeInt",
+2
+],
+"3014": [
+"raq30.TOFF2",
+22
+],
+"3036": [
+"raq30.TOFF1",
+22
+],
+"3058.0": [
+"raq30.S_HiHiEnable",
+0
+],
+"3058.1": [
+"raq30.S_HiEnable",
+0
+],
+"3058.2": [
+"raq30.S_LoEnable",
+0
+],
+"3058.3": [
+"raq30.S_LoLoEnable",
+0
+],
+"3060": [
+"raq31.I_RealInput",
+4
+],
+"inst.3060": [
+"raq31",
+102
+],
+"3064.0": [
+"raq31.I_CommOK",
+0
+],
+"3064.1": [
+"raq31.I_SIU0_NonSIU1",
+0
+],
+"3064.2": [
+"raq31.I_IsFarenheit",
+0
+],
+"3064.3": [
+"raq31.I_DisableAL",
+0
+],
+"3066": [
+"raq31.I_InpLow",
+4
+],
+"3070": [
+"raq31.I_InpHigh",
+4
+],
+"3074": [
+"raq31.I_NonSIUCoeff",
+4
+],
+"3078": [
+"raq31.I_ScaleLowLimit",
+4
+],
+"3082": [
+"raq31.I_ScaleHighLimit",
+4
+],
+"3086": [
+"raq31.I_HiHiAlarm",
+4
+],
+"3090": [
+"raq31.I_HiWarn",
+4
+],
+"3094": [
+"raq31.I_LoWarn",
+4
+],
+"3098": [
+"raq31.I_LoLoAlarm",
+4
+],
+"3102.0": [
+"raq31.Q_HiHiAL",
+0
+],
+"3102.1": [
+"raq31.Q_HiWarn",
+0
+],
+"3102.2": [
+"raq31.Q_OOR_AL",
+0
+],
+"3102.3": [
+"raq31.Q_LoWarn",
+0
+],
+"3102.4": [
+"raq31.Q_LoLoAL",
+0
+],
+"3103": [
+"raq31.Q_Status",
+1
+],
+"3104": [
+"raq31.IQ_ScaledValue",
+4
+],
+"3108": [
+"raq31.S_ScaledValue",
+4
+],
+"3112": [
+"raq31.S_ErrorCode",
+2
+],
+"3114": [
+"raq31.S_ErrorCodeInt",
+2
+],
+"3116": [
+"raq31.TOFF2",
+22
+],
+"3138": [
+"raq31.TOFF1",
+22
+],
+"3160.0": [
+"raq31.S_HiHiEnable",
+0
+],
+"3160.1": [
+"raq31.S_HiEnable",
+0
+],
+"3160.2": [
+"raq31.S_LoEnable",
+0
+],
+"3160.3": [
+"raq31.S_LoLoEnable",
+0
+],
+"3162": [
+"raq32.I_RealInput",
+4
+],
+"inst.3162": [
+"raq32",
+102
+],
+"3166.0": [
+"raq32.I_CommOK",
+0
+],
+"3166.1": [
+"raq32.I_SIU0_NonSIU1",
+0
+],
+"3166.2": [
+"raq32.I_IsFarenheit",
+0
+],
+"3166.3": [
+"raq32.I_DisableAL",
+0
+],
+"3168": [
+"raq32.I_InpLow",
+4
+],
+"3172": [
+"raq32.I_InpHigh",
+4
+],
+"3176": [
+"raq32.I_NonSIUCoeff",
+4
+],
+"3180": [
+"raq32.I_ScaleLowLimit",
+4
+],
+"3184": [
+"raq32.I_ScaleHighLimit",
+4
+],
+"3188": [
+"raq32.I_HiHiAlarm",
+4
+],
+"3192": [
+"raq32.I_HiWarn",
+4
+],
+"3196": [
+"raq32.I_LoWarn",
+4
+],
+"3200": [
+"raq32.I_LoLoAlarm",
+4
+],
+"3204.0": [
+"raq32.Q_HiHiAL",
+0
+],
+"3204.1": [
+"raq32.Q_HiWarn",
+0
+],
+"3204.2": [
+"raq32.Q_OOR_AL",
+0
+],
+"3204.3": [
+"raq32.Q_LoWarn",
+0
+],
+"3204.4": [
+"raq32.Q_LoLoAL",
+0
+],
+"3205": [
+"raq32.Q_Status",
+1
+],
+"3206": [
+"raq32.IQ_ScaledValue",
+4
+],
+"3210": [
+"raq32.S_ScaledValue",
+4
+],
+"3214": [
+"raq32.S_ErrorCode",
+2
+],
+"3216": [
+"raq32.S_ErrorCodeInt",
+2
+],
+"3218": [
+"raq32.TOFF2",
+22
+],
+"3240": [
+"raq32.TOFF1",
+22
+],
+"3262.0": [
+"raq32.S_HiHiEnable",
+0
+],
+"3262.1": [
+"raq32.S_HiEnable",
+0
+],
+"3262.2": [
+"raq32.S_LoEnable",
+0
+],
+"3262.3": [
+"raq32.S_LoLoEnable",
+0
+],
+"3264": [
+"raq33.I_RealInput",
+4
+],
+"inst.3264": [
+"raq33",
+102
+],
+"3268.0": [
+"raq33.I_CommOK",
+0
+],
+"3268.1": [
+"raq33.I_SIU0_NonSIU1",
+0
+],
+"3268.2": [
+"raq33.I_IsFarenheit",
+0
+],
+"3268.3": [
+"raq33.I_DisableAL",
+0
+],
+"3270": [
+"raq33.I_InpLow",
+4
+],
+"3274": [
+"raq33.I_InpHigh",
+4
+],
+"3278": [
+"raq33.I_NonSIUCoeff",
+4
+],
+"3282": [
+"raq33.I_ScaleLowLimit",
+4
+],
+"3286": [
+"raq33.I_ScaleHighLimit",
+4
+],
+"3290": [
+"raq33.I_HiHiAlarm",
+4
+],
+"3294": [
+"raq33.I_HiWarn",
+4
+],
+"3298": [
+"raq33.I_LoWarn",
+4
+],
+"3302": [
+"raq33.I_LoLoAlarm",
+4
+],
+"3306.0": [
+"raq33.Q_HiHiAL",
+0
+],
+"3306.1": [
+"raq33.Q_HiWarn",
+0
+],
+"3306.2": [
+"raq33.Q_OOR_AL",
+0
+],
+"3306.3": [
+"raq33.Q_LoWarn",
+0
+],
+"3306.4": [
+"raq33.Q_LoLoAL",
+0
+],
+"3307": [
+"raq33.Q_Status",
+1
+],
+"3308": [
+"raq33.IQ_ScaledValue",
+4
+],
+"3312": [
+"raq33.S_ScaledValue",
+4
+],
+"3316": [
+"raq33.S_ErrorCode",
+2
+],
+"3318": [
+"raq33.S_ErrorCodeInt",
+2
+],
+"3320": [
+"raq33.TOFF2",
+22
+],
+"3342": [
+"raq33.TOFF1",
+22
+],
+"3364.0": [
+"raq33.S_HiHiEnable",
+0
+],
+"3364.1": [
+"raq33.S_HiEnable",
+0
+],
+"3364.2": [
+"raq33.S_LoEnable",
+0
+],
+"3364.3": [
+"raq33.S_LoLoEnable",
+0
+],
+"3366": [
+"raq34.I_RealInput",
+4
+],
+"inst.3366": [
+"raq34",
+102
+],
+"3370.0": [
+"raq34.I_CommOK",
+0
+],
+"3370.1": [
+"raq34.I_SIU0_NonSIU1",
+0
+],
+"3370.2": [
+"raq34.I_IsFarenheit",
+0
+],
+"3370.3": [
+"raq34.I_DisableAL",
+0
+],
+"3372": [
+"raq34.I_InpLow",
+4
+],
+"3376": [
+"raq34.I_InpHigh",
+4
+],
+"3380": [
+"raq34.I_NonSIUCoeff",
+4
+],
+"3384": [
+"raq34.I_ScaleLowLimit",
+4
+],
+"3388": [
+"raq34.I_ScaleHighLimit",
+4
+],
+"3392": [
+"raq34.I_HiHiAlarm",
+4
+],
+"3396": [
+"raq34.I_HiWarn",
+4
+],
+"3400": [
+"raq34.I_LoWarn",
+4
+],
+"3404": [
+"raq34.I_LoLoAlarm",
+4
+],
+"3408.0": [
+"raq34.Q_HiHiAL",
+0
+],
+"3408.1": [
+"raq34.Q_HiWarn",
+0
+],
+"3408.2": [
+"raq34.Q_OOR_AL",
+0
+],
+"3408.3": [
+"raq34.Q_LoWarn",
+0
+],
+"3408.4": [
+"raq34.Q_LoLoAL",
+0
+],
+"3409": [
+"raq34.Q_Status",
+1
+],
+"3410": [
+"raq34.IQ_ScaledValue",
+4
+],
+"3414": [
+"raq34.S_ScaledValue",
+4
+],
+"3418": [
+"raq34.S_ErrorCode",
+2
+],
+"3420": [
+"raq34.S_ErrorCodeInt",
+2
+],
+"3422": [
+"raq34.TOFF2",
+22
+],
+"3444": [
+"raq34.TOFF1",
+22
+],
+"3466.0": [
+"raq34.S_HiHiEnable",
+0
+],
+"3466.1": [
+"raq34.S_HiEnable",
+0
+],
+"3466.2": [
+"raq34.S_LoEnable",
+0
+],
+"3466.3": [
+"raq34.S_LoLoEnable",
+0
+],
+"3468": [
+"raq35.I_RealInput",
+4
+],
+"inst.3468": [
+"raq35",
+102
+],
+"3472.0": [
+"raq35.I_CommOK",
+0
+],
+"3472.1": [
+"raq35.I_SIU0_NonSIU1",
+0
+],
+"3472.2": [
+"raq35.I_IsFarenheit",
+0
+],
+"3472.3": [
+"raq35.I_DisableAL",
+0
+],
+"3474": [
+"raq35.I_InpLow",
+4
+],
+"3478": [
+"raq35.I_InpHigh",
+4
+],
+"3482": [
+"raq35.I_NonSIUCoeff",
+4
+],
+"3486": [
+"raq35.I_ScaleLowLimit",
+4
+],
+"3490": [
+"raq35.I_ScaleHighLimit",
+4
+],
+"3494": [
+"raq35.I_HiHiAlarm",
+4
+],
+"3498": [
+"raq35.I_HiWarn",
+4
+],
+"3502": [
+"raq35.I_LoWarn",
+4
+],
+"3506": [
+"raq35.I_LoLoAlarm",
+4
+],
+"3510.0": [
+"raq35.Q_HiHiAL",
+0
+],
+"3510.1": [
+"raq35.Q_HiWarn",
+0
+],
+"3510.2": [
+"raq35.Q_OOR_AL",
+0
+],
+"3510.3": [
+"raq35.Q_LoWarn",
+0
+],
+"3510.4": [
+"raq35.Q_LoLoAL",
+0
+],
+"3511": [
+"raq35.Q_Status",
+1
+],
+"3512": [
+"raq35.IQ_ScaledValue",
+4
+],
+"3516": [
+"raq35.S_ScaledValue",
+4
+],
+"3520": [
+"raq35.S_ErrorCode",
+2
+],
+"3522": [
+"raq35.S_ErrorCodeInt",
+2
+],
+"3524": [
+"raq35.TOFF2",
+22
+],
+"3546": [
+"raq35.TOFF1",
+22
+],
+"3568.0": [
+"raq35.S_HiHiEnable",
+0
+],
+"3568.1": [
+"raq35.S_HiEnable",
+0
+],
+"3568.2": [
+"raq35.S_LoEnable",
+0
+],
+"3568.3": [
+"raq35.S_LoLoEnable",
+0
+],
+"3570": [
+"raq36.I_RealInput",
+4
+],
+"inst.3570": [
+"raq36",
+102
+],
+"3574.0": [
+"raq36.I_CommOK",
+0
+],
+"3574.1": [
+"raq36.I_SIU0_NonSIU1",
+0
+],
+"3574.2": [
+"raq36.I_IsFarenheit",
+0
+],
+"3574.3": [
+"raq36.I_DisableAL",
+0
+],
+"3576": [
+"raq36.I_InpLow",
+4
+],
+"3580": [
+"raq36.I_InpHigh",
+4
+],
+"3584": [
+"raq36.I_NonSIUCoeff",
+4
+],
+"3588": [
+"raq36.I_ScaleLowLimit",
+4
+],
+"3592": [
+"raq36.I_ScaleHighLimit",
+4
+],
+"3596": [
+"raq36.I_HiHiAlarm",
+4
+],
+"3600": [
+"raq36.I_HiWarn",
+4
+],
+"3604": [
+"raq36.I_LoWarn",
+4
+],
+"3608": [
+"raq36.I_LoLoAlarm",
+4
+],
+"3612.0": [
+"raq36.Q_HiHiAL",
+0
+],
+"3612.1": [
+"raq36.Q_HiWarn",
+0
+],
+"3612.2": [
+"raq36.Q_OOR_AL",
+0
+],
+"3612.3": [
+"raq36.Q_LoWarn",
+0
+],
+"3612.4": [
+"raq36.Q_LoLoAL",
+0
+],
+"3613": [
+"raq36.Q_Status",
+1
+],
+"3614": [
+"raq36.IQ_ScaledValue",
+4
+],
+"3618": [
+"raq36.S_ScaledValue",
+4
+],
+"3622": [
+"raq36.S_ErrorCode",
+2
+],
+"3624": [
+"raq36.S_ErrorCodeInt",
+2
+],
+"3626": [
+"raq36.TOFF2",
+22
+],
+"3648": [
+"raq36.TOFF1",
+22
+],
+"3670.0": [
+"raq36.S_HiHiEnable",
+0
+],
+"3670.1": [
+"raq36.S_HiEnable",
+0
+],
+"3670.2": [
+"raq36.S_LoEnable",
+0
+],
+"3670.3": [
+"raq36.S_LoLoEnable",
+0
+],
+"3672": [
+"raq37.I_RealInput",
+4
+],
+"inst.3672": [
+"raq37",
+102
+],
+"3676.0": [
+"raq37.I_CommOK",
+0
+],
+"3676.1": [
+"raq37.I_SIU0_NonSIU1",
+0
+],
+"3676.2": [
+"raq37.I_IsFarenheit",
+0
+],
+"3676.3": [
+"raq37.I_DisableAL",
+0
+],
+"3678": [
+"raq37.I_InpLow",
+4
+],
+"3682": [
+"raq37.I_InpHigh",
+4
+],
+"3686": [
+"raq37.I_NonSIUCoeff",
+4
+],
+"3690": [
+"raq37.I_ScaleLowLimit",
+4
+],
+"3694": [
+"raq37.I_ScaleHighLimit",
+4
+],
+"3698": [
+"raq37.I_HiHiAlarm",
+4
+],
+"3702": [
+"raq37.I_HiWarn",
+4
+],
+"3706": [
+"raq37.I_LoWarn",
+4
+],
+"3710": [
+"raq37.I_LoLoAlarm",
+4
+],
+"3714.0": [
+"raq37.Q_HiHiAL",
+0
+],
+"3714.1": [
+"raq37.Q_HiWarn",
+0
+],
+"3714.2": [
+"raq37.Q_OOR_AL",
+0
+],
+"3714.3": [
+"raq37.Q_LoWarn",
+0
+],
+"3714.4": [
+"raq37.Q_LoLoAL",
+0
+],
+"3715": [
+"raq37.Q_Status",
+1
+],
+"3716": [
+"raq37.IQ_ScaledValue",
+4
+],
+"3720": [
+"raq37.S_ScaledValue",
+4
+],
+"3724": [
+"raq37.S_ErrorCode",
+2
+],
+"3726": [
+"raq37.S_ErrorCodeInt",
+2
+],
+"3728": [
+"raq37.TOFF2",
+22
+],
+"3750": [
+"raq37.TOFF1",
+22
+],
+"3772.0": [
+"raq37.S_HiHiEnable",
+0
+],
+"3772.1": [
+"raq37.S_HiEnable",
+0
+],
+"3772.2": [
+"raq37.S_LoEnable",
+0
+],
+"3772.3": [
+"raq37.S_LoLoEnable",
+0
+],
+"3774": [
+"raq38.I_RealInput",
+4
+],
+"inst.3774": [
+"raq38",
+102
+],
+"3778.0": [
+"raq38.I_CommOK",
+0
+],
+"3778.1": [
+"raq38.I_SIU0_NonSIU1",
+0
+],
+"3778.2": [
+"raq38.I_IsFarenheit",
+0
+],
+"3778.3": [
+"raq38.I_DisableAL",
+0
+],
+"3780": [
+"raq38.I_InpLow",
+4
+],
+"3784": [
+"raq38.I_InpHigh",
+4
+],
+"3788": [
+"raq38.I_NonSIUCoeff",
+4
+],
+"3792": [
+"raq38.I_ScaleLowLimit",
+4
+],
+"3796": [
+"raq38.I_ScaleHighLimit",
+4
+],
+"3800": [
+"raq38.I_HiHiAlarm",
+4
+],
+"3804": [
+"raq38.I_HiWarn",
+4
+],
+"3808": [
+"raq38.I_LoWarn",
+4
+],
+"3812": [
+"raq38.I_LoLoAlarm",
+4
+],
+"3816.0": [
+"raq38.Q_HiHiAL",
+0
+],
+"3816.1": [
+"raq38.Q_HiWarn",
+0
+],
+"3816.2": [
+"raq38.Q_OOR_AL",
+0
+],
+"3816.3": [
+"raq38.Q_LoWarn",
+0
+],
+"3816.4": [
+"raq38.Q_LoLoAL",
+0
+],
+"3817": [
+"raq38.Q_Status",
+1
+],
+"3818": [
+"raq38.IQ_ScaledValue",
+4
+],
+"3822": [
+"raq38.S_ScaledValue",
+4
+],
+"3826": [
+"raq38.S_ErrorCode",
+2
+],
+"3828": [
+"raq38.S_ErrorCodeInt",
+2
+],
+"3830": [
+"raq38.TOFF2",
+22
+],
+"3852": [
+"raq38.TOFF1",
+22
+],
+"3874.0": [
+"raq38.S_HiHiEnable",
+0
+],
+"3874.1": [
+"raq38.S_HiEnable",
+0
+],
+"3874.2": [
+"raq38.S_LoEnable",
+0
+],
+"3874.3": [
+"raq38.S_LoLoEnable",
+0
+],
+"3876": [
+"raq39.I_RealInput",
+4
+],
+"inst.3876": [
+"raq39",
+102
+],
+"3880.0": [
+"raq39.I_CommOK",
+0
+],
+"3880.1": [
+"raq39.I_SIU0_NonSIU1",
+0
+],
+"3880.2": [
+"raq39.I_IsFarenheit",
+0
+],
+"3880.3": [
+"raq39.I_DisableAL",
+0
+],
+"3882": [
+"raq39.I_InpLow",
+4
+],
+"3886": [
+"raq39.I_InpHigh",
+4
+],
+"3890": [
+"raq39.I_NonSIUCoeff",
+4
+],
+"3894": [
+"raq39.I_ScaleLowLimit",
+4
+],
+"3898": [
+"raq39.I_ScaleHighLimit",
+4
+],
+"3902": [
+"raq39.I_HiHiAlarm",
+4
+],
+"3906": [
+"raq39.I_HiWarn",
+4
+],
+"3910": [
+"raq39.I_LoWarn",
+4
+],
+"3914": [
+"raq39.I_LoLoAlarm",
+4
+],
+"3918.0": [
+"raq39.Q_HiHiAL",
+0
+],
+"3918.1": [
+"raq39.Q_HiWarn",
+0
+],
+"3918.2": [
+"raq39.Q_OOR_AL",
+0
+],
+"3918.3": [
+"raq39.Q_LoWarn",
+0
+],
+"3918.4": [
+"raq39.Q_LoLoAL",
+0
+],
+"3919": [
+"raq39.Q_Status",
+1
+],
+"3920": [
+"raq39.IQ_ScaledValue",
+4
+],
+"3924": [
+"raq39.S_ScaledValue",
+4
+],
+"3928": [
+"raq39.S_ErrorCode",
+2
+],
+"3930": [
+"raq39.S_ErrorCodeInt",
+2
+],
+"3932": [
+"raq39.TOFF2",
+22
+],
+"3954": [
+"raq39.TOFF1",
+22
+],
+"3976.0": [
+"raq39.S_HiHiEnable",
+0
+],
+"3976.1": [
+"raq39.S_HiEnable",
+0
+],
+"3976.2": [
+"raq39.S_LoEnable",
+0
+],
+"3976.3": [
+"raq39.S_LoLoEnable",
+0
+],
+"3978": [
+"raq40.I_RealInput",
+4
+],
+"inst.3978": [
+"raq40",
+102
+],
+"3982.0": [
+"raq40.I_CommOK",
+0
+],
+"3982.1": [
+"raq40.I_SIU0_NonSIU1",
+0
+],
+"3982.2": [
+"raq40.I_IsFarenheit",
+0
+],
+"3982.3": [
+"raq40.I_DisableAL",
+0
+],
+"3984": [
+"raq40.I_InpLow",
+4
+],
+"3988": [
+"raq40.I_InpHigh",
+4
+],
+"3992": [
+"raq40.I_NonSIUCoeff",
+4
+],
+"3996": [
+"raq40.I_ScaleLowLimit",
+4
+],
+"4000": [
+"raq40.I_ScaleHighLimit",
+4
+],
+"4004": [
+"raq40.I_HiHiAlarm",
+4
+],
+"4008": [
+"raq40.I_HiWarn",
+4
+],
+"4012": [
+"raq40.I_LoWarn",
+4
+],
+"4016": [
+"raq40.I_LoLoAlarm",
+4
+],
+"4020.0": [
+"raq40.Q_HiHiAL",
+0
+],
+"4020.1": [
+"raq40.Q_HiWarn",
+0
+],
+"4020.2": [
+"raq40.Q_OOR_AL",
+0
+],
+"4020.3": [
+"raq40.Q_LoWarn",
+0
+],
+"4020.4": [
+"raq40.Q_LoLoAL",
+0
+],
+"4021": [
+"raq40.Q_Status",
+1
+],
+"4022": [
+"raq40.IQ_ScaledValue",
+4
+],
+"4026": [
+"raq40.S_ScaledValue",
+4
+],
+"4030": [
+"raq40.S_ErrorCode",
+2
+],
+"4032": [
+"raq40.S_ErrorCodeInt",
+2
+],
+"4034": [
+"raq40.TOFF2",
+22
+],
+"4056": [
+"raq40.TOFF1",
+22
+],
+"4078.0": [
+"raq40.S_HiHiEnable",
+0
+],
+"4078.1": [
+"raq40.S_HiEnable",
+0
+],
+"4078.2": [
+"raq40.S_LoEnable",
+0
+],
+"4078.3": [
+"raq40.S_LoLoEnable",
+0
+],
+"4080": [
+"raq41.I_RealInput",
+4
+],
+"inst.4080": [
+"raq41",
+102
+],
+"4084.0": [
+"raq41.I_CommOK",
+0
+],
+"4084.1": [
+"raq41.I_SIU0_NonSIU1",
+0
+],
+"4084.2": [
+"raq41.I_IsFarenheit",
+0
+],
+"4084.3": [
+"raq41.I_DisableAL",
+0
+],
+"4086": [
+"raq41.I_InpLow",
+4
+],
+"4090": [
+"raq41.I_InpHigh",
+4
+],
+"4094": [
+"raq41.I_NonSIUCoeff",
+4
+],
+"4098": [
+"raq41.I_ScaleLowLimit",
+4
+],
+"4102": [
+"raq41.I_ScaleHighLimit",
+4
+],
+"4106": [
+"raq41.I_HiHiAlarm",
+4
+],
+"4110": [
+"raq41.I_HiWarn",
+4
+],
+"4114": [
+"raq41.I_LoWarn",
+4
+],
+"4118": [
+"raq41.I_LoLoAlarm",
+4
+],
+"4122.0": [
+"raq41.Q_HiHiAL",
+0
+],
+"4122.1": [
+"raq41.Q_HiWarn",
+0
+],
+"4122.2": [
+"raq41.Q_OOR_AL",
+0
+],
+"4122.3": [
+"raq41.Q_LoWarn",
+0
+],
+"4122.4": [
+"raq41.Q_LoLoAL",
+0
+],
+"4123": [
+"raq41.Q_Status",
+1
+],
+"4124": [
+"raq41.IQ_ScaledValue",
+4
+],
+"4128": [
+"raq41.S_ScaledValue",
+4
+],
+"4132": [
+"raq41.S_ErrorCode",
+2
+],
+"4134": [
+"raq41.S_ErrorCodeInt",
+2
+],
+"4136": [
+"raq41.TOFF2",
+22
+],
+"4158": [
+"raq41.TOFF1",
+22
+],
+"4180.0": [
+"raq41.S_HiHiEnable",
+0
+],
+"4180.1": [
+"raq41.S_HiEnable",
+0
+],
+"4180.2": [
+"raq41.S_LoEnable",
+0
+],
+"4180.3": [
+"raq41.S_LoLoEnable",
+0
+],
+"4182": [
+"raq42.I_RealInput",
+4
+],
+"inst.4182": [
+"raq42",
+102
+],
+"4186.0": [
+"raq42.I_CommOK",
+0
+],
+"4186.1": [
+"raq42.I_SIU0_NonSIU1",
+0
+],
+"4186.2": [
+"raq42.I_IsFarenheit",
+0
+],
+"4186.3": [
+"raq42.I_DisableAL",
+0
+],
+"4188": [
+"raq42.I_InpLow",
+4
+],
+"4192": [
+"raq42.I_InpHigh",
+4
+],
+"4196": [
+"raq42.I_NonSIUCoeff",
+4
+],
+"4200": [
+"raq42.I_ScaleLowLimit",
+4
+],
+"4204": [
+"raq42.I_ScaleHighLimit",
+4
+],
+"4208": [
+"raq42.I_HiHiAlarm",
+4
+],
+"4212": [
+"raq42.I_HiWarn",
+4
+],
+"4216": [
+"raq42.I_LoWarn",
+4
+],
+"4220": [
+"raq42.I_LoLoAlarm",
+4
+],
+"4224.0": [
+"raq42.Q_HiHiAL",
+0
+],
+"4224.1": [
+"raq42.Q_HiWarn",
+0
+],
+"4224.2": [
+"raq42.Q_OOR_AL",
+0
+],
+"4224.3": [
+"raq42.Q_LoWarn",
+0
+],
+"4224.4": [
+"raq42.Q_LoLoAL",
+0
+],
+"4225": [
+"raq42.Q_Status",
+1
+],
+"4226": [
+"raq42.IQ_ScaledValue",
+4
+],
+"4230": [
+"raq42.S_ScaledValue",
+4
+],
+"4234": [
+"raq42.S_ErrorCode",
+2
+],
+"4236": [
+"raq42.S_ErrorCodeInt",
+2
+],
+"4238": [
+"raq42.TOFF2",
+22
+],
+"4260": [
+"raq42.TOFF1",
+22
+],
+"4282.0": [
+"raq42.S_HiHiEnable",
+0
+],
+"4282.1": [
+"raq42.S_HiEnable",
+0
+],
+"4282.2": [
+"raq42.S_LoEnable",
+0
+],
+"4282.3": [
+"raq42.S_LoLoEnable",
+0
+],
+"4284": [
+"raq43.I_RealInput",
+4
+],
+"inst.4284": [
+"raq43",
+102
+],
+"4288.0": [
+"raq43.I_CommOK",
+0
+],
+"4288.1": [
+"raq43.I_SIU0_NonSIU1",
+0
+],
+"4288.2": [
+"raq43.I_IsFarenheit",
+0
+],
+"4288.3": [
+"raq43.I_DisableAL",
+0
+],
+"4290": [
+"raq43.I_InpLow",
+4
+],
+"4294": [
+"raq43.I_InpHigh",
+4
+],
+"4298": [
+"raq43.I_NonSIUCoeff",
+4
+],
+"4302": [
+"raq43.I_ScaleLowLimit",
+4
+],
+"4306": [
+"raq43.I_ScaleHighLimit",
+4
+],
+"4310": [
+"raq43.I_HiHiAlarm",
+4
+],
+"4314": [
+"raq43.I_HiWarn",
+4
+],
+"4318": [
+"raq43.I_LoWarn",
+4
+],
+"4322": [
+"raq43.I_LoLoAlarm",
+4
+],
+"4326.0": [
+"raq43.Q_HiHiAL",
+0
+],
+"4326.1": [
+"raq43.Q_HiWarn",
+0
+],
+"4326.2": [
+"raq43.Q_OOR_AL",
+0
+],
+"4326.3": [
+"raq43.Q_LoWarn",
+0
+],
+"4326.4": [
+"raq43.Q_LoLoAL",
+0
+],
+"4327": [
+"raq43.Q_Status",
+1
+],
+"4328": [
+"raq43.IQ_ScaledValue",
+4
+],
+"4332": [
+"raq43.S_ScaledValue",
+4
+],
+"4336": [
+"raq43.S_ErrorCode",
+2
+],
+"4338": [
+"raq43.S_ErrorCodeInt",
+2
+],
+"4340": [
+"raq43.TOFF2",
+22
+],
+"4362": [
+"raq43.TOFF1",
+22
+],
+"4384.0": [
+"raq43.S_HiHiEnable",
+0
+],
+"4384.1": [
+"raq43.S_HiEnable",
+0
+],
+"4384.2": [
+"raq43.S_LoEnable",
+0
+],
+"4384.3": [
+"raq43.S_LoLoEnable",
+0
+],
+"4386": [
+"raq44.I_RealInput",
+4
+],
+"inst.4386": [
+"raq44",
+102
+],
+"4390.0": [
+"raq44.I_CommOK",
+0
+],
+"4390.1": [
+"raq44.I_SIU0_NonSIU1",
+0
+],
+"4390.2": [
+"raq44.I_IsFarenheit",
+0
+],
+"4390.3": [
+"raq44.I_DisableAL",
+0
+],
+"4392": [
+"raq44.I_InpLow",
+4
+],
+"4396": [
+"raq44.I_InpHigh",
+4
+],
+"4400": [
+"raq44.I_NonSIUCoeff",
+4
+],
+"4404": [
+"raq44.I_ScaleLowLimit",
+4
+],
+"4408": [
+"raq44.I_ScaleHighLimit",
+4
+],
+"4412": [
+"raq44.I_HiHiAlarm",
+4
+],
+"4416": [
+"raq44.I_HiWarn",
+4
+],
+"4420": [
+"raq44.I_LoWarn",
+4
+],
+"4424": [
+"raq44.I_LoLoAlarm",
+4
+],
+"4428.0": [
+"raq44.Q_HiHiAL",
+0
+],
+"4428.1": [
+"raq44.Q_HiWarn",
+0
+],
+"4428.2": [
+"raq44.Q_OOR_AL",
+0
+],
+"4428.3": [
+"raq44.Q_LoWarn",
+0
+],
+"4428.4": [
+"raq44.Q_LoLoAL",
+0
+],
+"4429": [
+"raq44.Q_Status",
+1
+],
+"4430": [
+"raq44.IQ_ScaledValue",
+4
+],
+"4434": [
+"raq44.S_ScaledValue",
+4
+],
+"4438": [
+"raq44.S_ErrorCode",
+2
+],
+"4440": [
+"raq44.S_ErrorCodeInt",
+2
+],
+"4442": [
+"raq44.TOFF2",
+22
+],
+"4464": [
+"raq44.TOFF1",
+22
+],
+"4486.0": [
+"raq44.S_HiHiEnable",
+0
+],
+"4486.1": [
+"raq44.S_HiEnable",
+0
+],
+"4486.2": [
+"raq44.S_LoEnable",
+0
+],
+"4486.3": [
+"raq44.S_LoLoEnable",
+0
+],
+"4488": [
+"raq45.I_RealInput",
+4
+],
+"inst.4488": [
+"raq45",
+102
+],
+"4492.0": [
+"raq45.I_CommOK",
+0
+],
+"4492.1": [
+"raq45.I_SIU0_NonSIU1",
+0
+],
+"4492.2": [
+"raq45.I_IsFarenheit",
+0
+],
+"4492.3": [
+"raq45.I_DisableAL",
+0
+],
+"4494": [
+"raq45.I_InpLow",
+4
+],
+"4498": [
+"raq45.I_InpHigh",
+4
+],
+"4502": [
+"raq45.I_NonSIUCoeff",
+4
+],
+"4506": [
+"raq45.I_ScaleLowLimit",
+4
+],
+"4510": [
+"raq45.I_ScaleHighLimit",
+4
+],
+"4514": [
+"raq45.I_HiHiAlarm",
+4
+],
+"4518": [
+"raq45.I_HiWarn",
+4
+],
+"4522": [
+"raq45.I_LoWarn",
+4
+],
+"4526": [
+"raq45.I_LoLoAlarm",
+4
+],
+"4530.0": [
+"raq45.Q_HiHiAL",
+0
+],
+"4530.1": [
+"raq45.Q_HiWarn",
+0
+],
+"4530.2": [
+"raq45.Q_OOR_AL",
+0
+],
+"4530.3": [
+"raq45.Q_LoWarn",
+0
+],
+"4530.4": [
+"raq45.Q_LoLoAL",
+0
+],
+"4531": [
+"raq45.Q_Status",
+1
+],
+"4532": [
+"raq45.IQ_ScaledValue",
+4
+],
+"4536": [
+"raq45.S_ScaledValue",
+4
+],
+"4540": [
+"raq45.S_ErrorCode",
+2
+],
+"4542": [
+"raq45.S_ErrorCodeInt",
+2
+],
+"4544": [
+"raq45.TOFF2",
+22
+],
+"4566": [
+"raq45.TOFF1",
+22
+],
+"4588.0": [
+"raq45.S_HiHiEnable",
+0
+],
+"4588.1": [
+"raq45.S_HiEnable",
+0
+],
+"4588.2": [
+"raq45.S_LoEnable",
+0
+],
+"4588.3": [
+"raq45.S_LoLoEnable",
+0
+],
+"4590": [
+"raq46.I_RealInput",
+4
+],
+"inst.4590": [
+"raq46",
+102
+],
+"4594.0": [
+"raq46.I_CommOK",
+0
+],
+"4594.1": [
+"raq46.I_SIU0_NonSIU1",
+0
+],
+"4594.2": [
+"raq46.I_IsFarenheit",
+0
+],
+"4594.3": [
+"raq46.I_DisableAL",
+0
+],
+"4596": [
+"raq46.I_InpLow",
+4
+],
+"4600": [
+"raq46.I_InpHigh",
+4
+],
+"4604": [
+"raq46.I_NonSIUCoeff",
+4
+],
+"4608": [
+"raq46.I_ScaleLowLimit",
+4
+],
+"4612": [
+"raq46.I_ScaleHighLimit",
+4
+],
+"4616": [
+"raq46.I_HiHiAlarm",
+4
+],
+"4620": [
+"raq46.I_HiWarn",
+4
+],
+"4624": [
+"raq46.I_LoWarn",
+4
+],
+"4628": [
+"raq46.I_LoLoAlarm",
+4
+],
+"4632.0": [
+"raq46.Q_HiHiAL",
+0
+],
+"4632.1": [
+"raq46.Q_HiWarn",
+0
+],
+"4632.2": [
+"raq46.Q_OOR_AL",
+0
+],
+"4632.3": [
+"raq46.Q_LoWarn",
+0
+],
+"4632.4": [
+"raq46.Q_LoLoAL",
+0
+],
+"4633": [
+"raq46.Q_Status",
+1
+],
+"4634": [
+"raq46.IQ_ScaledValue",
+4
+],
+"4638": [
+"raq46.S_ScaledValue",
+4
+],
+"4642": [
+"raq46.S_ErrorCode",
+2
+],
+"4644": [
+"raq46.S_ErrorCodeInt",
+2
+],
+"4646": [
+"raq46.TOFF2",
+22
+],
+"4668": [
+"raq46.TOFF1",
+22
+],
+"4690.0": [
+"raq46.S_HiHiEnable",
+0
+],
+"4690.1": [
+"raq46.S_HiEnable",
+0
+],
+"4690.2": [
+"raq46.S_LoEnable",
+0
+],
+"4690.3": [
+"raq46.S_LoLoEnable",
+0
+],
+"4692": [
+"raq47.I_RealInput",
+4
+],
+"inst.4692": [
+"raq47",
+102
+],
+"4696.0": [
+"raq47.I_CommOK",
+0
+],
+"4696.1": [
+"raq47.I_SIU0_NonSIU1",
+0
+],
+"4696.2": [
+"raq47.I_IsFarenheit",
+0
+],
+"4696.3": [
+"raq47.I_DisableAL",
+0
+],
+"4698": [
+"raq47.I_InpLow",
+4
+],
+"4702": [
+"raq47.I_InpHigh",
+4
+],
+"4706": [
+"raq47.I_NonSIUCoeff",
+4
+],
+"4710": [
+"raq47.I_ScaleLowLimit",
+4
+],
+"4714": [
+"raq47.I_ScaleHighLimit",
+4
+],
+"4718": [
+"raq47.I_HiHiAlarm",
+4
+],
+"4722": [
+"raq47.I_HiWarn",
+4
+],
+"4726": [
+"raq47.I_LoWarn",
+4
+],
+"4730": [
+"raq47.I_LoLoAlarm",
+4
+],
+"4734.0": [
+"raq47.Q_HiHiAL",
+0
+],
+"4734.1": [
+"raq47.Q_HiWarn",
+0
+],
+"4734.2": [
+"raq47.Q_OOR_AL",
+0
+],
+"4734.3": [
+"raq47.Q_LoWarn",
+0
+],
+"4734.4": [
+"raq47.Q_LoLoAL",
+0
+],
+"4735": [
+"raq47.Q_Status",
+1
+],
+"4736": [
+"raq47.IQ_ScaledValue",
+4
+],
+"4740": [
+"raq47.S_ScaledValue",
+4
+],
+"4744": [
+"raq47.S_ErrorCode",
+2
+],
+"4746": [
+"raq47.S_ErrorCodeInt",
+2
+],
+"4748": [
+"raq47.TOFF2",
+22
+],
+"4770": [
+"raq47.TOFF1",
+22
+],
+"4792.0": [
+"raq47.S_HiHiEnable",
+0
+],
+"4792.1": [
+"raq47.S_HiEnable",
+0
+],
+"4792.2": [
+"raq47.S_LoEnable",
+0
+],
+"4792.3": [
+"raq47.S_LoLoEnable",
+0
+],
+"4794": [
+"raq48.I_RealInput",
+4
+],
+"inst.4794": [
+"raq48",
+102
+],
+"4798.0": [
+"raq48.I_CommOK",
+0
+],
+"4798.1": [
+"raq48.I_SIU0_NonSIU1",
+0
+],
+"4798.2": [
+"raq48.I_IsFarenheit",
+0
+],
+"4798.3": [
+"raq48.I_DisableAL",
+0
+],
+"4800": [
+"raq48.I_InpLow",
+4
+],
+"4804": [
+"raq48.I_InpHigh",
+4
+],
+"4808": [
+"raq48.I_NonSIUCoeff",
+4
+],
+"4812": [
+"raq48.I_ScaleLowLimit",
+4
+],
+"4816": [
+"raq48.I_ScaleHighLimit",
+4
+],
+"4820": [
+"raq48.I_HiHiAlarm",
+4
+],
+"4824": [
+"raq48.I_HiWarn",
+4
+],
+"4828": [
+"raq48.I_LoWarn",
+4
+],
+"4832": [
+"raq48.I_LoLoAlarm",
+4
+],
+"4836.0": [
+"raq48.Q_HiHiAL",
+0
+],
+"4836.1": [
+"raq48.Q_HiWarn",
+0
+],
+"4836.2": [
+"raq48.Q_OOR_AL",
+0
+],
+"4836.3": [
+"raq48.Q_LoWarn",
+0
+],
+"4836.4": [
+"raq48.Q_LoLoAL",
+0
+],
+"4837": [
+"raq48.Q_Status",
+1
+],
+"4838": [
+"raq48.IQ_ScaledValue",
+4
+],
+"4842": [
+"raq48.S_ScaledValue",
+4
+],
+"4846": [
+"raq48.S_ErrorCode",
+2
+],
+"4848": [
+"raq48.S_ErrorCodeInt",
+2
+],
+"4850": [
+"raq48.TOFF2",
+22
+],
+"4872": [
+"raq48.TOFF1",
+22
+],
+"4894.0": [
+"raq48.S_HiHiEnable",
+0
+],
+"4894.1": [
+"raq48.S_HiEnable",
+0
+],
+"4894.2": [
+"raq48.S_LoEnable",
+0
+],
+"4894.3": [
+"raq48.S_LoLoEnable",
+0
+],
+"4896": [
+"raq49.I_RealInput",
+4
+],
+"inst.4896": [
+"raq49",
+102
+],
+"4900.0": [
+"raq49.I_CommOK",
+0
+],
+"4900.1": [
+"raq49.I_SIU0_NonSIU1",
+0
+],
+"4900.2": [
+"raq49.I_IsFarenheit",
+0
+],
+"4900.3": [
+"raq49.I_DisableAL",
+0
+],
+"4902": [
+"raq49.I_InpLow",
+4
+],
+"4906": [
+"raq49.I_InpHigh",
+4
+],
+"4910": [
+"raq49.I_NonSIUCoeff",
+4
+],
+"4914": [
+"raq49.I_ScaleLowLimit",
+4
+],
+"4918": [
+"raq49.I_ScaleHighLimit",
+4
+],
+"4922": [
+"raq49.I_HiHiAlarm",
+4
+],
+"4926": [
+"raq49.I_HiWarn",
+4
+],
+"4930": [
+"raq49.I_LoWarn",
+4
+],
+"4934": [
+"raq49.I_LoLoAlarm",
+4
+],
+"4938.0": [
+"raq49.Q_HiHiAL",
+0
+],
+"4938.1": [
+"raq49.Q_HiWarn",
+0
+],
+"4938.2": [
+"raq49.Q_OOR_AL",
+0
+],
+"4938.3": [
+"raq49.Q_LoWarn",
+0
+],
+"4938.4": [
+"raq49.Q_LoLoAL",
+0
+],
+"4939": [
+"raq49.Q_Status",
+1
+],
+"4940": [
+"raq49.IQ_ScaledValue",
+4
+],
+"4944": [
+"raq49.S_ScaledValue",
+4
+],
+"4948": [
+"raq49.S_ErrorCode",
+2
+],
+"4950": [
+"raq49.S_ErrorCodeInt",
+2
+],
+"4952": [
+"raq49.TOFF2",
+22
+],
+"4974": [
+"raq49.TOFF1",
+22
+],
+"4996.0": [
+"raq49.S_HiHiEnable",
+0
+],
+"4996.1": [
+"raq49.S_HiEnable",
+0
+],
+"4996.2": [
+"raq49.S_LoEnable",
+0
+],
+"4996.3": [
+"raq49.S_LoLoEnable",
+0
+],
+"4998": [
+"raq50.I_RealInput",
+4
+],
+"inst.4998": [
+"raq50",
+102
+],
+"5002.0": [
+"raq50.I_CommOK",
+0
+],
+"5002.1": [
+"raq50.I_SIU0_NonSIU1",
+0
+],
+"5002.2": [
+"raq50.I_IsFarenheit",
+0
+],
+"5002.3": [
+"raq50.I_DisableAL",
+0
+],
+"5004": [
+"raq50.I_InpLow",
+4
+],
+"5008": [
+"raq50.I_InpHigh",
+4
+],
+"5012": [
+"raq50.I_NonSIUCoeff",
+4
+],
+"5016": [
+"raq50.I_ScaleLowLimit",
+4
+],
+"5020": [
+"raq50.I_ScaleHighLimit",
+4
+],
+"5024": [
+"raq50.I_HiHiAlarm",
+4
+],
+"5028": [
+"raq50.I_HiWarn",
+4
+],
+"5032": [
+"raq50.I_LoWarn",
+4
+],
+"5036": [
+"raq50.I_LoLoAlarm",
+4
+],
+"5040.0": [
+"raq50.Q_HiHiAL",
+0
+],
+"5040.1": [
+"raq50.Q_HiWarn",
+0
+],
+"5040.2": [
+"raq50.Q_OOR_AL",
+0
+],
+"5040.3": [
+"raq50.Q_LoWarn",
+0
+],
+"5040.4": [
+"raq50.Q_LoLoAL",
+0
+],
+"5041": [
+"raq50.Q_Status",
+1
+],
+"5042": [
+"raq50.IQ_ScaledValue",
+4
+],
+"5046": [
+"raq50.S_ScaledValue",
+4
+],
+"5050": [
+"raq50.S_ErrorCode",
+2
+],
+"5052": [
+"raq50.S_ErrorCodeInt",
+2
+],
+"5054": [
+"raq50.TOFF2",
+22
+],
+"5076": [
+"raq50.TOFF1",
+22
+],
+"5098.0": [
+"raq50.S_HiHiEnable",
+0
+],
+"5098.1": [
+"raq50.S_HiEnable",
+0
+],
+"5098.2": [
+"raq50.S_LoEnable",
+0
+],
+"5098.3": [
+"raq50.S_LoLoEnable",
+0
+],
+"5100": [
+"raq51.I_RealInput",
+4
+],
+"inst.5100": [
+"raq51",
+102
+],
+"5104.0": [
+"raq51.I_CommOK",
+0
+],
+"5104.1": [
+"raq51.I_SIU0_NonSIU1",
+0
+],
+"5104.2": [
+"raq51.I_IsFarenheit",
+0
+],
+"5104.3": [
+"raq51.I_DisableAL",
+0
+],
+"5106": [
+"raq51.I_InpLow",
+4
+],
+"5110": [
+"raq51.I_InpHigh",
+4
+],
+"5114": [
+"raq51.I_NonSIUCoeff",
+4
+],
+"5118": [
+"raq51.I_ScaleLowLimit",
+4
+],
+"5122": [
+"raq51.I_ScaleHighLimit",
+4
+],
+"5126": [
+"raq51.I_HiHiAlarm",
+4
+],
+"5130": [
+"raq51.I_HiWarn",
+4
+],
+"5134": [
+"raq51.I_LoWarn",
+4
+],
+"5138": [
+"raq51.I_LoLoAlarm",
+4
+],
+"5142.0": [
+"raq51.Q_HiHiAL",
+0
+],
+"5142.1": [
+"raq51.Q_HiWarn",
+0
+],
+"5142.2": [
+"raq51.Q_OOR_AL",
+0
+],
+"5142.3": [
+"raq51.Q_LoWarn",
+0
+],
+"5142.4": [
+"raq51.Q_LoLoAL",
+0
+],
+"5143": [
+"raq51.Q_Status",
+1
+],
+"5144": [
+"raq51.IQ_ScaledValue",
+4
+],
+"5148": [
+"raq51.S_ScaledValue",
+4
+],
+"5152": [
+"raq51.S_ErrorCode",
+2
+],
+"5154": [
+"raq51.S_ErrorCodeInt",
+2
+],
+"5156": [
+"raq51.TOFF2",
+22
+],
+"5178": [
+"raq51.TOFF1",
+22
+],
+"5200.0": [
+"raq51.S_HiHiEnable",
+0
+],
+"5200.1": [
+"raq51.S_HiEnable",
+0
+],
+"5200.2": [
+"raq51.S_LoEnable",
+0
+],
+"5200.3": [
+"raq51.S_LoLoEnable",
+0
+],
+"5202": [
+"raq52.I_RealInput",
+4
+],
+"inst.5202": [
+"raq52",
+102
+],
+"5206.0": [
+"raq52.I_CommOK",
+0
+],
+"5206.1": [
+"raq52.I_SIU0_NonSIU1",
+0
+],
+"5206.2": [
+"raq52.I_IsFarenheit",
+0
+],
+"5206.3": [
+"raq52.I_DisableAL",
+0
+],
+"5208": [
+"raq52.I_InpLow",
+4
+],
+"5212": [
+"raq52.I_InpHigh",
+4
+],
+"5216": [
+"raq52.I_NonSIUCoeff",
+4
+],
+"5220": [
+"raq52.I_ScaleLowLimit",
+4
+],
+"5224": [
+"raq52.I_ScaleHighLimit",
+4
+],
+"5228": [
+"raq52.I_HiHiAlarm",
+4
+],
+"5232": [
+"raq52.I_HiWarn",
+4
+],
+"5236": [
+"raq52.I_LoWarn",
+4
+],
+"5240": [
+"raq52.I_LoLoAlarm",
+4
+],
+"5244.0": [
+"raq52.Q_HiHiAL",
+0
+],
+"5244.1": [
+"raq52.Q_HiWarn",
+0
+],
+"5244.2": [
+"raq52.Q_OOR_AL",
+0
+],
+"5244.3": [
+"raq52.Q_LoWarn",
+0
+],
+"5244.4": [
+"raq52.Q_LoLoAL",
+0
+],
+"5245": [
+"raq52.Q_Status",
+1
+],
+"5246": [
+"raq52.IQ_ScaledValue",
+4
+],
+"5250": [
+"raq52.S_ScaledValue",
+4
+],
+"5254": [
+"raq52.S_ErrorCode",
+2
+],
+"5256": [
+"raq52.S_ErrorCodeInt",
+2
+],
+"5258": [
+"raq52.TOFF2",
+22
+],
+"5280": [
+"raq52.TOFF1",
+22
+],
+"5302.0": [
+"raq52.S_HiHiEnable",
+0
+],
+"5302.1": [
+"raq52.S_HiEnable",
+0
+],
+"5302.2": [
+"raq52.S_LoEnable",
+0
+],
+"5302.3": [
+"raq52.S_LoLoEnable",
+0
+],
+"5304": [
+"raq53.I_RealInput",
+4
+],
+"inst.5304": [
+"raq53",
+102
+],
+"5308.0": [
+"raq53.I_CommOK",
+0
+],
+"5308.1": [
+"raq53.I_SIU0_NonSIU1",
+0
+],
+"5308.2": [
+"raq53.I_IsFarenheit",
+0
+],
+"5308.3": [
+"raq53.I_DisableAL",
+0
+],
+"5310": [
+"raq53.I_InpLow",
+4
+],
+"5314": [
+"raq53.I_InpHigh",
+4
+],
+"5318": [
+"raq53.I_NonSIUCoeff",
+4
+],
+"5322": [
+"raq53.I_ScaleLowLimit",
+4
+],
+"5326": [
+"raq53.I_ScaleHighLimit",
+4
+],
+"5330": [
+"raq53.I_HiHiAlarm",
+4
+],
+"5334": [
+"raq53.I_HiWarn",
+4
+],
+"5338": [
+"raq53.I_LoWarn",
+4
+],
+"5342": [
+"raq53.I_LoLoAlarm",
+4
+],
+"5346.0": [
+"raq53.Q_HiHiAL",
+0
+],
+"5346.1": [
+"raq53.Q_HiWarn",
+0
+],
+"5346.2": [
+"raq53.Q_OOR_AL",
+0
+],
+"5346.3": [
+"raq53.Q_LoWarn",
+0
+],
+"5346.4": [
+"raq53.Q_LoLoAL",
+0
+],
+"5347": [
+"raq53.Q_Status",
+1
+],
+"5348": [
+"raq53.IQ_ScaledValue",
+4
+],
+"5352": [
+"raq53.S_ScaledValue",
+4
+],
+"5356": [
+"raq53.S_ErrorCode",
+2
+],
+"5358": [
+"raq53.S_ErrorCodeInt",
+2
+],
+"5360": [
+"raq53.TOFF2",
+22
+],
+"5382": [
+"raq53.TOFF1",
+22
+],
+"5404.0": [
+"raq53.S_HiHiEnable",
+0
+],
+"5404.1": [
+"raq53.S_HiEnable",
+0
+],
+"5404.2": [
+"raq53.S_LoEnable",
+0
+],
+"5404.3": [
+"raq53.S_LoLoEnable",
+0
+],
+"5406": [
+"raq54.I_RealInput",
+4
+],
+"inst.5406": [
+"raq54",
+102
+],
+"5410.0": [
+"raq54.I_CommOK",
+0
+],
+"5410.1": [
+"raq54.I_SIU0_NonSIU1",
+0
+],
+"5410.2": [
+"raq54.I_IsFarenheit",
+0
+],
+"5410.3": [
+"raq54.I_DisableAL",
+0
+],
+"5412": [
+"raq54.I_InpLow",
+4
+],
+"5416": [
+"raq54.I_InpHigh",
+4
+],
+"5420": [
+"raq54.I_NonSIUCoeff",
+4
+],
+"5424": [
+"raq54.I_ScaleLowLimit",
+4
+],
+"5428": [
+"raq54.I_ScaleHighLimit",
+4
+],
+"5432": [
+"raq54.I_HiHiAlarm",
+4
+],
+"5436": [
+"raq54.I_HiWarn",
+4
+],
+"5440": [
+"raq54.I_LoWarn",
+4
+],
+"5444": [
+"raq54.I_LoLoAlarm",
+4
+],
+"5448.0": [
+"raq54.Q_HiHiAL",
+0
+],
+"5448.1": [
+"raq54.Q_HiWarn",
+0
+],
+"5448.2": [
+"raq54.Q_OOR_AL",
+0
+],
+"5448.3": [
+"raq54.Q_LoWarn",
+0
+],
+"5448.4": [
+"raq54.Q_LoLoAL",
+0
+],
+"5449": [
+"raq54.Q_Status",
+1
+],
+"5450": [
+"raq54.IQ_ScaledValue",
+4
+],
+"5454": [
+"raq54.S_ScaledValue",
+4
+],
+"5458": [
+"raq54.S_ErrorCode",
+2
+],
+"5460": [
+"raq54.S_ErrorCodeInt",
+2
+],
+"5462": [
+"raq54.TOFF2",
+22
+],
+"5484": [
+"raq54.TOFF1",
+22
+],
+"5506.0": [
+"raq54.S_HiHiEnable",
+0
+],
+"5506.1": [
+"raq54.S_HiEnable",
+0
+],
+"5506.2": [
+"raq54.S_LoEnable",
+0
+],
+"5506.3": [
+"raq54.S_LoLoEnable",
+0
+],
+"5508": [
+"raq55.I_RealInput",
+4
+],
+"inst.5508": [
+"raq55",
+102
+],
+"5512.0": [
+"raq55.I_CommOK",
+0
+],
+"5512.1": [
+"raq55.I_SIU0_NonSIU1",
+0
+],
+"5512.2": [
+"raq55.I_IsFarenheit",
+0
+],
+"5512.3": [
+"raq55.I_DisableAL",
+0
+],
+"5514": [
+"raq55.I_InpLow",
+4
+],
+"5518": [
+"raq55.I_InpHigh",
+4
+],
+"5522": [
+"raq55.I_NonSIUCoeff",
+4
+],
+"5526": [
+"raq55.I_ScaleLowLimit",
+4
+],
+"5530": [
+"raq55.I_ScaleHighLimit",
+4
+],
+"5534": [
+"raq55.I_HiHiAlarm",
+4
+],
+"5538": [
+"raq55.I_HiWarn",
+4
+],
+"5542": [
+"raq55.I_LoWarn",
+4
+],
+"5546": [
+"raq55.I_LoLoAlarm",
+4
+],
+"5550.0": [
+"raq55.Q_HiHiAL",
+0
+],
+"5550.1": [
+"raq55.Q_HiWarn",
+0
+],
+"5550.2": [
+"raq55.Q_OOR_AL",
+0
+],
+"5550.3": [
+"raq55.Q_LoWarn",
+0
+],
+"5550.4": [
+"raq55.Q_LoLoAL",
+0
+],
+"5551": [
+"raq55.Q_Status",
+1
+],
+"5552": [
+"raq55.IQ_ScaledValue",
+4
+],
+"5556": [
+"raq55.S_ScaledValue",
+4
+],
+"5560": [
+"raq55.S_ErrorCode",
+2
+],
+"5562": [
+"raq55.S_ErrorCodeInt",
+2
+],
+"5564": [
+"raq55.TOFF2",
+22
+],
+"5586": [
+"raq55.TOFF1",
+22
+],
+"5608.0": [
+"raq55.S_HiHiEnable",
+0
+],
+"5608.1": [
+"raq55.S_HiEnable",
+0
+],
+"5608.2": [
+"raq55.S_LoEnable",
+0
+],
+"5608.3": [
+"raq55.S_LoLoEnable",
+0
+],
+"5610": [
+"raq56.I_RealInput",
+4
+],
+"inst.5610": [
+"raq56",
+102
+],
+"5614.0": [
+"raq56.I_CommOK",
+0
+],
+"5614.1": [
+"raq56.I_SIU0_NonSIU1",
+0
+],
+"5614.2": [
+"raq56.I_IsFarenheit",
+0
+],
+"5614.3": [
+"raq56.I_DisableAL",
+0
+],
+"5616": [
+"raq56.I_InpLow",
+4
+],
+"5620": [
+"raq56.I_InpHigh",
+4
+],
+"5624": [
+"raq56.I_NonSIUCoeff",
+4
+],
+"5628": [
+"raq56.I_ScaleLowLimit",
+4
+],
+"5632": [
+"raq56.I_ScaleHighLimit",
+4
+],
+"5636": [
+"raq56.I_HiHiAlarm",
+4
+],
+"5640": [
+"raq56.I_HiWarn",
+4
+],
+"5644": [
+"raq56.I_LoWarn",
+4
+],
+"5648": [
+"raq56.I_LoLoAlarm",
+4
+],
+"5652.0": [
+"raq56.Q_HiHiAL",
+0
+],
+"5652.1": [
+"raq56.Q_HiWarn",
+0
+],
+"5652.2": [
+"raq56.Q_OOR_AL",
+0
+],
+"5652.3": [
+"raq56.Q_LoWarn",
+0
+],
+"5652.4": [
+"raq56.Q_LoLoAL",
+0
+],
+"5653": [
+"raq56.Q_Status",
+1
+],
+"5654": [
+"raq56.IQ_ScaledValue",
+4
+],
+"5658": [
+"raq56.S_ScaledValue",
+4
+],
+"5662": [
+"raq56.S_ErrorCode",
+2
+],
+"5664": [
+"raq56.S_ErrorCodeInt",
+2
+],
+"5666": [
+"raq56.TOFF2",
+22
+],
+"5688": [
+"raq56.TOFF1",
+22
+],
+"5710.0": [
+"raq56.S_HiHiEnable",
+0
+],
+"5710.1": [
+"raq56.S_HiEnable",
+0
+],
+"5710.2": [
+"raq56.S_LoEnable",
+0
+],
+"5710.3": [
+"raq56.S_LoLoEnable",
+0
+],
+"5712": [
+"raq57.I_RealInput",
+4
+],
+"inst.5712": [
+"raq57",
+102
+],
+"5716.0": [
+"raq57.I_CommOK",
+0
+],
+"5716.1": [
+"raq57.I_SIU0_NonSIU1",
+0
+],
+"5716.2": [
+"raq57.I_IsFarenheit",
+0
+],
+"5716.3": [
+"raq57.I_DisableAL",
+0
+],
+"5718": [
+"raq57.I_InpLow",
+4
+],
+"5722": [
+"raq57.I_InpHigh",
+4
+],
+"5726": [
+"raq57.I_NonSIUCoeff",
+4
+],
+"5730": [
+"raq57.I_ScaleLowLimit",
+4
+],
+"5734": [
+"raq57.I_ScaleHighLimit",
+4
+],
+"5738": [
+"raq57.I_HiHiAlarm",
+4
+],
+"5742": [
+"raq57.I_HiWarn",
+4
+],
+"5746": [
+"raq57.I_LoWarn",
+4
+],
+"5750": [
+"raq57.I_LoLoAlarm",
+4
+],
+"5754.0": [
+"raq57.Q_HiHiAL",
+0
+],
+"5754.1": [
+"raq57.Q_HiWarn",
+0
+],
+"5754.2": [
+"raq57.Q_OOR_AL",
+0
+],
+"5754.3": [
+"raq57.Q_LoWarn",
+0
+],
+"5754.4": [
+"raq57.Q_LoLoAL",
+0
+],
+"5755": [
+"raq57.Q_Status",
+1
+],
+"5756": [
+"raq57.IQ_ScaledValue",
+4
+],
+"5760": [
+"raq57.S_ScaledValue",
+4
+],
+"5764": [
+"raq57.S_ErrorCode",
+2
+],
+"5766": [
+"raq57.S_ErrorCodeInt",
+2
+],
+"5768": [
+"raq57.TOFF2",
+22
+],
+"5790": [
+"raq57.TOFF1",
+22
+],
+"5812.0": [
+"raq57.S_HiHiEnable",
+0
+],
+"5812.1": [
+"raq57.S_HiEnable",
+0
+],
+"5812.2": [
+"raq57.S_LoEnable",
+0
+],
+"5812.3": [
+"raq57.S_LoLoEnable",
+0
+],
+"5814": [
+"raq58.I_RealInput",
+4
+],
+"inst.5814": [
+"raq58",
+102
+],
+"5818.0": [
+"raq58.I_CommOK",
+0
+],
+"5818.1": [
+"raq58.I_SIU0_NonSIU1",
+0
+],
+"5818.2": [
+"raq58.I_IsFarenheit",
+0
+],
+"5818.3": [
+"raq58.I_DisableAL",
+0
+],
+"5820": [
+"raq58.I_InpLow",
+4
+],
+"5824": [
+"raq58.I_InpHigh",
+4
+],
+"5828": [
+"raq58.I_NonSIUCoeff",
+4
+],
+"5832": [
+"raq58.I_ScaleLowLimit",
+4
+],
+"5836": [
+"raq58.I_ScaleHighLimit",
+4
+],
+"5840": [
+"raq58.I_HiHiAlarm",
+4
+],
+"5844": [
+"raq58.I_HiWarn",
+4
+],
+"5848": [
+"raq58.I_LoWarn",
+4
+],
+"5852": [
+"raq58.I_LoLoAlarm",
+4
+],
+"5856.0": [
+"raq58.Q_HiHiAL",
+0
+],
+"5856.1": [
+"raq58.Q_HiWarn",
+0
+],
+"5856.2": [
+"raq58.Q_OOR_AL",
+0
+],
+"5856.3": [
+"raq58.Q_LoWarn",
+0
+],
+"5856.4": [
+"raq58.Q_LoLoAL",
+0
+],
+"5857": [
+"raq58.Q_Status",
+1
+],
+"5858": [
+"raq58.IQ_ScaledValue",
+4
+],
+"5862": [
+"raq58.S_ScaledValue",
+4
+],
+"5866": [
+"raq58.S_ErrorCode",
+2
+],
+"5868": [
+"raq58.S_ErrorCodeInt",
+2
+],
+"5870": [
+"raq58.TOFF2",
+22
+],
+"5892": [
+"raq58.TOFF1",
+22
+],
+"5914.0": [
+"raq58.S_HiHiEnable",
+0
+],
+"5914.1": [
+"raq58.S_HiEnable",
+0
+],
+"5914.2": [
+"raq58.S_LoEnable",
+0
+],
+"5914.3": [
+"raq58.S_LoLoEnable",
+0
+],
+"5916": [
+"raq59.I_RealInput",
+4
+],
+"inst.5916": [
+"raq59",
+102
+],
+"5920.0": [
+"raq59.I_CommOK",
+0
+],
+"5920.1": [
+"raq59.I_SIU0_NonSIU1",
+0
+],
+"5920.2": [
+"raq59.I_IsFarenheit",
+0
+],
+"5920.3": [
+"raq59.I_DisableAL",
+0
+],
+"5922": [
+"raq59.I_InpLow",
+4
+],
+"5926": [
+"raq59.I_InpHigh",
+4
+],
+"5930": [
+"raq59.I_NonSIUCoeff",
+4
+],
+"5934": [
+"raq59.I_ScaleLowLimit",
+4
+],
+"5938": [
+"raq59.I_ScaleHighLimit",
+4
+],
+"5942": [
+"raq59.I_HiHiAlarm",
+4
+],
+"5946": [
+"raq59.I_HiWarn",
+4
+],
+"5950": [
+"raq59.I_LoWarn",
+4
+],
+"5954": [
+"raq59.I_LoLoAlarm",
+4
+],
+"5958.0": [
+"raq59.Q_HiHiAL",
+0
+],
+"5958.1": [
+"raq59.Q_HiWarn",
+0
+],
+"5958.2": [
+"raq59.Q_OOR_AL",
+0
+],
+"5958.3": [
+"raq59.Q_LoWarn",
+0
+],
+"5958.4": [
+"raq59.Q_LoLoAL",
+0
+],
+"5959": [
+"raq59.Q_Status",
+1
+],
+"5960": [
+"raq59.IQ_ScaledValue",
+4
+],
+"5964": [
+"raq59.S_ScaledValue",
+4
+],
+"5968": [
+"raq59.S_ErrorCode",
+2
+],
+"5970": [
+"raq59.S_ErrorCodeInt",
+2
+],
+"5972": [
+"raq59.TOFF2",
+22
+],
+"5994": [
+"raq59.TOFF1",
+22
+],
+"6016.0": [
+"raq59.S_HiHiEnable",
+0
+],
+"6016.1": [
+"raq59.S_HiEnable",
+0
+],
+"6016.2": [
+"raq59.S_LoEnable",
+0
+],
+"6016.3": [
+"raq59.S_LoLoEnable",
+0
+],
+"6018": [
+"raq60.I_RealInput",
+4
+],
+"inst.6018": [
+"raq60",
+102
+],
+"6022.0": [
+"raq60.I_CommOK",
+0
+],
+"6022.1": [
+"raq60.I_SIU0_NonSIU1",
+0
+],
+"6022.2": [
+"raq60.I_IsFarenheit",
+0
+],
+"6022.3": [
+"raq60.I_DisableAL",
+0
+],
+"6024": [
+"raq60.I_InpLow",
+4
+],
+"6028": [
+"raq60.I_InpHigh",
+4
+],
+"6032": [
+"raq60.I_NonSIUCoeff",
+4
+],
+"6036": [
+"raq60.I_ScaleLowLimit",
+4
+],
+"6040": [
+"raq60.I_ScaleHighLimit",
+4
+],
+"6044": [
+"raq60.I_HiHiAlarm",
+4
+],
+"6048": [
+"raq60.I_HiWarn",
+4
+],
+"6052": [
+"raq60.I_LoWarn",
+4
+],
+"6056": [
+"raq60.I_LoLoAlarm",
+4
+],
+"6060.0": [
+"raq60.Q_HiHiAL",
+0
+],
+"6060.1": [
+"raq60.Q_HiWarn",
+0
+],
+"6060.2": [
+"raq60.Q_OOR_AL",
+0
+],
+"6060.3": [
+"raq60.Q_LoWarn",
+0
+],
+"6060.4": [
+"raq60.Q_LoLoAL",
+0
+],
+"6061": [
+"raq60.Q_Status",
+1
+],
+"6062": [
+"raq60.IQ_ScaledValue",
+4
+],
+"6066": [
+"raq60.S_ScaledValue",
+4
+],
+"6070": [
+"raq60.S_ErrorCode",
+2
+],
+"6072": [
+"raq60.S_ErrorCodeInt",
+2
+],
+"6074": [
+"raq60.TOFF2",
+22
+],
+"6096": [
+"raq60.TOFF1",
+22
+],
+"6118.0": [
+"raq60.S_HiHiEnable",
+0
+],
+"6118.1": [
+"raq60.S_HiEnable",
+0
+],
+"6118.2": [
+"raq60.S_LoEnable",
+0
+],
+"6118.3": [
+"raq60.S_LoLoEnable",
+0
+],
+"6120": [
+"raq61.I_RealInput",
+4
+],
+"inst.6120": [
+"raq61",
+102
+],
+"6124.0": [
+"raq61.I_CommOK",
+0
+],
+"6124.1": [
+"raq61.I_SIU0_NonSIU1",
+0
+],
+"6124.2": [
+"raq61.I_IsFarenheit",
+0
+],
+"6124.3": [
+"raq61.I_DisableAL",
+0
+],
+"6126": [
+"raq61.I_InpLow",
+4
+],
+"6130": [
+"raq61.I_InpHigh",
+4
+],
+"6134": [
+"raq61.I_NonSIUCoeff",
+4
+],
+"6138": [
+"raq61.I_ScaleLowLimit",
+4
+],
+"6142": [
+"raq61.I_ScaleHighLimit",
+4
+],
+"6146": [
+"raq61.I_HiHiAlarm",
+4
+],
+"6150": [
+"raq61.I_HiWarn",
+4
+],
+"6154": [
+"raq61.I_LoWarn",
+4
+],
+"6158": [
+"raq61.I_LoLoAlarm",
+4
+],
+"6162.0": [
+"raq61.Q_HiHiAL",
+0
+],
+"6162.1": [
+"raq61.Q_HiWarn",
+0
+],
+"6162.2": [
+"raq61.Q_OOR_AL",
+0
+],
+"6162.3": [
+"raq61.Q_LoWarn",
+0
+],
+"6162.4": [
+"raq61.Q_LoLoAL",
+0
+],
+"6163": [
+"raq61.Q_Status",
+1
+],
+"6164": [
+"raq61.IQ_ScaledValue",
+4
+],
+"6168": [
+"raq61.S_ScaledValue",
+4
+],
+"6172": [
+"raq61.S_ErrorCode",
+2
+],
+"6174": [
+"raq61.S_ErrorCodeInt",
+2
+],
+"6176": [
+"raq61.TOFF2",
+22
+],
+"6198": [
+"raq61.TOFF1",
+22
+],
+"6220.0": [
+"raq61.S_HiHiEnable",
+0
+],
+"6220.1": [
+"raq61.S_HiEnable",
+0
+],
+"6220.2": [
+"raq61.S_LoEnable",
+0
+],
+"6220.3": [
+"raq61.S_LoLoEnable",
+0
+],
+"6222": [
+"raq62.I_RealInput",
+4
+],
+"inst.6222": [
+"raq62",
+102
+],
+"6226.0": [
+"raq62.I_CommOK",
+0
+],
+"6226.1": [
+"raq62.I_SIU0_NonSIU1",
+0
+],
+"6226.2": [
+"raq62.I_IsFarenheit",
+0
+],
+"6226.3": [
+"raq62.I_DisableAL",
+0
+],
+"6228": [
+"raq62.I_InpLow",
+4
+],
+"6232": [
+"raq62.I_InpHigh",
+4
+],
+"6236": [
+"raq62.I_NonSIUCoeff",
+4
+],
+"6240": [
+"raq62.I_ScaleLowLimit",
+4
+],
+"6244": [
+"raq62.I_ScaleHighLimit",
+4
+],
+"6248": [
+"raq62.I_HiHiAlarm",
+4
+],
+"6252": [
+"raq62.I_HiWarn",
+4
+],
+"6256": [
+"raq62.I_LoWarn",
+4
+],
+"6260": [
+"raq62.I_LoLoAlarm",
+4
+],
+"6264.0": [
+"raq62.Q_HiHiAL",
+0
+],
+"6264.1": [
+"raq62.Q_HiWarn",
+0
+],
+"6264.2": [
+"raq62.Q_OOR_AL",
+0
+],
+"6264.3": [
+"raq62.Q_LoWarn",
+0
+],
+"6264.4": [
+"raq62.Q_LoLoAL",
+0
+],
+"6265": [
+"raq62.Q_Status",
+1
+],
+"6266": [
+"raq62.IQ_ScaledValue",
+4
+],
+"6270": [
+"raq62.S_ScaledValue",
+4
+],
+"6274": [
+"raq62.S_ErrorCode",
+2
+],
+"6276": [
+"raq62.S_ErrorCodeInt",
+2
+],
+"6278": [
+"raq62.TOFF2",
+22
+],
+"6300": [
+"raq62.TOFF1",
+22
+],
+"6322.0": [
+"raq62.S_HiHiEnable",
+0
+],
+"6322.1": [
+"raq62.S_HiEnable",
+0
+],
+"6322.2": [
+"raq62.S_LoEnable",
+0
+],
+"6322.3": [
+"raq62.S_LoLoEnable",
+0
+],
+"6324": [
+"raq63.I_RealInput",
+4
+],
+"inst.6324": [
+"raq63",
+102
+],
+"6328.0": [
+"raq63.I_CommOK",
+0
+],
+"6328.1": [
+"raq63.I_SIU0_NonSIU1",
+0
+],
+"6328.2": [
+"raq63.I_IsFarenheit",
+0
+],
+"6328.3": [
+"raq63.I_DisableAL",
+0
+],
+"6330": [
+"raq63.I_InpLow",
+4
+],
+"6334": [
+"raq63.I_InpHigh",
+4
+],
+"6338": [
+"raq63.I_NonSIUCoeff",
+4
+],
+"6342": [
+"raq63.I_ScaleLowLimit",
+4
+],
+"6346": [
+"raq63.I_ScaleHighLimit",
+4
+],
+"6350": [
+"raq63.I_HiHiAlarm",
+4
+],
+"6354": [
+"raq63.I_HiWarn",
+4
+],
+"6358": [
+"raq63.I_LoWarn",
+4
+],
+"6362": [
+"raq63.I_LoLoAlarm",
+4
+],
+"6366.0": [
+"raq63.Q_HiHiAL",
+0
+],
+"6366.1": [
+"raq63.Q_HiWarn",
+0
+],
+"6366.2": [
+"raq63.Q_OOR_AL",
+0
+],
+"6366.3": [
+"raq63.Q_LoWarn",
+0
+],
+"6366.4": [
+"raq63.Q_LoLoAL",
+0
+],
+"6367": [
+"raq63.Q_Status",
+1
+],
+"6368": [
+"raq63.IQ_ScaledValue",
+4
+],
+"6372": [
+"raq63.S_ScaledValue",
+4
+],
+"6376": [
+"raq63.S_ErrorCode",
+2
+],
+"6378": [
+"raq63.S_ErrorCodeInt",
+2
+],
+"6380": [
+"raq63.TOFF2",
+22
+],
+"6402": [
+"raq63.TOFF1",
+22
+],
+"6424.0": [
+"raq63.S_HiHiEnable",
+0
+],
+"6424.1": [
+"raq63.S_HiEnable",
+0
+],
+"6424.2": [
+"raq63.S_LoEnable",
+0
+],
+"6424.3": [
+"raq63.S_LoLoEnable",
+0
+],
+"6426": [
+"raq64.I_RealInput",
+4
+],
+"inst.6426": [
+"raq64",
+102
+],
+"6430.0": [
+"raq64.I_CommOK",
+0
+],
+"6430.1": [
+"raq64.I_SIU0_NonSIU1",
+0
+],
+"6430.2": [
+"raq64.I_IsFarenheit",
+0
+],
+"6430.3": [
+"raq64.I_DisableAL",
+0
+],
+"6432": [
+"raq64.I_InpLow",
+4
+],
+"6436": [
+"raq64.I_InpHigh",
+4
+],
+"6440": [
+"raq64.I_NonSIUCoeff",
+4
+],
+"6444": [
+"raq64.I_ScaleLowLimit",
+4
+],
+"6448": [
+"raq64.I_ScaleHighLimit",
+4
+],
+"6452": [
+"raq64.I_HiHiAlarm",
+4
+],
+"6456": [
+"raq64.I_HiWarn",
+4
+],
+"6460": [
+"raq64.I_LoWarn",
+4
+],
+"6464": [
+"raq64.I_LoLoAlarm",
+4
+],
+"6468.0": [
+"raq64.Q_HiHiAL",
+0
+],
+"6468.1": [
+"raq64.Q_HiWarn",
+0
+],
+"6468.2": [
+"raq64.Q_OOR_AL",
+0
+],
+"6468.3": [
+"raq64.Q_LoWarn",
+0
+],
+"6468.4": [
+"raq64.Q_LoLoAL",
+0
+],
+"6469": [
+"raq64.Q_Status",
+1
+],
+"6470": [
+"raq64.IQ_ScaledValue",
+4
+],
+"6474": [
+"raq64.S_ScaledValue",
+4
+],
+"6478": [
+"raq64.S_ErrorCode",
+2
+],
+"6480": [
+"raq64.S_ErrorCodeInt",
+2
+],
+"6482": [
+"raq64.TOFF2",
+22
+],
+"6504": [
+"raq64.TOFF1",
+22
+],
+"6526.0": [
+"raq64.S_HiHiEnable",
+0
+],
+"6526.1": [
+"raq64.S_HiEnable",
+0
+],
+"6526.2": [
+"raq64.S_LoEnable",
+0
+],
+"6526.3": [
+"raq64.S_LoLoEnable",
+0
+],
+"6528": [
+"raq65.I_RealInput",
+4
+],
+"inst.6528": [
+"raq65",
+102
+],
+"6532.0": [
+"raq65.I_CommOK",
+0
+],
+"6532.1": [
+"raq65.I_SIU0_NonSIU1",
+0
+],
+"6532.2": [
+"raq65.I_IsFarenheit",
+0
+],
+"6532.3": [
+"raq65.I_DisableAL",
+0
+],
+"6534": [
+"raq65.I_InpLow",
+4
+],
+"6538": [
+"raq65.I_InpHigh",
+4
+],
+"6542": [
+"raq65.I_NonSIUCoeff",
+4
+],
+"6546": [
+"raq65.I_ScaleLowLimit",
+4
+],
+"6550": [
+"raq65.I_ScaleHighLimit",
+4
+],
+"6554": [
+"raq65.I_HiHiAlarm",
+4
+],
+"6558": [
+"raq65.I_HiWarn",
+4
+],
+"6562": [
+"raq65.I_LoWarn",
+4
+],
+"6566": [
+"raq65.I_LoLoAlarm",
+4
+],
+"6570.0": [
+"raq65.Q_HiHiAL",
+0
+],
+"6570.1": [
+"raq65.Q_HiWarn",
+0
+],
+"6570.2": [
+"raq65.Q_OOR_AL",
+0
+],
+"6570.3": [
+"raq65.Q_LoWarn",
+0
+],
+"6570.4": [
+"raq65.Q_LoLoAL",
+0
+],
+"6571": [
+"raq65.Q_Status",
+1
+],
+"6572": [
+"raq65.IQ_ScaledValue",
+4
+],
+"6576": [
+"raq65.S_ScaledValue",
+4
+],
+"6580": [
+"raq65.S_ErrorCode",
+2
+],
+"6582": [
+"raq65.S_ErrorCodeInt",
+2
+],
+"6584": [
+"raq65.TOFF2",
+22
+],
+"6606": [
+"raq65.TOFF1",
+22
+],
+"6628.0": [
+"raq65.S_HiHiEnable",
+0
+],
+"6628.1": [
+"raq65.S_HiEnable",
+0
+],
+"6628.2": [
+"raq65.S_LoEnable",
+0
+],
+"6628.3": [
+"raq65.S_LoLoEnable",
+0
+],
+"6630": [
+"raq66.I_RealInput",
+4
+],
+"inst.6630": [
+"raq66",
+102
+],
+"6634.0": [
+"raq66.I_CommOK",
+0
+],
+"6634.1": [
+"raq66.I_SIU0_NonSIU1",
+0
+],
+"6634.2": [
+"raq66.I_IsFarenheit",
+0
+],
+"6634.3": [
+"raq66.I_DisableAL",
+0
+],
+"6636": [
+"raq66.I_InpLow",
+4
+],
+"6640": [
+"raq66.I_InpHigh",
+4
+],
+"6644": [
+"raq66.I_NonSIUCoeff",
+4
+],
+"6648": [
+"raq66.I_ScaleLowLimit",
+4
+],
+"6652": [
+"raq66.I_ScaleHighLimit",
+4
+],
+"6656": [
+"raq66.I_HiHiAlarm",
+4
+],
+"6660": [
+"raq66.I_HiWarn",
+4
+],
+"6664": [
+"raq66.I_LoWarn",
+4
+],
+"6668": [
+"raq66.I_LoLoAlarm",
+4
+],
+"6672.0": [
+"raq66.Q_HiHiAL",
+0
+],
+"6672.1": [
+"raq66.Q_HiWarn",
+0
+],
+"6672.2": [
+"raq66.Q_OOR_AL",
+0
+],
+"6672.3": [
+"raq66.Q_LoWarn",
+0
+],
+"6672.4": [
+"raq66.Q_LoLoAL",
+0
+],
+"6673": [
+"raq66.Q_Status",
+1
+],
+"6674": [
+"raq66.IQ_ScaledValue",
+4
+],
+"6678": [
+"raq66.S_ScaledValue",
+4
+],
+"6682": [
+"raq66.S_ErrorCode",
+2
+],
+"6684": [
+"raq66.S_ErrorCodeInt",
+2
+],
+"6686": [
+"raq66.TOFF2",
+22
+],
+"6708": [
+"raq66.TOFF1",
+22
+],
+"6730.0": [
+"raq66.S_HiHiEnable",
+0
+],
+"6730.1": [
+"raq66.S_HiEnable",
+0
+],
+"6730.2": [
+"raq66.S_LoEnable",
+0
+],
+"6730.3": [
+"raq66.S_LoLoEnable",
+0
+],
+"6732": [
+"raq67.I_RealInput",
+4
+],
+"inst.6732": [
+"raq67",
+102
+],
+"6736.0": [
+"raq67.I_CommOK",
+0
+],
+"6736.1": [
+"raq67.I_SIU0_NonSIU1",
+0
+],
+"6736.2": [
+"raq67.I_IsFarenheit",
+0
+],
+"6736.3": [
+"raq67.I_DisableAL",
+0
+],
+"6738": [
+"raq67.I_InpLow",
+4
+],
+"6742": [
+"raq67.I_InpHigh",
+4
+],
+"6746": [
+"raq67.I_NonSIUCoeff",
+4
+],
+"6750": [
+"raq67.I_ScaleLowLimit",
+4
+],
+"6754": [
+"raq67.I_ScaleHighLimit",
+4
+],
+"6758": [
+"raq67.I_HiHiAlarm",
+4
+],
+"6762": [
+"raq67.I_HiWarn",
+4
+],
+"6766": [
+"raq67.I_LoWarn",
+4
+],
+"6770": [
+"raq67.I_LoLoAlarm",
+4
+],
+"6774.0": [
+"raq67.Q_HiHiAL",
+0
+],
+"6774.1": [
+"raq67.Q_HiWarn",
+0
+],
+"6774.2": [
+"raq67.Q_OOR_AL",
+0
+],
+"6774.3": [
+"raq67.Q_LoWarn",
+0
+],
+"6774.4": [
+"raq67.Q_LoLoAL",
+0
+],
+"6775": [
+"raq67.Q_Status",
+1
+],
+"6776": [
+"raq67.IQ_ScaledValue",
+4
+],
+"6780": [
+"raq67.S_ScaledValue",
+4
+],
+"6784": [
+"raq67.S_ErrorCode",
+2
+],
+"6786": [
+"raq67.S_ErrorCodeInt",
+2
+],
+"6788": [
+"raq67.TOFF2",
+22
+],
+"6810": [
+"raq67.TOFF1",
+22
+],
+"6832.0": [
+"raq67.S_HiHiEnable",
+0
+],
+"6832.1": [
+"raq67.S_HiEnable",
+0
+],
+"6832.2": [
+"raq67.S_LoEnable",
+0
+],
+"6832.3": [
+"raq67.S_LoLoEnable",
+0
+],
+"6834": [
+"raq68.I_RealInput",
+4
+],
+"inst.6834": [
+"raq68",
+102
+],
+"6838.0": [
+"raq68.I_CommOK",
+0
+],
+"6838.1": [
+"raq68.I_SIU0_NonSIU1",
+0
+],
+"6838.2": [
+"raq68.I_IsFarenheit",
+0
+],
+"6838.3": [
+"raq68.I_DisableAL",
+0
+],
+"6840": [
+"raq68.I_InpLow",
+4
+],
+"6844": [
+"raq68.I_InpHigh",
+4
+],
+"6848": [
+"raq68.I_NonSIUCoeff",
+4
+],
+"6852": [
+"raq68.I_ScaleLowLimit",
+4
+],
+"6856": [
+"raq68.I_ScaleHighLimit",
+4
+],
+"6860": [
+"raq68.I_HiHiAlarm",
+4
+],
+"6864": [
+"raq68.I_HiWarn",
+4
+],
+"6868": [
+"raq68.I_LoWarn",
+4
+],
+"6872": [
+"raq68.I_LoLoAlarm",
+4
+],
+"6876.0": [
+"raq68.Q_HiHiAL",
+0
+],
+"6876.1": [
+"raq68.Q_HiWarn",
+0
+],
+"6876.2": [
+"raq68.Q_OOR_AL",
+0
+],
+"6876.3": [
+"raq68.Q_LoWarn",
+0
+],
+"6876.4": [
+"raq68.Q_LoLoAL",
+0
+],
+"6877": [
+"raq68.Q_Status",
+1
+],
+"6878": [
+"raq68.IQ_ScaledValue",
+4
+],
+"6882": [
+"raq68.S_ScaledValue",
+4
+],
+"6886": [
+"raq68.S_ErrorCode",
+2
+],
+"6888": [
+"raq68.S_ErrorCodeInt",
+2
+],
+"6890": [
+"raq68.TOFF2",
+22
+],
+"6912": [
+"raq68.TOFF1",
+22
+],
+"6934.0": [
+"raq68.S_HiHiEnable",
+0
+],
+"6934.1": [
+"raq68.S_HiEnable",
+0
+],
+"6934.2": [
+"raq68.S_LoEnable",
+0
+],
+"6934.3": [
+"raq68.S_LoLoEnable",
+0
+],
+"6936": [
+"raq69.I_RealInput",
+4
+],
+"inst.6936": [
+"raq69",
+102
+],
+"6940.0": [
+"raq69.I_CommOK",
+0
+],
+"6940.1": [
+"raq69.I_SIU0_NonSIU1",
+0
+],
+"6940.2": [
+"raq69.I_IsFarenheit",
+0
+],
+"6940.3": [
+"raq69.I_DisableAL",
+0
+],
+"6942": [
+"raq69.I_InpLow",
+4
+],
+"6946": [
+"raq69.I_InpHigh",
+4
+],
+"6950": [
+"raq69.I_NonSIUCoeff",
+4
+],
+"6954": [
+"raq69.I_ScaleLowLimit",
+4
+],
+"6958": [
+"raq69.I_ScaleHighLimit",
+4
+],
+"6962": [
+"raq69.I_HiHiAlarm",
+4
+],
+"6966": [
+"raq69.I_HiWarn",
+4
+],
+"6970": [
+"raq69.I_LoWarn",
+4
+],
+"6974": [
+"raq69.I_LoLoAlarm",
+4
+],
+"6978.0": [
+"raq69.Q_HiHiAL",
+0
+],
+"6978.1": [
+"raq69.Q_HiWarn",
+0
+],
+"6978.2": [
+"raq69.Q_OOR_AL",
+0
+],
+"6978.3": [
+"raq69.Q_LoWarn",
+0
+],
+"6978.4": [
+"raq69.Q_LoLoAL",
+0
+],
+"6979": [
+"raq69.Q_Status",
+1
+],
+"6980": [
+"raq69.IQ_ScaledValue",
+4
+],
+"6984": [
+"raq69.S_ScaledValue",
+4
+],
+"6988": [
+"raq69.S_ErrorCode",
+2
+],
+"6990": [
+"raq69.S_ErrorCodeInt",
+2
+],
+"6992": [
+"raq69.TOFF2",
+22
+],
+"7014": [
+"raq69.TOFF1",
+22
+],
+"7036.0": [
+"raq69.S_HiHiEnable",
+0
+],
+"7036.1": [
+"raq69.S_HiEnable",
+0
+],
+"7036.2": [
+"raq69.S_LoEnable",
+0
+],
+"7036.3": [
+"raq69.S_LoLoEnable",
+0
+],
+"7038": [
+"raq70.I_RealInput",
+4
+],
+"inst.7038": [
+"raq70",
+102
+],
+"7042.0": [
+"raq70.I_CommOK",
+0
+],
+"7042.1": [
+"raq70.I_SIU0_NonSIU1",
+0
+],
+"7042.2": [
+"raq70.I_IsFarenheit",
+0
+],
+"7042.3": [
+"raq70.I_DisableAL",
+0
+],
+"7044": [
+"raq70.I_InpLow",
+4
+],
+"7048": [
+"raq70.I_InpHigh",
+4
+],
+"7052": [
+"raq70.I_NonSIUCoeff",
+4
+],
+"7056": [
+"raq70.I_ScaleLowLimit",
+4
+],
+"7060": [
+"raq70.I_ScaleHighLimit",
+4
+],
+"7064": [
+"raq70.I_HiHiAlarm",
+4
+],
+"7068": [
+"raq70.I_HiWarn",
+4
+],
+"7072": [
+"raq70.I_LoWarn",
+4
+],
+"7076": [
+"raq70.I_LoLoAlarm",
+4
+],
+"7080.0": [
+"raq70.Q_HiHiAL",
+0
+],
+"7080.1": [
+"raq70.Q_HiWarn",
+0
+],
+"7080.2": [
+"raq70.Q_OOR_AL",
+0
+],
+"7080.3": [
+"raq70.Q_LoWarn",
+0
+],
+"7080.4": [
+"raq70.Q_LoLoAL",
+0
+],
+"7081": [
+"raq70.Q_Status",
+1
+],
+"7082": [
+"raq70.IQ_ScaledValue",
+4
+],
+"7086": [
+"raq70.S_ScaledValue",
+4
+],
+"7090": [
+"raq70.S_ErrorCode",
+2
+],
+"7092": [
+"raq70.S_ErrorCodeInt",
+2
+],
+"7094": [
+"raq70.TOFF2",
+22
+],
+"7116": [
+"raq70.TOFF1",
+22
+],
+"7138.0": [
+"raq70.S_HiHiEnable",
+0
+],
+"7138.1": [
+"raq70.S_HiEnable",
+0
+],
+"7138.2": [
+"raq70.S_LoEnable",
+0
+],
+"7138.3": [
+"raq70.S_LoLoEnable",
+0
+],
+"7140": [
+"raq71.I_RealInput",
+4
+],
+"inst.7140": [
+"raq71",
+102
+],
+"7144.0": [
+"raq71.I_CommOK",
+0
+],
+"7144.1": [
+"raq71.I_SIU0_NonSIU1",
+0
+],
+"7144.2": [
+"raq71.I_IsFarenheit",
+0
+],
+"7144.3": [
+"raq71.I_DisableAL",
+0
+],
+"7146": [
+"raq71.I_InpLow",
+4
+],
+"7150": [
+"raq71.I_InpHigh",
+4
+],
+"7154": [
+"raq71.I_NonSIUCoeff",
+4
+],
+"7158": [
+"raq71.I_ScaleLowLimit",
+4
+],
+"7162": [
+"raq71.I_ScaleHighLimit",
+4
+],
+"7166": [
+"raq71.I_HiHiAlarm",
+4
+],
+"7170": [
+"raq71.I_HiWarn",
+4
+],
+"7174": [
+"raq71.I_LoWarn",
+4
+],
+"7178": [
+"raq71.I_LoLoAlarm",
+4
+],
+"7182.0": [
+"raq71.Q_HiHiAL",
+0
+],
+"7182.1": [
+"raq71.Q_HiWarn",
+0
+],
+"7182.2": [
+"raq71.Q_OOR_AL",
+0
+],
+"7182.3": [
+"raq71.Q_LoWarn",
+0
+],
+"7182.4": [
+"raq71.Q_LoLoAL",
+0
+],
+"7183": [
+"raq71.Q_Status",
+1
+],
+"7184": [
+"raq71.IQ_ScaledValue",
+4
+],
+"7188": [
+"raq71.S_ScaledValue",
+4
+],
+"7192": [
+"raq71.S_ErrorCode",
+2
+],
+"7194": [
+"raq71.S_ErrorCodeInt",
+2
+],
+"7196": [
+"raq71.TOFF2",
+22
+],
+"7218": [
+"raq71.TOFF1",
+22
+],
+"7240.0": [
+"raq71.S_HiHiEnable",
+0
+],
+"7240.1": [
+"raq71.S_HiEnable",
+0
+],
+"7240.2": [
+"raq71.S_LoEnable",
+0
+],
+"7240.3": [
+"raq71.S_LoLoEnable",
+0
+],
+"7242": [
+"raq72.I_RealInput",
+4
+],
+"inst.7242": [
+"raq72",
+102
+],
+"7246.0": [
+"raq72.I_CommOK",
+0
+],
+"7246.1": [
+"raq72.I_SIU0_NonSIU1",
+0
+],
+"7246.2": [
+"raq72.I_IsFarenheit",
+0
+],
+"7246.3": [
+"raq72.I_DisableAL",
+0
+],
+"7248": [
+"raq72.I_InpLow",
+4
+],
+"7252": [
+"raq72.I_InpHigh",
+4
+],
+"7256": [
+"raq72.I_NonSIUCoeff",
+4
+],
+"7260": [
+"raq72.I_ScaleLowLimit",
+4
+],
+"7264": [
+"raq72.I_ScaleHighLimit",
+4
+],
+"7268": [
+"raq72.I_HiHiAlarm",
+4
+],
+"7272": [
+"raq72.I_HiWarn",
+4
+],
+"7276": [
+"raq72.I_LoWarn",
+4
+],
+"7280": [
+"raq72.I_LoLoAlarm",
+4
+],
+"7284.0": [
+"raq72.Q_HiHiAL",
+0
+],
+"7284.1": [
+"raq72.Q_HiWarn",
+0
+],
+"7284.2": [
+"raq72.Q_OOR_AL",
+0
+],
+"7284.3": [
+"raq72.Q_LoWarn",
+0
+],
+"7284.4": [
+"raq72.Q_LoLoAL",
+0
+],
+"7285": [
+"raq72.Q_Status",
+1
+],
+"7286": [
+"raq72.IQ_ScaledValue",
+4
+],
+"7290": [
+"raq72.S_ScaledValue",
+4
+],
+"7294": [
+"raq72.S_ErrorCode",
+2
+],
+"7296": [
+"raq72.S_ErrorCodeInt",
+2
+],
+"7298": [
+"raq72.TOFF2",
+22
+],
+"7320": [
+"raq72.TOFF1",
+22
+],
+"7342.0": [
+"raq72.S_HiHiEnable",
+0
+],
+"7342.1": [
+"raq72.S_HiEnable",
+0
+],
+"7342.2": [
+"raq72.S_LoEnable",
+0
+],
+"7342.3": [
+"raq72.S_LoLoEnable",
+0
+],
+"7344": [
+"raq73.I_RealInput",
+4
+],
+"inst.7344": [
+"raq73",
+102
+],
+"7348.0": [
+"raq73.I_CommOK",
+0
+],
+"7348.1": [
+"raq73.I_SIU0_NonSIU1",
+0
+],
+"7348.2": [
+"raq73.I_IsFarenheit",
+0
+],
+"7348.3": [
+"raq73.I_DisableAL",
+0
+],
+"7350": [
+"raq73.I_InpLow",
+4
+],
+"7354": [
+"raq73.I_InpHigh",
+4
+],
+"7358": [
+"raq73.I_NonSIUCoeff",
+4
+],
+"7362": [
+"raq73.I_ScaleLowLimit",
+4
+],
+"7366": [
+"raq73.I_ScaleHighLimit",
+4
+],
+"7370": [
+"raq73.I_HiHiAlarm",
+4
+],
+"7374": [
+"raq73.I_HiWarn",
+4
+],
+"7378": [
+"raq73.I_LoWarn",
+4
+],
+"7382": [
+"raq73.I_LoLoAlarm",
+4
+],
+"7386.0": [
+"raq73.Q_HiHiAL",
+0
+],
+"7386.1": [
+"raq73.Q_HiWarn",
+0
+],
+"7386.2": [
+"raq73.Q_OOR_AL",
+0
+],
+"7386.3": [
+"raq73.Q_LoWarn",
+0
+],
+"7386.4": [
+"raq73.Q_LoLoAL",
+0
+],
+"7387": [
+"raq73.Q_Status",
+1
+],
+"7388": [
+"raq73.IQ_ScaledValue",
+4
+],
+"7392": [
+"raq73.S_ScaledValue",
+4
+],
+"7396": [
+"raq73.S_ErrorCode",
+2
+],
+"7398": [
+"raq73.S_ErrorCodeInt",
+2
+],
+"7400": [
+"raq73.TOFF2",
+22
+],
+"7422": [
+"raq73.TOFF1",
+22
+],
+"7444.0": [
+"raq73.S_HiHiEnable",
+0
+],
+"7444.1": [
+"raq73.S_HiEnable",
+0
+],
+"7444.2": [
+"raq73.S_LoEnable",
+0
+],
+"7444.3": [
+"raq73.S_LoLoEnable",
+0
+],
+"7446": [
+"raq74.I_RealInput",
+4
+],
+"inst.7446": [
+"raq74",
+102
+],
+"7450.0": [
+"raq74.I_CommOK",
+0
+],
+"7450.1": [
+"raq74.I_SIU0_NonSIU1",
+0
+],
+"7450.2": [
+"raq74.I_IsFarenheit",
+0
+],
+"7450.3": [
+"raq74.I_DisableAL",
+0
+],
+"7452": [
+"raq74.I_InpLow",
+4
+],
+"7456": [
+"raq74.I_InpHigh",
+4
+],
+"7460": [
+"raq74.I_NonSIUCoeff",
+4
+],
+"7464": [
+"raq74.I_ScaleLowLimit",
+4
+],
+"7468": [
+"raq74.I_ScaleHighLimit",
+4
+],
+"7472": [
+"raq74.I_HiHiAlarm",
+4
+],
+"7476": [
+"raq74.I_HiWarn",
+4
+],
+"7480": [
+"raq74.I_LoWarn",
+4
+],
+"7484": [
+"raq74.I_LoLoAlarm",
+4
+],
+"7488.0": [
+"raq74.Q_HiHiAL",
+0
+],
+"7488.1": [
+"raq74.Q_HiWarn",
+0
+],
+"7488.2": [
+"raq74.Q_OOR_AL",
+0
+],
+"7488.3": [
+"raq74.Q_LoWarn",
+0
+],
+"7488.4": [
+"raq74.Q_LoLoAL",
+0
+],
+"7489": [
+"raq74.Q_Status",
+1
+],
+"7490": [
+"raq74.IQ_ScaledValue",
+4
+],
+"7494": [
+"raq74.S_ScaledValue",
+4
+],
+"7498": [
+"raq74.S_ErrorCode",
+2
+],
+"7500": [
+"raq74.S_ErrorCodeInt",
+2
+],
+"7502": [
+"raq74.TOFF2",
+22
+],
+"7524": [
+"raq74.TOFF1",
+22
+],
+"7546.0": [
+"raq74.S_HiHiEnable",
+0
+],
+"7546.1": [
+"raq74.S_HiEnable",
+0
+],
+"7546.2": [
+"raq74.S_LoEnable",
+0
+],
+"7546.3": [
+"raq74.S_LoLoEnable",
+0
+],
+"7548": [
+"raq75.I_RealInput",
+4
+],
+"inst.7548": [
+"raq75",
+102
+],
+"7552.0": [
+"raq75.I_CommOK",
+0
+],
+"7552.1": [
+"raq75.I_SIU0_NonSIU1",
+0
+],
+"7552.2": [
+"raq75.I_IsFarenheit",
+0
+],
+"7552.3": [
+"raq75.I_DisableAL",
+0
+],
+"7554": [
+"raq75.I_InpLow",
+4
+],
+"7558": [
+"raq75.I_InpHigh",
+4
+],
+"7562": [
+"raq75.I_NonSIUCoeff",
+4
+],
+"7566": [
+"raq75.I_ScaleLowLimit",
+4
+],
+"7570": [
+"raq75.I_ScaleHighLimit",
+4
+],
+"7574": [
+"raq75.I_HiHiAlarm",
+4
+],
+"7578": [
+"raq75.I_HiWarn",
+4
+],
+"7582": [
+"raq75.I_LoWarn",
+4
+],
+"7586": [
+"raq75.I_LoLoAlarm",
+4
+],
+"7590.0": [
+"raq75.Q_HiHiAL",
+0
+],
+"7590.1": [
+"raq75.Q_HiWarn",
+0
+],
+"7590.2": [
+"raq75.Q_OOR_AL",
+0
+],
+"7590.3": [
+"raq75.Q_LoWarn",
+0
+],
+"7590.4": [
+"raq75.Q_LoLoAL",
+0
+],
+"7591": [
+"raq75.Q_Status",
+1
+],
+"7592": [
+"raq75.IQ_ScaledValue",
+4
+],
+"7596": [
+"raq75.S_ScaledValue",
+4
+],
+"7600": [
+"raq75.S_ErrorCode",
+2
+],
+"7602": [
+"raq75.S_ErrorCodeInt",
+2
+],
+"7604": [
+"raq75.TOFF2",
+22
+],
+"7626": [
+"raq75.TOFF1",
+22
+],
+"7648.0": [
+"raq75.S_HiHiEnable",
+0
+],
+"7648.1": [
+"raq75.S_HiEnable",
+0
+],
+"7648.2": [
+"raq75.S_LoEnable",
+0
+],
+"7648.3": [
+"raq75.S_LoLoEnable",
+0
+],
+"7650": [
+"raq76.I_RealInput",
+4
+],
+"inst.7650": [
+"raq76",
+102
+],
+"7654.0": [
+"raq76.I_CommOK",
+0
+],
+"7654.1": [
+"raq76.I_SIU0_NonSIU1",
+0
+],
+"7654.2": [
+"raq76.I_IsFarenheit",
+0
+],
+"7654.3": [
+"raq76.I_DisableAL",
+0
+],
+"7656": [
+"raq76.I_InpLow",
+4
+],
+"7660": [
+"raq76.I_InpHigh",
+4
+],
+"7664": [
+"raq76.I_NonSIUCoeff",
+4
+],
+"7668": [
+"raq76.I_ScaleLowLimit",
+4
+],
+"7672": [
+"raq76.I_ScaleHighLimit",
+4
+],
+"7676": [
+"raq76.I_HiHiAlarm",
+4
+],
+"7680": [
+"raq76.I_HiWarn",
+4
+],
+"7684": [
+"raq76.I_LoWarn",
+4
+],
+"7688": [
+"raq76.I_LoLoAlarm",
+4
+],
+"7692.0": [
+"raq76.Q_HiHiAL",
+0
+],
+"7692.1": [
+"raq76.Q_HiWarn",
+0
+],
+"7692.2": [
+"raq76.Q_OOR_AL",
+0
+],
+"7692.3": [
+"raq76.Q_LoWarn",
+0
+],
+"7692.4": [
+"raq76.Q_LoLoAL",
+0
+],
+"7693": [
+"raq76.Q_Status",
+1
+],
+"7694": [
+"raq76.IQ_ScaledValue",
+4
+],
+"7698": [
+"raq76.S_ScaledValue",
+4
+],
+"7702": [
+"raq76.S_ErrorCode",
+2
+],
+"7704": [
+"raq76.S_ErrorCodeInt",
+2
+],
+"7706": [
+"raq76.TOFF2",
+22
+],
+"7728": [
+"raq76.TOFF1",
+22
+],
+"7750.0": [
+"raq76.S_HiHiEnable",
+0
+],
+"7750.1": [
+"raq76.S_HiEnable",
+0
+],
+"7750.2": [
+"raq76.S_LoEnable",
+0
+],
+"7750.3": [
+"raq76.S_LoLoEnable",
+0
+],
+"7752.0": [
+"S_P0",
+0
+]
+},
+"callee_key": "FB11",
+"callee": {
+"order": [
+[
+"I_RealInput",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_CommOK",
+"VAR_INPUT",
+"BOOL"
+],
+[
+"I_SIU0_NonSIU1",
+"VAR_INPUT",
+"BOOL"
+],
+[
+"I_IsFarenheit",
+"VAR_INPUT",
+"BOOL"
+],
+[
+"I_DisableAL",
+"VAR_INPUT",
+"BOOL"
+],
+[
+"I_InpLow",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_InpHigh",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_NonSIUCoeff",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_ScaleLowLimit",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_ScaleHighLimit",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_HiHiAlarm",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_HiWarn",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_LoWarn",
+"VAR_INPUT",
+"REAL"
+],
+[
+"I_LoLoAlarm",
+"VAR_INPUT",
+"REAL"
+],
+[
+"Q_HiHiAL",
+"VAR_OUTPUT",
+"BOOL"
+],
+[
+"Q_HiWarn",
+"VAR_OUTPUT",
+"BOOL"
+],
+[
+"Q_OOR_AL",
+"VAR_OUTPUT",
+"BOOL"
+],
+[
+"Q_LoWarn",
+"VAR_OUTPUT",
+"BOOL"
+],
+[
+"Q_LoLoAL",
+"VAR_OUTPUT",
+"BOOL"
+],
+[
+"Q_Status",
+"VAR_OUTPUT",
+"BYTE"
+],
+[
+"IQ_ScaledValue",
+"VAR_IN_OUT",
+"REAL"
+]
+],
+"statics": {
+"0": [
+"I_RealInput",
+4
+],
+"4.0": [
+"I_CommOK",
+0
+],
+"4.1": [
+"I_SIU0_NonSIU1",
+0
+],
+"4.2": [
+"I_IsFarenheit",
+0
+],
+"4.3": [
+"I_DisableAL",
+0
+],
+"6": [
+"I_InpLow",
+4
+],
+"10": [
+"I_InpHigh",
+4
+],
+"14": [
+"I_NonSIUCoeff",
+4
+],
+"18": [
+"I_ScaleLowLimit",
+4
+],
+"22": [
+"I_ScaleHighLimit",
+4
+],
+"26": [
+"I_HiHiAlarm",
+4
+],
+"30": [
+"I_HiWarn",
+4
+],
+"34": [
+"I_LoWarn",
+4
+],
+"38": [
+"I_LoLoAlarm",
+4
+],
+"42.0": [
+"Q_HiHiAL",
+0
+],
+"42.1": [
+"Q_HiWarn",
+0
+],
+"42.2": [
+"Q_OOR_AL",
+0
+],
+"42.3": [
+"Q_LoWarn",
+0
+],
+"42.4": [
+"Q_LoLoAL",
+0
+],
+"43": [
+"Q_Status",
+1
+],
+"44": [
+"IQ_ScaledValue",
+4
+],
+"48": [
+"S_ScaledValue",
+4
+],
+"52": [
+"S_ErrorCode",
+2
+],
+"54": [
+"S_ErrorCodeInt",
+2
+],
+"56": [
+"TOFF2",
+22
+],
+"inst.56": [
+"TOFF2",
+22
+],
+"56.0": [
+"TOFF2.IN",
+0
+],
+"58": [
+"TOFF2.PT",
+4
+],
+"62.0": [
+"TOFF2.Q",
+0
+],
+"64": [
+"TOFF2.ET",
+4
+],
+"68": [
+"TOFF2.STATE",
+1
+],
+"70": [
+"TOFF2.STIME",
+4
+],
+"74": [
+"TOFF2.ATIME",
+4
+],
+"78": [
+"TOFF1",
+22
+],
+"inst.78": [
+"TOFF1",
+22
+],
+"78.0": [
+"TOFF1.IN",
+0
+],
+"80": [
+"TOFF1.PT",
+4
+],
+"84.0": [
+"TOFF1.Q",
+0
+],
+"86": [
+"TOFF1.ET",
+4
+],
+"90": [
+"TOFF1.STATE",
+1
+],
+"92": [
+"TOFF1.STIME",
+4
+],
+"96": [
+"TOFF1.ATIME",
+4
+],
+"100.0": [
+"S_HiHiEnable",
+0
+],
+"100.1": [
+"S_HiEnable",
+0
+],
+"100.2": [
+"S_LoEnable",
+0
+],
+"100.3": [
+"S_LoLoEnable",
+0
+]
+}
+},
+"expected": [
+[
+"I_RealInput",
+"in",
+"DI101.DBD112",
+"DI101.DBD112"
+],
+[
+"I_CommOK",
+"in",
+"TRUE",
+""
+],
+[
+"I_SIU0_NonSIU1",
+"in",
+"FALSE",
+""
+],
+[
+"I_IsFarenheit",
+"in",
+"FALSE",
+""
+],
+[
+"I_DisableAL",
+"in",
+"FALSE",
+""
+],
+[
+"I_InpLow",
+"in",
+"0.000000e+000",
+""
+],
+[
+"I_InpHigh",
+"in",
+"1.000000e+000",
+""
+],
+[
+"I_NonSIUCoeff",
+"in",
+"5.000000e+000",
+""
+],
+[
+"I_ScaleLowLimit",
+"in",
+"0.000000e+000",
+""
+],
+[
+"I_ScaleHighLimit",
+"in",
+"1.000000e+000",
+""
+],
+[
+"I_HiHiAlarm",
+"in",
+"DI375.DBD0",
+"DI375.DBD0"
+],
+[
+"I_HiWarn",
+"in",
+"DI375.DBD4",
+"DI375.DBD4"
+],
+[
+"I_LoWarn",
+"in",
+"DI375.DBD8",
+"DI375.DBD8"
+],
+[
+"I_LoLoAlarm",
+"in",
+"DI375.DBD12",
+"DI375.DBD12"
+],
+[
+"Q_Status",
+"out",
+"DI475.DBB0",
+"DI475.DBB0"
+],
+[
+"IQ_ScaledValue",
+"in",
+"DI375.DBD16",
+"DI375.DBD16"
+],
+[
+"IQ_ScaledValue",
+"out",
+"DI375.DBD16",
+"DI375.DBD16"
+]
+],
+"operand": "#raq1",
+"multi": true,
+"instance": null
+},
+{
+"block": "OB1",
+"hex": "100341600020fb7cfb7900d2fe6f001cfe0b8400000075d2fe6b001c005000004160001a7e5200027e660018fb7c1004",
+"temps": {
+"0": [
+"OB1_EV_CLASS",
+1
+],
+"1": [
+"OB1_SCAN_1",
+1
+],
+"2": [
+"OB1_PRIORITY",
+1
+],
+"3": [
+"OB1_OB_NUMBR",
+1
+],
+"4": [
+"OB1_RESERVED_1",
+1
+],
+"5": [
+"OB1_RESERVED_2",
+1
+],
+"6": [
+"OB1_PREV_CYCLE",
+2
+],
+"8": [
+"OB1_MIN_CYCLE",
+2
+],
+"10": [
+"OB1_MAX_CYCLE",
+2
+],
+"12": [
+"OB1_DATE_TIME",
+8
+],
+"20": [
+"Ignore",
+2
+],
+"22": [
+"length",
+2
+],
+"24": [
+"tempint",
+2
+],
+"26.0": [
+"InMaster",
+0
+],
+"26.1": [
+"tempbit1",
+0
+],
+"26.2": [
+"tempbit2",
+0
+],
+"27": [
+"tempbyte",
+1
+]
+},
+"statics": {},
+"callee_key": "FB210",
+"callee": {
+"order": [
+[
+"Master",
+"VAR_OUTPUT",
+"BOOL"
+],
+[
+"Return_Val",
+"VAR_OUTPUT",
+"INT"
+]
+],
+"statics": {
+"0.0": [
+"Master",
+0
+],
+"2": [
+"Return_Val",
+2
+],
+"4.0": [
+"Busy",
+0
+],
+"6": [
+"N_DR",
+2
+],
+"8.0": [
+"Rack_Number_1",
+0
+],
+"8.1": [
+"Rack_Number_2",
+0
+],
+"8.2": [
+"CPU_Status",
+0
+],
+"8.3": [
+"Res1",
+0
+],
+"8.4": [
+"Res2",
+0
+],
+"8.5": [
+"Res3",
+0
+],
+"8.6": [
+"Res4",
+0
+],
+"9": [
+"LED_ID",
+1
+],
+"10.0": [
+"LED_On",
+0
+],
+"10.1": [
+"res5",
+0
+],
+"10.2": [
+"res6",
+0
+],
+"10.3": [
+"res7",
+0
+],
+"10.4": [
+"res8",
+0
+],
+"10.5": [
+"res9",
+0
+],
+"10.6": [
+"res10",
+0
+],
+"10.7": [
+"res11",
+0
+],
+"11.0": [
+"Flashing_Fast",
+0
+],
+"11.1": [
+"Flashing_Slow",
+0
+],
+"11.2": [
+"res12",
+0
+],
+"11.3": [
+"res13",
+0
+],
+"11.4": [
+"res14",
+0
+],
+"11.5": [
+"res15",
+0
+],
+"11.6": [
+"res16",
+0
+],
+"11.7": [
+"res17",
+0
+]
+}
+},
+"expected": [
+[
+"Master",
+"out",
+"#InMaster",
+""
+],
+[
+"Return_Val",
+"out",
+"#tempint",
+""
+]
+],
+"operand": "FB210, DB210",
+"multi": false,
+"instance": 210
+}
+]

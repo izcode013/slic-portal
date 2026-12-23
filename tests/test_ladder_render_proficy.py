@@ -29,7 +29,7 @@ def _ir():
 
 
 def _sheet(which: str) -> str:
-    html, _height = ladder.sheet_html({}, which, ir=_ir())
+    html, _height = ladder.sheet_html({}, which, ir=_ir(), view="grid")
     return html
 
 
@@ -108,7 +108,7 @@ def test_aa_rung3_move_boxes_and_operands():
     rung = _rung_html(html, 3)
     boxes = _boxes(rung, instruction="MOVE_INT")
     assert len(boxes) == 3
-    assert [b["col"] for b in boxes] == [2, 6, 10]
+    assert [b["col"] for b in boxes] == [2, 5, 8]  # vendor columns, as stored in the golden JSON
     assert all(b["width"] == ladder._GRID_W for b in boxes)
     box1 = boxes[0]
     ins = [op for op in _ops(rung, "in") if op["tag"] == "AI1006"]
@@ -230,7 +230,7 @@ def test_render_pngs_with_playwright():
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1400, "height": 900})
         for which, rungs in targets.items():
-            html, _height = ladder.sheet_html({}, which, ir=_ir())
+            html, _height = ladder.sheet_html({}, which, ir=_ir(), view="grid")
             if rungs:
                 keep = []
                 for number in rungs:

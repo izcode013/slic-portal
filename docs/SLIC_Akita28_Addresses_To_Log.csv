@@ -1,0 +1,251 @@
+﻿Priority,Address,Tag name,Type,Kind,Group,Units / comment (from program),Used in blocks,Used in networks,Where used (first 4 blocks)
+1,M100.0,HMI_AlarmAckAll,BOOL,bit,Stop / alarm / safety / permissive,,24,45,"OB1 MainSweep NW23; FB1 XducerInputScale NW11,12; FB2 XducerCalibration NW6; FB3 RTD_InputScale NW11,12"
+2,M11.0,DW_BrakesSetFBK,BOOL,bit,Stop / alarm / safety / permissive,,17,43,"OB1 MainSweep NW17; FB16 DW_Throttle NW10,24; FB19 FreeFallDetection NW5,6; FB20 BrakeControl NW3,7,8,9"
+3,M337.1,DWA_VectRunning,BOOL,bit,Stop / alarm / safety / permissive,,12,20,"OB1 MainSweep NW28; FB20 BrakeControl NW10,12,17,27; FB23 DW_BrakeBurnish NW1,2; FB24 DW_TorqueTest NW1,2"
+4,M200.2,DW_ImmediateStop,BOOL,bit,Stop / alarm / safety / permissive,,7,12,"FB16 DW_Throttle NW24; FB20 BrakeControl NW11,13,17,27; FB23 DW_BrakeBurnish NW1,2; FB24 DW_TorqueTest NW1,22"
+5,M13.4,InBrakeTestMode,BOOL,bit,Stop / alarm / safety / permissive,,6,17,"FB20 BrakeControl NW5,6,7,13; FB23 DW_BrakeBurnish NW1,4; FB24 DW_TorqueTest NW2,5,21,22; FB32 DW Torque NW9,14"
+6,M333.1,MP2A_VectRunning,BOOL,bit,Stop / alarm / safety / permissive,,6,16,"OB1 MainSweep NW26; FB34 RunTimeTimers NW18; FB111 MP_Global NW3,4,11,13; FB157 DI_MP2 NW2"
+7,M331.1,MP1A_VectRunning,BOOL,bit,Stop / alarm / safety / permissive,,6,16,"OB1 MainSweep NW26; FB34 RunTimeTimers NW12; FB111 MP_Global NW1,2,11,13; FB156 DI_MP1 NW2"
+8,M17.1,DW_TrqProveFail,BOOL,bit,Stop / alarm / safety / permissive,,6,12,"FB16 DW_Throttle NW24; FB20 BrakeControl NW13,17,18,19; FB30 AutoDriller NW2,6; FB71 Reaming Control NW2"
+9,M309.6,DW_ESD_PH_ACT,BOOL,bit,Stop / alarm / safety / permissive,,6,7,"FB20 BrakeControl NW10,11; FB23 DW_BrakeBurnish NW1; FB24 DW_TorqueTest NW1; FB36 SlipAndCut NW1"
+10,M1.2,TT_Running,BOOL,bit,Stop / alarm / safety / permissive,,5,28,"FB16 DW_Throttle NW10,11,12,13; FB20 BrakeControl NW10,27; FB24 DW_TorqueTest NW5,8,9,11; FB32 DW Torque NW16"
+11,M0.7,ReamingRunning,BOOL,bit,Stop / alarm / safety / permissive,,5,21,"FB16 DW_Throttle NW10,11,12,15; FB20 BrakeControl NW28; FB71 Reaming Control NW2,3,5,6; FB72 DW_AutoTrip NW2,3"
+12,M200.1,DW_AlarmStop,BOOL,bit,Stop / alarm / safety / permissive,,5,9,"FB16 DW_Throttle NW24; FB20 BrakeControl NW10,11,13,17; FB30 AutoDriller NW2; FB71 Reaming Control NW2"
+13,DB104.DBD124,DB104.IntSWFloorHeight,REAL,number,Stop / alarm / safety / permissive,in mm,5,6,"FB15 ICS and Speed Control NW33,34; FB52 LowerSlowDownZone NW4; FB61 Crown/Floor Saver NW6; FB135 AI_HMI NW2"
+14,M202.0,InFloorLimit,BOOL,bit,Stop / alarm / safety / permissive,,5,5,FB20 BrakeControl NW10; FB30 AutoDriller NW2; FB61 Crown/Floor Saver NW7; FB71 Reaming Control NW2
+15,M27.0,DW_AutoTripRunning,BOOL,bit,Stop / alarm / safety / permissive,,4,11,"FB16 DW_Throttle NW11; FB71 Reaming Control NW2; FB72 DW_AutoTrip NW2,5,6,16; FB155 DI_HMI NW10,11,12"
+16,M119.0,HMI_ADS_TDT_Enable,BOOL,bit,Stop / alarm / safety / permissive,,4,5,"FB21 WOB_ADS_PID NW32; FB30 AutoDriller NW23; FB60 TD Torq Component PID NW5,9; FB155 DI_HMI NW18"
+17,M101.4,HMI_SlipCutEnable,BOOL,bit,Stop / alarm / safety / permissive,,4,4,FB20 BrakeControl NW24; FB22 DrumPosSpeed NW9; FB36 SlipAndCut NW2; FB155 DI_HMI NW3
+18,M339.1,TD_VectRunning,BOOL,bit,Stop / alarm / safety / permissive,,4,4,OB1 MainSweep NW28; FB34 RunTimeTimers NW6; FB90 DW Enable NW17; FB141 DI_DW NW20
+19,M203.0,InCrownLimit,BOOL,bit,Stop / alarm / safety / permissive,,4,4,FB20 BrakeControl NW10; FB61 Crown/Floor Saver NW4; FB71 Reaming Control NW2; FB72 DW_AutoTrip NW2
+20,DB104.DBD300,DB104.UpperSlowDownSpeedLimit,REAL,number,Stop / alarm / safety / permissive,in rpm,3,12,"FB55 UpperSlowDownZone NW2,6,8; FB62 HMI_SettingSaveLoad NW3,4,7,8; FB135 AI_HMI NW10"
+21,M119.1,HMI_ADS_WOB_Enable,BOOL,bit,Stop / alarm / safety / permissive,,3,8,"FB21 WOB_ADS_PID NW8,9,17,21; FB30 AutoDriller NW20,21; FB155 DI_HMI NW16"
+22,DB101.DBD108,DB101.MP_PwrLimitSpeedTrim,REAL,number,Stop / alarm / safety / permissive,in 0-1,3,6,"FB35 PowerLimit NW29,30,31,32; FB93 MP1 Enable NW11; FB94 MP2 Enable NW11"
+23,M103.3,HMI_ADSPressEnable,BOOL,bit,Stop / alarm / safety / permissive,,3,5,"FB21 WOB_ADS_PID NW24,29,32; FB30 AutoDriller NW22; FB155 DI_HMI NW17"
+24,M19.5,ADS_PressLimitACT,BOOL,bit,Stop / alarm / safety / permissive,,3,4,"FB21 WOB_ADS_PID NW23; FB30 AutoDriller NW22,24; FB195 DQ_HMI NW3"
+25,M100.2,HMI_DW_CrownOVRD,BOOL,bit,Stop / alarm / safety / permissive,,3,4,"FB61 Crown/Floor Saver NW4; FB155 DI_HMI NW55,56; FC21 SetpointsCalculations NW7"
+26,DB1000.DBD16,DB1000.DW_PermCrownHeight,REAL,number,Stop / alarm / safety / permissive,in mm,3,4,"FB61 Crown/Floor Saver NW1,2; FB135 AI_HMI NW1; FB175 AQ_HMI NW1"
+27,DB104.DBD120,DB104.IntSWCrownHeight,REAL,number,Stop / alarm / safety / permissive,in mm,3,4,"FB61 Crown/Floor Saver NW1,2; FB135 AI_HMI NW1; FB175 AQ_HMI NW1"
+28,M333.3,MP2A_VectFault,BOOL,bit,Stop / alarm / safety / permissive,,3,3,FB111 MP_Global NW16; FB157 DI_MP2 NW4; FB197 DQ_MP2 NW2
+29,M337.3,DWA_VectFault,BOOL,bit,Stop / alarm / safety / permissive,,3,3,FB20 BrakeControl NW11; FB141 DI_DW NW4; FB181 DQ_DW NW2
+30,M19.7,ADS_ROPLimitACT,BOOL,bit,Stop / alarm / safety / permissive,,3,3,OB34 50ms Interrupt NW5; FB30 AutoDriller NW24; FB195 DQ_HMI NW2
+31,M331.3,MP1A_VectFault,BOOL,bit,Stop / alarm / safety / permissive,,3,3,FB111 MP_Global NW15; FB156 DI_MP1 NW4; FB196 DQ_MP1 NW2
+32,M100.3,HMI_DW_FloorSaveOVRD,BOOL,bit,Stop / alarm / safety / permissive,,3,3,FB61 Crown/Floor Saver NW7; FB155 DI_HMI NW57; FC21 SetpointsCalculations NW7
+33,M313.1,DW_Enable_NO,BOOL,bit,Stop / alarm / safety / permissive,,3,3,FB20 BrakeControl NW12; FB90 DW Enable NW3; FB141 DI_DW NW30
+34,DB104.DBD304,DB104.UncalSpeedLimit,REAL,number,Stop / alarm / safety / permissive,in rpm,3,3,FB16 DW_Throttle NW15; FB55 UpperSlowDownZone NW8; FB135 AI_HMI NW30
+35,M335.1,MP3A_VectRunning,BOOL,bit,Stop / alarm / safety / permissive,,2,10,"FB111 MP_Global NW5,6,11,13; FC14 MP_PowerLimit NW1,2,3,4"
+36,M14.0,TorqueTestFailed,BOOL,bit,Stop / alarm / safety / permissive,,2,7,"FB24 DW_TorqueTest NW4,9,13,19; FB195 DQ_HMI NW25"
+37,M101.6,HMI_BrakeTrqTestStart,BOOL,bit,Stop / alarm / safety / permissive,,2,7,"FB24 DW_TorqueTest NW4,5,13,14; FB155 DI_HMI NW48"
+38,M130.6,DW_AutoTripMoveDwnREQ,BOOL,bit,Stop / alarm / safety / permissive,,2,6,"FB72 DW_AutoTrip NW15,16,26,27; FB155 DI_HMI NW12"
+39,M130.5,DW_AutoTripMoveUpREQ,BOOL,bit,Stop / alarm / safety / permissive,,2,6,"FB72 DW_AutoTrip NW15,16,26,27; FB155 DI_HMI NW11"
+40,M49.4,DW_AutoTripLowerComplete,BOOL,bit,Stop / alarm / safety / permissive,,2,6,"FB72 DW_AutoTrip NW23,25,26,27; FB155 DI_HMI NW12"
+41,M49.3,DW_AutoTripHoistComplete,BOOL,bit,Stop / alarm / safety / permissive,,2,6,"FB72 DW_AutoTrip NW12,14,15,16; FB155 DI_HMI NW11"
+42,M109.7,HMI_TT_Enable,BOOL,bit,Stop / alarm / safety / permissive,,2,5,"FB24 DW_TorqueTest NW2,3,13,22; FB155 DI_HMI NW47"
+43,M110.5,HMI_TT_FailAck,BOOL,bit,Stop / alarm / safety / permissive,,2,5,"FB24 DW_TorqueTest NW13,17,23,24; FB155 DI_HMI NW99"
+44,DB104.DBD476,DB104.AutoTripHiHeightSP,REAL,number,Stop / alarm / safety / permissive,in mm,2,5,"FB72 DW_AutoTrip NW1,11,13,15; FB135 AI_HMI NW17"
+45,DB104.DBD480,DB104.AutoTripLoHeightSP,REAL,number,Stop / alarm / safety / permissive,in mm,2,5,"FB72 DW_AutoTrip NW1,22,24,26; FB135 AI_HMI NW18"
+46,M49.0,DW_AutoTripReady,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"FB72 DW_AutoTrip NW2,4,5; FB155 DI_HMI NW10"
+47,M0.4,DW_Brake1Engaged,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"FB19 FreeFallDetection NW6; FB20 BrakeControl NW1,3,7"
+48,M212.1,PowerLimitDW,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"FB32 DW Torque NW10; FB35 PowerLimit NW30,33,34"
+49,M29.1,TorqueTestReady,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"FB24 DW_TorqueTest NW1,2,3; FB155 DI_HMI NW47"
+50,M5.2,ADS_NormalStop,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"FB20 BrakeControl NW12; FB30 AutoDriller NW5,6,8"
+51,M29.2,BrakeBurnRotMotor,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"OB32 1s Interrupt NW4; FB23 DW_BrakeBurnish NW5,8,11"
+52,M0.6,ReamingReady,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"FB71 Reaming Control NW2,4,5; FB155 DI_HMI NW9"
+53,M313.2,RigHPU_RunningFB,BOOL,bit,Stop / alarm / safety / permissive,,2,4,"FB149 DI_MCC_Comm NW33; FB192 DQ_DrillFloor NW4,5,6"
+54,DB104.DBD260,DB104.ICS_SpeedLimit1,REAL,number,Stop / alarm / safety / permissive,in rpm,2,4,"FB15 ICS and Speed Control NW30,32,35; FB16 DW_Throttle NW13"
+55,DB104.DBD264,DB104.ICS_SpeedLimit2,REAL,number,Stop / alarm / safety / permissive,in rpm,2,4,"FB15 ICS and Speed Control NW30,32,36; FB16 DW_Throttle NW14"
+56,M28.6,BB_Ready,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB23 DW_BrakeBurnish NW1,2; FB155 DI_HMI NW43"
+57,M49.1,DW_AutoTripKickout,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB72 DW_AutoTrip NW2,3; FB155 DI_HMI NW10"
+58,M106.4,HMI_MP_SyncEnable,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB111 MP_Global NW11; FB155 DI_HMI NW23,32"
+59,M28.2,TorqueProvingReady,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB20 BrakeControl NW17,18; FB195 DQ_HMI NW4"
+60,M19.6,ADS_WOBLimitACT,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB30 AutoDriller NW21,24; FB195 DQ_HMI NW1"
+61,M200.5,ADS_AlarmStop,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB20 BrakeControl NW10; FB30 AutoDriller NW3,8"
+62,M5.7,ADS_Ready,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB30 AutoDriller NW2,6; FB155 DI_HMI NW13"
+63,M3.4,DW_SlipCutReady,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB36 SlipAndCut NW1,2; FB155 DI_HMI NW3"
+64,M109.6,HMI_BB_Enable,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB23 DW_BrakeBurnish NW2,3; FB155 DI_HMI NW43"
+65,M204.4,FreeFallWhileBrakeSet,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB19 FreeFallDetection NW5,6; FB20 BrakeControl NW11"
+66,M200.3,ICS_AlarmStop,BOOL,bit,Stop / alarm / safety / permissive,,2,3,"FB15 ICS and Speed Control NW38,39; FB20 BrakeControl NW10"
+67,DB104.DBD0,DB104.HookLoadAve,REAL,number,Process value,in daN,13,21,"OB34 50ms Interrupt NW14; FB15 ICS and Speed Control NW5,6,8; FB17 DW Safe Limits NW2,10; FB20 BrakeControl NW20"
+68,DB104.DBD252,DB104.DWData_NumOfLines,REAL,number,Process value,in PU,12,34,"OB1 MainSweep NW17; FB15 ICS and Speed Control NW20,21,23,31; FB17 DW Safe Limits NW3; FB20 BrakeControl NW22"
+69,DB104.DBD104,DB104.GearRatioEffective,REAL,number,Process value,PU,11,24,"FB15 ICS and Speed Control NW3,20,21,31; FB17 DW Safe Limits NW3; FB20 BrakeControl NW21,22; FB22 DrumPosSpeed NW17"
+70,DB106.DBD136,DB106.DWA_VectSpeedFBK,REAL,number,Process value,in rpm,11,16,"FB15 ICS and Speed Control NW37,39; FB19 FreeFallDetection NW11; FB20 BrakeControl NW14; FB22 DrumPosSpeed NW16"
+71,DB104.DBD188,DB104.DrumDiameterEff,REAL,number,Process value,in mm,10,16,"FB15 ICS and Speed Control NW4,31; FB17 DW Safe Limits NW2; FB20 BrakeControl NW20; FB22 DrumPosSpeed NW15,16"
+72,DB1000.DBD24,DB1000.DWMotorMaxRPM,REAL,number,Process value,in rpm,9,23,"FB4 JoyStickScale NW1,10; FB15 ICS and Speed Control NW31,32; FB16 DW_Throttle NW1,3,15,26; FB52 LowerSlowDownZone NW6,9,11,13"
+73,DB104.DBD112,DB104.BlockHeightLower,REAL,number,Process value,in mm,9,18,"FB15 ICS and Speed Control NW26,29,35,36; FB22 DrumPosSpeed NW81,82; FB30 AutoDriller NW2,4; FB52 LowerSlowDownZone NW6,16"
+74,DB1002.DBD68,DB1002.PSIPerKilopascal,REAL,number,Process value,PSI/kPA,7,16,"FB121 AI_DW NW21,22,23,30; FB123 AI_Gen1 NW13,25; FB124 AI_Gen2 NW13,25; FB125 AI_Gen3 NW13,25"
+75,DB105.DBD24,DB105.ROP_SP,REAL,number,Process value,in m/hr,6,11,"OB35 100ms Interrupt NW5; FB21 WOB_ADS_PID NW8,9,15,17; FB30 AutoDriller NW13; FB60 TD Torq Component PID NW5"
+76,DB104.DBD116,DB104.BlockHeightUpper,REAL,number,Process value,in mm,6,11,"FB55 UpperSlowDownZone NW3,12; FB61 Crown/Floor Saver NW1,3; FB71 Reaming Control NW7,18; FB72 DW_AutoTrip NW12,14,15"
+77,DB104.DBD108,DB104.BlockSpeed,REAL,number,Process value,in mm/m,5,9,"OB34 50ms Interrupt NW7; OB35 100ms Interrupt NW11; FB22 DrumPosSpeed NW18; FB53 Bridge/Overpull Protect NW4,22,23,24"
+78,FC93,Scale_Analog,FC     93,number,Process value,,5,6,"FB1 XducerInputScale NW1; FB4 JoyStickScale NW2,3; FB10 AnaOut NW1; FB11 RealInputScale NW1"
+79,DB104.DBD244,DB104.DW_Data_LineDiameter,REAL,number,Process value,in mm,5,6,"OB1 MainSweep NW17; FB22 DrumPosSpeed NW2,13; FB54 Driller Controlled Speed NW1; FB135 AI_HMI NW32"
+80,DB104.DBD248,DB104.DWData_MaxHookLoad,REAL,number,Process value,in daN,5,5,OB1 MainSweep NW17; FB17 DW Safe Limits NW10; FB53 Bridge/Overpull Protect NW9; FB135 AI_HMI NW34
+81,DB104.DBD256,DB104.DWData_NumWrapsPerLayer,REAL,number,Process value,in PU,4,9,"OB1 MainSweep NW17; FB22 DrumPosSpeed NW11,12,20,21; FB135 AI_HMI NW33; FC21 SetpointsCalculations NW8"
+82,DB104.DBD164,DB104.DrumTorque,REAL,number,Process value,in Nm,4,6,"FB24 DW_TorqueTest NW15,18,25; FB155 DI_HMI NW48; FB175 AQ_HMI NW1; FC21 SetpointsCalculations NW3"
+83,DB104.DBD412,DB104.DW_MotorSpeedFBK,REAL,number,Process value,in rpm,4,6,"FB15 ICS and Speed Control NW1,35,36; FB52 LowerSlowDownZone NW16; FB55 UpperSlowDownZone NW12; FC21 SetpointsCalculations NW1"
+84,DB102.DBD72,DB102.Gen1_PwrReal,REAL,number,Process value,in kW,4,6,"FB29 kW_Hrs NW1; FB35 PowerLimit NW2,19; FB48 PMS NW13; FB123 AI_Gen1 NW1,2"
+85,DB102.DBD76,DB102.Gen2_PwrReal,REAL,number,Process value,in kW,4,6,"FB29 kW_Hrs NW3; FB35 PowerLimit NW2,20; FB48 PMS NW13; FB124 AI_Gen2 NW1,2"
+86,DB102.DBD80,DB102.Gen3_PwrReal,REAL,number,Process value,in kW,4,6,"FB29 kW_Hrs NW5; FB35 PowerLimit NW2,21; FB48 PMS NW13; FB125 AI_Gen3 NW1,2"
+87,DB102.DBD24,DB102.Gen1_kW_Hrs,REAL,number,Process value,,4,5,"OB1 MainSweep NW17; OB35 100ms Interrupt NW10; FB29 kW_Hrs NW1,2; FB175 AQ_HMI NW1"
+88,DB102.DBD28,DB102.Gen2_kW_Hrs,REAL,number,Process value,,4,5,"OB1 MainSweep NW17; OB35 100ms Interrupt NW10; FB29 kW_Hrs NW3,4; FB175 AQ_HMI NW1"
+89,DB102.DBD32,DB102.Gen3_kW_Hrs,REAL,number,Process value,,4,5,"OB1 MainSweep NW17; OB35 100ms Interrupt NW10; FB29 kW_Hrs NW5,6; FB175 AQ_HMI NW1"
+90,DB1002.DBD100,DB1002.GallonPerLiter,REAL,number,Process value,gal/l,4,4,FB123 AI_Gen1 NW26; FB124 AI_Gen2 NW26; FB125 AI_Gen3 NW26; FB175 AQ_HMI NW1
+91,DB1001.DBD42,DB1001.MP_RefSpeed,REAL,number,Process value,in rpm,4,4,FB136 AI_MP1 NW11; FB137 AI_MP2 NW11; FB176 AQ_MP1 NW1; FB177 AQ_MP2 NW1
+92,DB106.DBD140,DB106.DWA_VectTorqueFBK,REAL,number,Process value,in Nm,4,4,FB20 BrakeControl NW25; FB31 DW Hoist/Acc Pwr Limit NW5; FB121 AI_DW NW12; FC21 SetpointsCalculations NW3
+93,DB104.DBD368,DB104.DrumEnc1SpeedCalc,REAL,number,Process value,in rpm,4,4,FB19 FreeFallDetection NW1; FB24 DW_TorqueTest NW20; FB88 DrumSpeedCalc NW1; FB175 AQ_HMI NW1
+94,DB104.DBD372,DB104.DrumEnc2SpeedCalc,REAL,number,Process value,in rpm,4,4,FB19 FreeFallDetection NW2; FB24 DW_TorqueTest NW20; FB88 DrumSpeedCalc NW2; FB175 AQ_HMI NW1
+95,DB104.DBD536,DB104.DW_BlockPlusLinks,REAL,number,Process value,in mm,4,4,FB22 DrumPosSpeed NW83; FB71 Reaming Control NW2; FB72 DW_AutoTrip NW2; FB175 AQ_HMI NW1
+96,DB103.DBD40,DB103.TD_QuillTorqueFBK,REAL,number,Process value,in ft lbs (Quill),4,4,OB32 1s Interrupt NW3; FB60 TD Torq Component PID NW3; FB122 AI_TD NW10; FB175 AQ_HMI NW1
+97,DB101.DBD96,DB101.MP1_ThrottleSP,REAL,number,Process value,in SPM,4,4,FB46 MP_KickOut_OPAvoid NW1; FB111 MP_Global NW10; FB135 AI_HMI NW46; FB136 AI_MP1 NW16
+98,DB101.DBD100,DB101.MP2_ThrottleSP,REAL,number,Process value,in SPM,4,4,FB46 MP_KickOut_OPAvoid NW1; FB111 MP_Global NW10; FB135 AI_HMI NW47; FB137 AI_MP2 NW16
+99,DB105.DBD20,DB105.WOB_SP,REAL,number,Process value,in daN,3,9,"FB21 WOB_ADS_PID NW9,10,12,14; FB30 AutoDriller NW10,14,20; FB135 AI_HMI NW21"
+100,DB1003.DBD6,DB1003.MP_GearRatio,REAL,number,Process value,in PU,3,7,"FB49 MP_Syncronize NW13; FB50 MP_Throttle NW9,10,11; FB111 MP_Global NW1,3,5"
+101,DB105.DBD76,DB105.DerivitiveGain,REAL,number,Process value,in PU,3,6,"OB35 100ms Interrupt NW4,6,7,8; FB21 WOB_ADS_PID NW9; FB31 DW Hoist/Acc Pwr Limit NW6"
+102,DB104.DBD140,DB104.LowerSlowDownEnd,REAL,number,Process value,in mm,3,6,"FB52 LowerSlowDownZone NW3,4,6,16; FB135 AI_HMI NW6; FB175 AQ_HMI NW1"
+103,DB101.DBD200,DB101.OverPressureSpeedScale,REAL,number,Process value,in 0-1,3,6,"FB46 MP_KickOut_OPAvoid NW3,4,5,6; FB93 MP1 Enable NW11; FB94 MP2 Enable NW11"
+104,DB101.DBD204,DB101.StandPipePressAve,REAL,number,Process value,in kPA,3,6,"FB46 MP_KickOut_OPAvoid NW1,2; FB111 MP_Global NW7,8,9; FB175 AQ_HMI NW1"
+105,DB106.DBD160,DB106.DWB_VectSpeedFBK,REAL,number,Process value,in rpm,3,5,"FB19 FreeFallDetection NW11; FB61 Crown/Floor Saver NW5,8; FB71 Reaming Control NW7,9"
+106,DB105.DBD72,DB105.ROP_ActualFBK,REAL,number,Process value,in m/hr,3,5,"OB32 1s Interrupt NW7,11; FB30 AutoDriller NW18,19; FB175 AQ_HMI NW1"
+107,DB101.DBD112,DB101.MP1_SPM_VFDCalc,REAL,number,Process value,in stroke/min,3,5,"FB83 MP_PressFlowStrokeCalc NW3; FB111 MP_Global NW1,2,15; FB175 AQ_HMI NW1"
+108,DB101.DBD116,DB101.MP2_SPM_VFDCalc,REAL,number,Process value,in strokes/min,3,5,"FB83 MP_PressFlowStrokeCalc NW3; FB111 MP_Global NW3,4,16; FB175 AQ_HMI NW1"
+109,DB105.DBD40,DB105.ROP_MinimumSP,REAL,number,Process value,in m/hr,3,4,"FB21 WOB_ADS_PID NW7; FB69 ADS_NaturalROP NW1,3; FB135 AI_HMI NW25"
+110,DB104.DBD132,DB104.UpperSlowDownEnd,REAL,number,Process value,in mm,3,4,"FB55 UpperSlowDownZone NW2,12; FB135 AI_HMI NW3; FB175 AQ_HMI NW1"
+111,DB104.DBD288,DB104.BT_SpeedSP,REAL,number,Process value,in rpm(motor),3,4,"FB16 DW_Throttle NW21,22; FB23 DW_BrakeBurnish NW13; FB24 DW_TorqueTest NW29"
+112,DB102.DBD36,DB102.Gen4_kW_Hrs,REAL,number,Process value,,3,4,"OB35 100ms Interrupt NW10; FB29 kW_Hrs NW7,8; FB175 AQ_HMI NW1"
+113,DB101.DBD120,DB101.MP3_SPM_VFDCalc,REAL,number,Process value,in strokes/min,3,4,"FB83 MP_PressFlowStrokeCalc NW3; FB111 MP_Global NW5,6; FB175 AQ_HMI NW1"
+114,DB101.DBD188,DB101.PumpDiffPress,REAL,number,Process value,in kPA,3,4,"FB21 WOB_ADS_PID NW24,29; FB111 MP_Global NW9; FB175 AQ_HMI NW1"
+115,DB1000.DBD0,DB1000.DW_MotorNameplateTrq,REAL,number,Process value,in Nm,3,3,FB17 DW Safe Limits NW4; FB115 DWADS_PROT_Global NW7; FB161 AQ_DW NW2
+116,DB1000.DBD40,DB1000.DW_Inertia,REAL,number,Process value,in kg*m^2,3,3,FB15 ICS and Speed Control NW3; FB31 DW Hoist/Acc Pwr Limit NW6; FB86 HookloadFromTorque NW4
+117,DB106.DBD164,DB106.DWB_VectTorqueFBK,REAL,number,Process value,in Nm,3,3,FB20 BrakeControl NW25; FB31 DW Hoist/Acc Pwr Limit NW5; FC21 SetpointsCalculations NW3
+118,DB105.DBD4,DB105.ADS_WOB_Gain,REAL,number,Process value,,3,3,FB21 WOB_ADS_PID NW1; FB60 TD Torq Component PID NW1; FB135 AI_HMI NW27
+119,DB104.DBD4,DB104.WOB,REAL,number,Process value,in daN,3,3,OB35 100ms Interrupt NW4; FB21 WOB_ADS_PID NW5; FB80 LoadCellCalc NW7
+120,DB104.DBD100,DB104.DrumSpeedFBK,REAL,number,Process value,in rpm,3,3,FB19 FreeFallDetection NW4; FB84 TonMileCalc NW1; FB88 DrumSpeedCalc NW4
+121,DB104.DBD176,DB104.SpeedReference,REAL,number,Process value,in rpm,3,3,FB16 DW_Throttle NW27; FB19 FreeFallDetection NW6; FB161 AQ_DW NW1
+122,DB104.DBD400,DB104.DW_Encoder1DWord,DWORD,number,Process value,in pulses,3,3,OB1 MainSweep NW17; FB22 DrumPosSpeed NW5; FC60 EncoderFunctions NW3
+123,DB104.DBD404,DB104.DW_Encoder2DWord,DWORD,number,Process value,in pulses,3,3,OB1 MainSweep NW17; FB22 DrumPosSpeed NW6; FC60 EncoderFunctions NW4
+124,DB104.DBD428,DB104.DT_ElapsedTime,REAL,number,Process value,in seconds,3,3,OB32 1s Interrupt NW4; FB23 DW_BrakeBurnish NW6; FB175 AQ_HMI NW1
+125,DB102.DBD356,DB102.Gen_PowerUse,REAL,number,Process value,in 0-100%,3,3,FB31 DW Hoist/Acc Pwr Limit NW1; FB35 PowerLimit NW18; FB175 AQ_HMI NW1
+126,DB102.DBD472,DB102.Gen1_Freq_HzReal,REAL,number,Process value,,3,3,FB123 AI_Gen1 NW6; FB124 AI_Gen2 NW6; FB125 AI_Gen3 NW6
+127,DB1000.DBD56,DB1000.DW_DrumDiameter,REAL,number,Process value,in mm,2,15,"FB22 DrumPosSpeed NW15,39,42,45; FB54 Driller Controlled Speed NW1"
+128,FC4,Dword to Dint,FC      4,number,Process value,,2,11,"FB22 DrumPosSpeed NW5,6; FB45 AlarmNotify NW1,2,3,4"
+129,DB1004.DBD22,DB1004.EngineRatedRealPower,REAL,number,Process value,in kW,2,10,"FB35 PowerLimit NW13,20,21,23; FB48 PMS NW15,16,17,18"
+130,DB105.DBD12,DB105.NaturalROP,REAL,number,Process value,in m/hr,2,8,"FB21 WOB_ADS_PID NW6; FB69 ADS_NaturalROP NW10,11,12,13"
+131,DB104.DBD156,DB104.OverPullOffsetSP,REAL,number,Process value,in daN (ABS),2,7,"FB53 Bridge/Overpull Protect NW8,9,11,12; FB175 AQ_HMI NW1"
+132,DB104.DBD160,DB104.BridgeProtOffsetSP,REAL,number,Process value,in daN (ABS),2,6,"FB53 Bridge/Overpull Protect NW8,10,17,18; FB175 AQ_HMI NW1"
+133,DB102.DBD404,DB102.GenA_PL_AcceptedPriority,REAL,number,Process value,,2,6,"FB175 AQ_HMI NW1; FC30 PMS_GenPrioritySelect NW2,3,4,5"
+134,DB102.DBD408,DB102.GenB_PL_AcceptedPriority,REAL,number,Process value,,2,6,"FB175 AQ_HMI NW1; FC30 PMS_GenPrioritySelect NW2,7,8,9"
+135,DB102.DBD412,DB102.GenC_PL_AcceptedPriority,REAL,number,Process value,,2,6,"FB175 AQ_HMI NW1; FC30 PMS_GenPrioritySelect NW2,11,12,13"
+136,DB102.DBD416,DB102.Gend_PL_AcceptedPriority,REAL,number,Process value,,2,6,"FB175 AQ_HMI NW1; FC30 PMS_GenPrioritySelect NW2,15,16,17"
+137,DB1000.DBD4,DB1000.DW_MotorMaximumTrq,REAL,number,Process value,in Nm,2,5,"FB32 DW Torque NW2,9,13,14; FB161 AQ_DW NW2"
+138,DB1000.DBD8,DB1000.DW_RatedMotorRPM,REAL,number,Process value,in rpm,2,5,"FB15 ICS and Speed Control NW30; FB32 DW Torque NW3,4,7,8"
+139,DB105.DBD44,DB105.ROP_Ave50Cycle1Sec,REAL,number,Process value,in m/hr,2,5,"OB32 1s Interrupt NW7; FB69 ADS_NaturalROP NW11,12,13,14"
+140,DB104.DBD60,DB104.ReamingHiHeightSP,REAL,number,Process value,in mm,2,5,"FB71 Reaming Control NW1,7,11,17; FB135 AI_HMI NW12"
+141,DB104.DBD64,DB104.ReamingLoHeightSP,REAL,number,Process value,in mm,2,5,"FB71 Reaming Control NW1,9,11,15; FB135 AI_HMI NW11"
+142,DB102.DBD436,DB102.Gen1_PL_Priority,REAL,number,Process value,,2,5,"FB35 PowerLimit NW36; FC30 PMS_GenPrioritySelect NW3,7,11,15"
+143,DB102.DBD440,DB102.Gen2_PL_Priority,REAL,number,Process value,,2,5,"FB35 PowerLimit NW36; FC30 PMS_GenPrioritySelect NW4,8,12,16"
+144,DB102.DBD444,DB102.Gen3_PL_Priority,REAL,number,Process value,,2,5,"FB35 PowerLimit NW36; FC30 PMS_GenPrioritySelect NW5,9,13,17"
+145,DB102.DBD448,DB102.Gen4_PL_Priority,REAL,number,Process value,,2,5,"FB35 PowerLimit NW36; FC30 PMS_GenPrioritySelect NW6,10,14,18"
+146,DB1001.DBD14,DB1001.DW_RefPower,REAL,number,Process value,in kW,2,4,"FB31 DW Hoist/Acc Pwr Limit NW2,3,4; FB121 AI_DW NW13"
+147,DB105.DBD28,DB105.Press_SP,REAL,number,Process value,in kPA,2,4,"FB21 WOB_ADS_PID NW23,24,28; FB135 AI_HMI NW23"
+148,DB105.DBD56,DB105.ROP_Ave100Cycle5Sec,REAL,number,Process value,in m/hr,2,4,"OB32 1s Interrupt NW11; FB69 ADS_NaturalROP NW12,13,14"
+149,DB105.DBD112,DB105.ROP_TrqComponent,REAL,number,Process value,in m/hr,2,4,"FB21 WOB_ADS_PID NW31; FB60 TD Torq Component PID NW6,7,9"
+150,DB104.DBD92,DB104.TorqueTarget,REAL,number,Process value,in Nm(motor),2,4,"FB20 BrakeControl NW23,24,26; FB31 DW Hoist/Acc Pwr Limit NW6"
+151,DB104.DBD136,DB104.LowerSlowDownStart,REAL,number,Process value,in mm,2,4,"FB52 LowerSlowDownZone NW3,5,6; FB135 AI_HMI NW5"
+152,DB104.DBD184,DB104.SteadyStateTorque,REAL,number,Process value,in Nm,2,4,"FB15 ICS and Speed Control NW11,12; FB17 DW Safe Limits NW3,5"
+153,DB104.DBD332,DB104.DWA_DrumSpeedVFD_Calc,REAL,number,Process value,in rpm,2,4,"FB19 FreeFallDetection NW3,4,6; FC21 SetpointsCalculations NW2"
+154,DB102.DBD344,DB102.Gen_TotalPwrReal,REAL,number,Process value,in kW,2,4,"FB35 PowerLimit NW2,4,16; FB175 AQ_HMI NW1"
+155,M349.0,DW_JoystickUpSW,BOOL,bit,Status / command bit,,14,17,"FB20 BrakeControl NW10,11,28; FB23 DW_BrakeBurnish NW2; FB24 DW_TorqueTest NW22; FB30 AutoDriller NW6"
+156,M1.1,DW_PosCalComplete,BOOL,bit,Status / command bit,,13,25,"FB15 ICS and Speed Control NW29; FB22 DrumPosSpeed NW1,3,7,8; FB30 AutoDriller NW2; FB52 LowerSlowDownZone NW15"
+157,M349.1,DW_JoystickDwnSW,BOOL,bit,Status / command bit,,13,16,"FB15 ICS and Speed Control NW35,36; FB20 BrakeControl NW10,28; FB23 DW_BrakeBurnish NW2; FB24 DW_TorqueTest NW22"
+158,M12.6,ADS_Start,BOOL,bit,Status / command bit,,11,32,"FB16 DW_Throttle NW10,11,12,13; FB20 BrakeControl NW18,28; FB21 WOB_ADS_PID NW9,12,14,24; FB30 AutoDriller NW3,5,6,9"
+159,M1.7,DW_AtZeroSpeed,BOOL,bit,Status / command bit,,11,25,"FB15 ICS and Speed Control NW5,6,11,12; FB19 FreeFallDetection NW5,7,8,9; FB20 BrakeControl NW11,12,15,16; FB30 AutoDriller NW5"
+160,M349.3,DW_JoystickDMSW,BOOL,bit,Status / command bit,,11,16,"FB16 DW_Throttle NW9; FB20 BrakeControl NW18,28,31,32; FB23 DW_BrakeBurnish NW2; FB24 DW_TorqueTest NW22,23,24"
+161,M347.0,PH_IO_CommACT,BOOL,bit,Status / command bit,,9,28,"FB123 AI_Gen1 NW1,3,28,30; FB124 AI_Gen2 NW1,3; FB125 AI_Gen3 NW1,3; FB141 DI_DW NW19"
+162,M101.0,HMI_DW_UnCalOVRD,BOOL,bit,Status / command bit,,8,12,"FB16 DW_Throttle NW4,16; FB20 BrakeControl NW8,10,24; FB22 DrumPosSpeed NW10; FB32 DW Torque NW14"
+163,M29.0,BB_Start,BOOL,bit,Status / command bit,,7,34,"FB16 DW_Throttle NW10,11,12,13; FB19 FreeFallDetection NW6; FB20 BrakeControl NW5,6,7,10; FB23 DW_BrakeBurnish NW1,2,3,4"
+164,M337.4,DWA_VectProfiComms,BOOL,bit,Status / command bit,,7,24,"FB20 BrakeControl NW10; FB23 DW_BrakeBurnish NW1; FB90 DW Enable NW9; FB121 AI_DW NW11,12,13,14"
+165,M2.3,DW_SlipCutStart,BOOL,bit,Status / command bit,,7,7,FB16 DW_Throttle NW4; FB20 BrakeControl NW10; FB22 DrumPosSpeed NW10; FB30 AutoDriller NW11
+166,M3.6,DW_BeginTorqueProving,BOOL,bit,Status / command bit,,5,19,"FB16 DW_Throttle NW10,11,12,13; FB20 BrakeControl NW10,18,19,26; FB23 DW_BrakeBurnish NW1; FB24 DW_TorqueTest NW1"
+167,M300.3,Gen3_GCB3_ACT,BOOL,bit,Status / command bit,,5,17,"FB29 kW_Hrs NW5; FB35 PowerLimit NW8,52,55; FB48 PMS NW17,26,34,35; FB148 DI_Distribution NW3"
+168,M300.2,Gen2_GCB2_ACT,BOOL,bit,Status / command bit,,5,17,"FB29 kW_Hrs NW3; FB35 PowerLimit NW7,51,54; FB48 PMS NW16,26,34,35; FB148 DI_Distribution NW2"
+169,M300.1,Gen1_GCB1_ACT,BOOL,bit,Status / command bit,,5,17,"FB29 kW_Hrs NW1; FB35 PowerLimit NW6,50,53; FB48 PMS NW15,26,34,35; FB148 DI_Distribution NW1"
+170,M347.3,PH_MCC_IO_CommACT,BOOL,bit,Status / command bit,,5,14,"FB149 DI_MCC_Comm NW4,18,19; FB155 DI_HMI NW24; FB191 DQ_DCLink NW1,2; FB196 DQ_MP1 NW15,16,17,18"
+171,M100.5,HMI_MP_VFD_OVRD,BOOL,bit,Status / command bit,,5,7,"FB93 MP1 Enable NW7; FB94 MP2 Enable NW7; FB111 MP_Global NW13,15,16; FB155 DI_HMI NW61"
+172,M100.4,HMI_DW_VFD_OVRD,BOOL,bit,Status / command bit,,5,6,"FB16 DW_Throttle NW4; FB20 BrakeControl NW10; FB90 DW Enable NW1,9; FB155 DI_HMI NW62"
+173,M101.2,HMI_MudSaveIntlkOVRD,BOOL,bit,Status / command bit,,5,5,FB93 MP1 Enable NW8; FB94 MP2 Enable NW8; FB111 MP_Global NW14; FB155 DI_HMI NW73
+174,M333.4,MP2A_VectProfiComms,BOOL,bit,Status / command bit,,4,15,"FB137 AI_MP2 NW11,12,13,14; FB157 DI_MP2 NW1,2,3,4; FB177 AQ_MP2 NW1; FB197 DQ_MP2 NW1,2,3"
+175,M331.4,MP1A_VectProfiComms,BOOL,bit,Status / command bit,,4,15,"FB136 AI_MP1 NW11,12,13,14; FB156 DI_MP1 NW1,2,3,4; FB176 AQ_MP1 NW1; FB196 DQ_MP1 NW1,2,3"
+176,M211.1,MP_KickOutAL,BOOL,bit,Status / command bit,,4,6,"FB30 AutoDriller NW6; FB46 MP_KickOut_OPAvoid NW1,2,6; FB93 MP1 Enable NW8; FB94 MP2 Enable NW8"
+177,M300.5,UtilityCB_ACT,BOOL,bit,Status / command bit,,4,6,"FB29 kW_Hrs NW7; FB35 PowerLimit NW9; FB48 PMS NW19,26,60; FB148 DI_Distribution NW4"
+178,M100.7,HMI_ZeroHookLoadOVRD,BOOL,bit,Status / command bit,,4,5,"FB16 DW_Throttle NW16; FB30 AutoDriller NW11,12; FB155 DI_HMI NW58; FC21 SetpointsCalculations NW7"
+179,M21.6,DWAB_Selected,BOOL,bit,Status / command bit,,4,5,"FB17 DW Safe Limits NW4; FB19 FreeFallDetection NW11; FB114 DWMTR_Global NW2,3; FB115 DWADS_PROT_Global NW7"
+180,M204.3,FreeFallDetected,BOOL,bit,Status / command bit,,4,5,"FB16 DW_Throttle NW24; FB19 FreeFallDetection NW5,6; FB20 BrakeControl NW11; FB23 DW_BrakeBurnish NW1"
+181,M116.4,HMI_DrumEncoder1OVRD,BOOL,bit,Status / command bit,,4,4,FB20 BrakeControl NW10; FB22 DrumPosSpeed NW7; FB155 DI_HMI NW65; FC21 SetpointsCalculations NW7
+182,M112.5,HMI_DrumEncoder2OVRD,BOOL,bit,Status / command bit,,4,4,FB20 BrakeControl NW10; FB22 DrumPosSpeed NW8; FB155 DI_HMI NW66; FC21 SetpointsCalculations NW7
+183,M345.0,TD_MudSaverClosed,BOOL,bit,Status / command bit,,4,4,FB93 MP1 Enable NW8; FB94 MP2 Enable NW8; FB111 MP_Global NW12; FB156 DI_MP1 NW10
+184,M349.2,DW_JoystickRtSW,BOOL,bit,Status / command bit,,4,4,FB20 BrakeControl NW17; FB30 AutoDriller NW6; FB121 AI_DW NW36; FB141 DI_DW NW33
+185,M347.1,ODS_IO_CommACT,BOOL,bit,Status / command bit,,3,10,"FB148 DI_Distribution NW14,15,16; FB149 DI_MCC_Comm NW6,30,31,32; FB151 DI_DCLink NW12,15,16"
+186,M2.0,DW_SlowDownActive,BOOL,bit,Status / command bit,,3,9,"FB16 DW_Throttle NW4,10,13,14; FB52 LowerSlowDownZone NW15; FB55 UpperSlowDownZone NW8"
+187,M4.1,DW_On,BOOL,bit,Status / command bit,,3,8,"FB20 BrakeControl NW10,28; FB90 DW Enable NW3,4,8,10; FB114 DWMTR_Global NW2,3"
+188,M36.2,ADS_WOB_SpeedBoost,BOOL,bit,Status / command bit,,3,6,"OB35 100ms Interrupt NW4; FB21 WOB_ADS_PID NW9,11,12,15; FB30 AutoDriller NW21"
+189,M316.3,MP2_StrokeCounterACT,BOOL,bit,Status / command bit,,3,6,"FB49 MP_Syncronize NW7,8,9; FB83 MP_PressFlowStrokeCalc NW6; FB303 MpSyncNEW NW7,11"
+190,M315.3,MP1_StrokeCounterACT,BOOL,bit,Status / command bit,,3,5,"FB49 MP_Syncronize NW7,8,9; FB83 MP_PressFlowStrokeCalc NW5; FB303 MpSyncNEW NW7"
+191,M12.0,DW_ReamingKickout,BOOL,bit,Status / command bit,,3,5,"FB71 Reaming Control NW2,3,4; FB72 DW_AutoTrip NW4; FB155 DI_HMI NW9"
+192,M317.3,MP3_StrokeCounterACT,BOOL,bit,Status / command bit,,3,5,"FB49 MP_Syncronize NW7,8,9; FB83 MP_PressFlowStrokeCalc NW7; FB303 MpSyncNEW NW7"
+193,M101.1,HMI_GrabberIntlkOVRD,BOOL,bit,Status / command bit,,3,4,"FB16 DW_Throttle NW23,24; FB155 DI_HMI NW67; FC21 SetpointsCalculations NW7"
+194,M330.2,DW_LubePump1RunACT,BOOL,bit,Status / command bit,,3,4,"FB90 DW Enable NW5; FB141 DI_DW NW16; FB181 DQ_DW NW14,16"
+195,M205.2,MotorOL_AL,BOOL,bit,Status / command bit,,3,4,"FB17 DW Safe Limits NW6,7; FB20 BrakeControl NW10; FB23 DW_BrakeBurnish NW1"
+196,M29.6,DW_StandbyMode,BOOL,bit,Status / command bit,,3,4,"FB16 DW_Throttle NW24; FB20 BrakeControl NW27,28; FB90 DW Enable NW14"
+197,M347.5,DC_IO_CommACT,BOOL,bit,Status / command bit,,3,4,"FB121 AI_DW NW38; FB149 DI_MCC_Comm NW5,29; FB181 DQ_DW NW20"
+198,M2.7,DW_DrumUnclutched,BOOL,bit,Status / command bit,,3,4,"FB17 DW Safe Limits NW3; FB20 BrakeControl NW10,17; FB155 DI_HMI NW74"
+199,M327.0,MP2A_BlowerRunACT,BOOL,bit,Status / command bit,,3,3,FB111 MP_Global NW16; FB157 DI_MP2 NW15; FB197 DQ_MP2 NW15
+200,M320.1,PH_VFDCoolPump1ACT,BOOL,bit,Status / command bit,,3,3,FB127 AI_Cooling NW4; FB147 DI_Cooling NW1; FB187 DQ_Cooling NW1
+201,M537.1,DWA_VectRunNoFBK,BOOL,bit,Status / command bit,,3,3,FB20 BrakeControl NW11; FB90 DW Enable NW9; FB181 DQ_DW NW1
+202,M326.3,MP1_LineWashRunACT,BOOL,bit,Status / command bit,,3,3,FB111 MP_Global NW15; FB156 DI_MP1 NW17; FB196 DQ_MP1 NW17
+203,M326.2,MP1_LubePumpRunACT,BOOL,bit,Status / command bit,,3,3,FB111 MP_Global NW15; FB156 DI_MP1 NW16; FB196 DQ_MP1 NW16
+204,M330.0,DWA_BlowerRunACT,BOOL,bit,Status / command bit,,3,3,FB90 DW Enable NW5; FB141 DI_DW NW15; FB181 DQ_DW NW15
+205,M110.0,HMI_BT_RotationDirection,BOOL,bit,Status / command bit,1 = fwd 0 = rev,3,3,FB23 DW_BrakeBurnish NW10; FB24 DW_TorqueTest NW29; FB155 DI_HMI NW44
+206,M326.0,MP1A_BlowerRunACT,BOOL,bit,Status / command bit,,3,3,FB111 MP_Global NW15; FB156 DI_MP1 NW15; FB196 DQ_MP1 NW15
+207,M321.1,LER_VFDCoolPump1ACT,BOOL,bit,Status / command bit,,3,3,FB127 AI_Cooling NW2; FB147 DI_Cooling NW2; FB187 DQ_Cooling NW7
+208,M318.2,DW_LubePressSW_ACT,BOOL,bit,Status / command bit,,3,3,FB20 BrakeControl NW9; FB90 DW Enable NW7; FB141 DI_DW NW13
+209,M327.3,MP2_LineWashRunACT,BOOL,bit,Status / command bit,,3,3,FB111 MP_Global NW16; FB157 DI_MP2 NW17; FB197 DQ_MP2 NW17
+210,M327.2,MP2_LubePumpRunACT,BOOL,bit,Status / command bit,,3,3,FB111 MP_Global NW16; FB157 DI_MP2 NW16; FB197 DQ_MP2 NW16
+211,M300.4,Gen4_GCB4_ACT,BOOL,bit,Status / command bit,,2,12,"FB48 PMS NW18,26,34,35; FB155 DI_HMI NW36"
+212,M13.7,TorqueTestPassed,BOOL,bit,Status / command bit,,2,8,"FB24 DW_TorqueTest NW4,9,13,17; FB195 DQ_HMI NW24"
+213,M347.2,DW_RIO_CommOK,BOOL,bit,Status / command bit,,2,8,"FB121 AI_DW NW1,2,3,21; FB149 DI_MCC_Comm NW8"
+214,M347.4,ODS_MCC_IO_CommACT,BOOL,bit,Status / command bit,,2,7,"FB149 DI_MCC_Comm NW7,33,34,35; FB151 DI_DCLink NW1,2"
+215,M38.1,Gen3_PMSStart,BOOL,bit,Status / command bit,,2,7,"FB35 PowerLimit NW36,37,40,44; FB155 DI_HMI NW35"
+216,M38.0,Gen2_PMSStart,BOOL,bit,Status / command bit,,2,7,"FB35 PowerLimit NW36,37,39,43; FB155 DI_HMI NW34"
+217,M37.7,Gen1_PMSStart,BOOL,bit,Status / command bit,,2,7,"FB35 PowerLimit NW36,37,38,42; FB155 DI_HMI NW33"
+218,M107.4,HMI_PMS_ActiveCMD,BOOL,bit,Status / command bit,,2,6,"FB35 PowerLimit NW36; FB155 DI_HMI NW33,34,35,36"
+219,M36.3,ADS_WOB_SpeedDrop,BOOL,bit,Status / command bit,,2,5,"OB35 100ms Interrupt NW4; FB21 WOB_ADS_PID NW9,13,14,16"
+220,M302.6,Gen4_EasyGenAL,BOOL,bit,Status / command bit,,2,5,"FB48 PMS NW26,34,54,105; FB155 DI_HMI NW36"
+221,M302.4,Gen3_EasyGenAL,BOOL,bit,Status / command bit,,2,5,"FB48 PMS NW26,34,53,103; FB155 DI_HMI NW35"
+222,M302.2,Gen2_EasyGenAL,BOOL,bit,Status / command bit,,2,5,"FB48 PMS NW26,34,52,101; FB155 DI_HMI NW34"
+223,M302.0,Gen1_EasyGenAL,BOOL,bit,Status / command bit,,2,5,"FB48 PMS NW26,34,51,99; FB155 DI_HMI NW33"
+224,M539.4,HMI_Pason_ADS_Selected,BOOL,bit,Status / command bit,,2,5,"FB155 DI_HMI NW102; FB315 Pason External ADS NW1,2,3,4"
+225,M107.6,HMI_ZeroBlockHeightSet,BOOL,bit,Status / command bit,,2,4,"FB22 DrumPosSpeed NW4,9,10; FB155 DI_HMI NW22"
+226,M110.7,HMI_ADS_RotRecall,BOOL,bit,Status / command bit,,2,4,"FB62 HMI_SettingSaveLoad NW22,23,36; FB155 DI_HMI NW82"
+227,M110.6,HMI_ADS_RotSave,BOOL,bit,Status / command bit,,2,4,"FB62 HMI_SettingSaveLoad NW24,25,36; FB155 DI_HMI NW81"
+228,M111.1,HMI_ADS_SlideRecall,BOOL,bit,Status / command bit,,2,4,"FB62 HMI_SettingSaveLoad NW27,28,36; FB155 DI_HMI NW84"
+229,M111.0,HMI_ADS_SlideSave,BOOL,bit,Status / command bit,,2,4,"FB62 HMI_SettingSaveLoad NW29,30,36; FB155 DI_HMI NW83"
+230,M111.3,HMI_ADS_UserRecall,BOOL,bit,Status / command bit,,2,4,"FB62 HMI_SettingSaveLoad NW32,33,36; FB155 DI_HMI NW86"
+231,M111.2,HMI_ADS_UserSave,BOOL,bit,Status / command bit,,2,4,"FB62 HMI_SettingSaveLoad NW34,35,36; FB155 DI_HMI NW85"
+232,M39.4,Gen4_PMSStart,BOOL,bit,Status / command bit,,2,4,"FB35 PowerLimit NW36,41,45; FB155 DI_HMI NW36"
+233,M120.0,DW_BridgeProtOverHMI,BOOL,bit,Status / command bit,,2,4,"FB16 DW_Throttle NW16; FB53 Bridge/Overpull Protect NW22,23,24"
+234,M204.0,ZeroHookLoadAL,BOOL,bit,Status / command bit,,2,3,"FB20 BrakeControl NW10; FB30 AutoDriller NW3,11"
+235,M1.3,PMS_PriorityValid,BOOL,bit,Status / command bit,,2,3,"FB155 DI_HMI NW42; FC30 PMS_GenPrioritySelect NW1,2"
+236,M204.6,AL_HookloadOverweight,BOOL,bit,Status / command bit,,2,3,"FB17 DW Safe Limits NW9,10; FB20 BrakeControl NW10"
+237,M437.1,DWA_VectRunREQ,BOOL,bit,Status / command bit,,2,3,"FB90 DW Enable NW14,17; FB181 DQ_DW NW1"
+238,M20.0,ADS_TD_TrqActive,BOOL,bit,Status / command bit,,2,3,"FB30 AutoDriller NW23,24; FB195 DQ_HMI NW11"
+239,M208.0,TT_RPMDetected,BOOL,bit,Status / command bit,,2,3,"FB24 DW_TorqueTest NW21,23; FB155 DI_HMI NW47"
+240,M430.0,DWA_BlowerRunREQ,BOOL,bit,Status / command bit,,2,3,"FB90 DW Enable NW6,13; FB181 DQ_DW NW15"
+241,M110.1,HMI_BB_RotateDrum,BOOL,bit,Status / command bit,,2,3,"FB23 DW_BrakeBurnish NW3,5; FB155 DI_HMI NW45"
+242,M103.0,HMI_AcceptLoadCellHiSP,BOOL,bit,Status / command bit,,2,3,"FB82 AI_ScaleCalc NW3,6; FB155 DI_HMI NW20"
+243,M102.7,HMI_AcceptLoadCellLoSP,BOOL,bit,Status / command bit,,2,3,"FB82 AI_ScaleCalc NW2,6; FB155 DI_HMI NW19"
+244,M430.2,DW_LubePump1RunREQ,BOOL,bit,Status / command bit,,2,3,"FB90 DW Enable NW7,11; FB181 DQ_DW NW16"
+245,M301.3,Gen3_RemoteACT,BOOL,bit,Status / command bit,,2,3,"FB35 PowerLimit NW36; FB155 DI_HMI NW35,37"
+246,M301.2,Gen2_RemoteACT,BOOL,bit,Status / command bit,,2,3,"FB35 PowerLimit NW36; FB155 DI_HMI NW34,37"
+247,M10.2,DW_Enc1Overriden,BOOL,bit,Status / command bit,,2,3,"FB19 FreeFallDetection NW7; FB22 DrumPosSpeed NW7,8"
+248,M10.3,DW_Enc2Overriden,BOOL,bit,Status / command bit,,2,3,"FB19 FreeFallDetection NW7; FB22 DrumPosSpeed NW7,8"
+249,M301.1,Gen1_RemoteACT,BOOL,bit,Status / command bit,,2,3,"FB35 PowerLimit NW36; FB155 DI_HMI NW33,37"
+250,M2.5,ResetEncoderCount,BOOL,bit,Status / command bit,,2,3,"FB22 DrumPosSpeed NW4,9; FC60 EncoderFunctions NW1"

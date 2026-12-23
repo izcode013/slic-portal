@@ -43,6 +43,10 @@ return [
         'legacy_db' => env('SLIC_LEGACY_DB', '../slicbot_log.sqlite'),
         // How often the websocket poller re-reads rig status and live PLC values.
         'poll_seconds' => (int) env('SLIC_POLL_SECONDS', 10),
+        // TEMPORARY dev tool, remove before rig deployment
+        'restart_cmd' => env('SLIC_API_RESTART_CMD', ''),
+        // Session-only LAN launcher sets SLIC_LAN_MODE=1 (never edit .env for this).
+        'lan_mode' => filter_var(env('SLIC_LAN_MODE', false), FILTER_VALIDATE_BOOLEAN),
     ],
 
 ];

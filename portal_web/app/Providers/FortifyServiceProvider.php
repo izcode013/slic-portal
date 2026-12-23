@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Models\PortalSetting;
 use App\Models\User;
+use App\Services\Audit;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -75,6 +77,7 @@ class FortifyServiceProvider extends ServiceProvider
         }
 
         if (! $user->canUsePortal()) {
+            Audit::write('login_failed', $login, ['reason' => 'role_not_allowed'], 'refused', user: $user);
             throw ValidationException::withMessages([
                 Fortify::username() => 'SLIC Portal is for ECS Technician and Admin accounts only.',
             ]);
@@ -117,7 +120,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::registerView(fn () => Inertia::render('auth/register', [
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
             'roles' => User::PORTAL_ROLES,
-            'signupOpen' => (string) config('services.slic.access_code') !== '',
+            'signupOpen' => PortalSetting::signupAccessCode() !== '',
         ]));
 
         Fortify::twoFactorChallengeView(fn () => Inertia::render('auth/two-factor-challenge'));

@@ -28,7 +28,7 @@ USE_XML = True
 
 
 def sheet_html(values: dict | None, which: str, *, crew: bool = False, dark: bool = False,
-               folder=None, ir=None) -> tuple[str, int]:
+               folder=None, ir=None, view: str = "readable") -> tuple[str, int]:
     """Full HTML document and a height that fits the rungs. dark=True uses the chart's dark palette.
     folder: a PLC's own export folder; ir: optional logic IR (preferred over XML)."""
     global _CREW_LABELS, _PME_STYLE
@@ -51,6 +51,15 @@ def sheet_html(values: dict | None, which: str, *, crew: bool = False, dark: boo
             body, height = _render_text_block(drawn)
             page = _page(body)
             return (_dim(page) if dark else page), height
+        if drawn and drawn.get("kind") == "DB" and any(
+                isinstance(n, dict) and n.get("data") for n in drawn.get("networks") or []):
+            body, height = _render_data_block(drawn)
+            page = _page(body)
+            return (_dim(page) if dark else page), height
+        if drawn and drawn.get("kind") == "STL" and drawn.get("networks"):
+            body, height = _render_step7_block(drawn)
+            page = _page(body)
+            return (_dim(page) if dark else page), height
         if drawn and not drawn.get("networks"):
             body = (
                 f"<h2>{html.escape(str(drawn.get('name') or which))}</h2>"
@@ -59,6 +68,12 @@ def sheet_html(values: dict | None, which: str, *, crew: bool = False, dark: boo
             page = _page(body)
             return (_dim(page) if dark else page), 80
     if any(rung.get("grid_draw") for rung in rungs):
+        if (view or "readable") != "grid":
+            from slicbot import ladder_readable
+
+            body, height = ladder_readable.render_block(heading, block, rungs, _grid_rung)
+            page = _page(body)
+            return (_dim(page) if dark else page), height
         body, height = _render_grid(heading, block, rungs)
         page = _page(body)
         return (_dim(page) if dark else page), height
@@ -477,7 +492,7 @@ def _page(body: str) -> str:
   a.grid-call-link {{ color: inherit; text-decoration: none; }}
   a.grid-call-link:hover .grid-box-name {{ text-decoration: underline; }}
 </style></head>
-<body>{body}</body></html>"""
+<body>{body}{_VIEW_JS}</body></html>"""
 
 
 # PME-like fixed cell size. Function boxes are exactly one cell wide.
@@ -559,7 +574,7 @@ def _contact_svg(kind: str) -> str:
 
 
 def _coil_svg(kind: str) -> str:
-    mark = {"set": "S", "reset": "R", "nc": "/", "p": "↑", "n": "↓"}.get(kind or "", "")
+    mark = {"set": "S", "reset": "R", "nc": "/", "p": "↑", "n": "↓", "pos": "P", "neg": "/"}.get(kind or "", "")
     label = f'<text x="16" y="16" text-anchor="middle" font-size="11" fill="#1a1a1a">{html.escape(mark)}</text>' if mark else ""
     return (
         f'<svg class="grid-sym-svg" data-symbol="coil" width="36" height="24" viewBox="0 0 36 24">'
@@ -585,10 +600,13 @@ def _normalize_call_col(elements: list[dict]) -> list[dict]:
 
 
 def _function_box_metrics(element: dict) -> tuple[int, int, list[dict], list[dict]]:
+    from slicbot.pin_names import named_pins
+
     pins = [p for p in (element.get("pins") or []) if isinstance(p, dict)]
+    pins = named_pins(str(element.get("instruction") or ""), pins)
     ins = [p for p in pins if p.get("dir") != "out"]
     outs = [p for p in pins if p.get("dir") == "out"]
-    rows = max(len(ins), len(outs), 1)
+    rows = max([int(p.get("index") or 0) + 1 for p in ins + outs] or [1])
     height = _GRID_BOX_TOP + _GRID_TITLE_H + rows * _GRID_PIN_H + 4
     if (element.get("params") or {}).get("length") is not None:
         height += 12
@@ -674,17 +692,23 @@ def _grid_element(element: dict, origin_row: int, values: dict, *, draw_col: int
                 f'<div class="grid-box-param">{html.escape(str(params.get("length")))}</div>'
             )
         pin_html = []
+        ins_at = {int(p.get("index") or 0): p for p in ins}
+        outs_at = {int(p.get("index") or 0): p for p in outs}
+        from slicbot.pin_names import PIN_TABLE
+        table = PIN_TABLE.get(str(element.get("instruction") or ""))
         for index in range(rows):
             y = _GRID_BOX_TOP + _GRID_TITLE_H + (12 if param_html else 0) + index * _GRID_PIN_H + 2
-            if index < len(ins):
+            in_name = (ins_at.get(index) or {}).get("pin") or (
+                table[0][index] if table and index < len(table[0]) else ""
+            )
+            if in_name:
                 pin_html.append(
-                    f'<span class="grid-pin-name in" style="top:{y}px">'
-                    f'{html.escape(str(ins[index].get("pin") or "IN"))}</span>'
+                    f'<span class="grid-pin-name in" style="top:{y}px">{html.escape(str(in_name))}</span>'
                 )
-            if index < len(outs):
+            if index in outs_at:
                 pin_html.append(
                     f'<span class="grid-pin-name out" style="top:{y}px">'
-                    f'{html.escape(str(outs[index].get("pin") or "Q"))}</span>'
+                    f'{html.escape(str(outs_at[index].get("pin") or "Q"))}</span>'
                 )
         instr = _instruction_title(str(element.get("instruction") or "FUNCTION"))
         parts.append(
@@ -693,7 +717,8 @@ def _grid_element(element: dict, origin_row: int, values: dict, *, draw_col: int
             f'<div class="grid-box-name">{html.escape(instr)}</div>{param_html}'
             f'{"".join(pin_html)}</div>'
         )
-        for index, pin in enumerate(ins):
+        for pin in ins:
+            index = int(pin.get("index") or 0)
             op = pin.get("operand") or {}
             y = top + _GRID_BOX_TOP + _GRID_TITLE_H + (12 if param_html else 0) + index * _GRID_PIN_H
             wire_y = y + _GRID_PIN_H // 2
@@ -706,7 +731,8 @@ def _grid_element(element: dict, origin_row: int, values: dict, *, draw_col: int
                 f'data-side="in" style="left:{op_left}px;top:{y}px;width:{op_w}px">'
                 f'{_operand_bits(op, values)}</div>'
             )
-        for index, pin in enumerate(outs):
+        for pin in outs:
+            index = int(pin.get("index") or 0)
             op = pin.get("operand") or {}
             y = top + _GRID_BOX_TOP + _GRID_TITLE_H + (12 if param_html else 0) + index * _GRID_PIN_H
             wire_y = y + _GRID_PIN_H // 2
@@ -803,6 +829,268 @@ def _grid_rung(rung: dict) -> tuple[str, int]:
         f'{lead}{cells}</div></section>'
     )
     return html_row, height + 2
+
+
+def _render_data_block(block: dict) -> tuple[str, int]:
+    """A data block: its fields (name : type, comment) or, from exported source, name := start value."""
+    name = str(block.get("name") or block.get("key") or "data block")
+    key = str(block.get("key") or "")
+    lines: list[str] = []
+    for net in block.get("networks") or []:
+        if isinstance(net, dict):
+            lines += [str(x) for x in net.get("data") or []]
+    head = f"<h2>{html.escape(key)} {html.escape(name)}</h2>" if key and key != name else f"<h2>{html.escape(name)}</h2>"
+    note = ""
+    if block.get("layout_verified") is False:
+        note = '<div class="approx-note">Addresses not verified for this data block (its size does not match the stored size).</div>'
+    rows = []
+    for line in lines:
+        text, _, comment = line.partition("//")
+        rows.append(f"<tr><td class=\"st-field\">{html.escape(text.strip())}</td>"
+                    f"<td class=\"st-comment\">{html.escape(comment.strip())}</td></tr>")
+    table = ('<table class="st-data" style="border-collapse:collapse;font-family:monospace;font-size:13px">'
+             + "".join(rows) + "</table>")
+    return head + note + table, 80 + 22 * len(lines)
+
+
+
+_LIVE_CSS = """
+<style>
+  #lv-bar { display:none; margin:0 0 8px; padding:5px 10px; border-radius:6px; font-size:12px; background:#eef2ff; color:#1e3a8a; border:1px solid #c7d2fe; }
+  #lv-bar.lv-bad { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+  #lv-bar.lv-stale { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+  #lv-bar .lg { display:inline-block; margin-left:14px; }
+  #lv-bar .dot { display:inline-block; width:10px; height:10px; border-radius:3px; vertical-align:-1px; margin-right:4px; }
+  .lt-el .lv-bg { transition: fill .25s, stroke .25s; }
+  .lv-on .lv-bg { fill: rgba(34,197,94,.22); }
+  .lv-off .lv-bg { fill: rgba(239,68,68,.13); }
+  .lv-on line, .lv-on circle { stroke:#15803d; }
+  .lv-off line, .lv-off circle { stroke:#b91c1c; }
+  .lv-flash .lv-bg { stroke:#2563eb; stroke-width:3.2; animation: lvpulse .7s ease-in-out 5; }
+  .lv-blink .lv-bg { stroke:#f59e0b; stroke-width:3.8; animation: lvblink .8s ease-in-out infinite; }
+  .lt-pin.lv-on line, .lt-pin.lv-off line { stroke-width:3.2; }
+  text.lv-num { font:700 10px sans-serif; fill:#1d4ed8; }
+  .lt-pin.lv-on text { fill:#15803d; }
+  .lt-pin.lv-off text { fill:#b91c1c; }
+  .lv-stale-data .lt-el.lv-on, .lv-stale-data .lt-el.lv-off { opacity:.5; }
+  @keyframes lvpulse { 0%,100% { stroke-opacity:1; } 50% { stroke-opacity:.2; } }
+  @keyframes lvblink { 0%,100% { stroke-opacity:1; } 50% { stroke-opacity:.15; } }
+</style>
+"""
+
+_LIVE_BAR = (
+    '<div id="lv-bar"><span id="lv-msg"></span>'
+    '<span class="lg"><i class="dot" style="background:#86efac"></i>ON / passing</span>'
+    '<span class="lg"><i class="dot" style="background:#fca5a5"></i>OFF / open</span>'
+    '<span class="lg"><i class="dot" style="background:#fff;border:2px solid #2563eb"></i>just changed</span>'
+    '<span class="lg"><i class="dot" style="background:#fff;border:2px solid #f59e0b"></i>changing repeatedly</span>'
+    '<span class="lg">no colour = not logged</span></div>'
+)
+
+
+# Zoom and "find this address" for the ladder page.  The portal posts messages into the iframe:
+#   {type:'slic-zoom', zoom:1.6}                      1 = fitted to the width of the panel (the default view)
+#   {type:'slic-find', addresses:['M200.3'], names:['ICS_AlarmStop'], scroll:true}   [] clears
+# The page answers {type:'slic-find-result', count:n}.  Nothing here reads or writes a PLC.
+_VIEW_JS = """
+<style>
+  .lt-find-box { fill: rgba(250,204,21,.38); stroke: #f59e0b; stroke-width: 3; rx: 5; pointer-events: none;
+                 animation: ltfind 1.1s ease-in-out infinite; }
+  @keyframes ltfind { 0%,100% { stroke-opacity: 1; } 50% { stroke-opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .lt-find-box { animation: none; } }
+</style>
+<script>
+(function () {
+  var Z = 1, SVG = 'http://www.w3.org/2000/svg';
+  function svgs() { return document.querySelectorAll('svg.lt-svg'); }
+  function norm(a) {
+    a = String(a || '').replace(/\\s+/g, '').toUpperCase();
+    a = a.replace(/^E(?=\\d)/, 'I').replace(/^A(?=\\d)/, 'Q');
+    return a.replace(/^DI(?=\\d+\\.DB)/, 'DB');
+  }
+  function layout() {  // fitted width first (what 100% means), then scale it by Z
+    var list = svgs(), i, s, base = [];
+    for (i = 0; i < list.length; i++) { list[i].style.width = ''; list[i].style.flex = ''; list[i].style.maxWidth = ''; }
+    for (i = 0; i < list.length; i++) base.push(list[i].getBoundingClientRect().width);
+    for (i = 0; i < list.length; i++) {
+      s = list[i];
+      s.style.flex = 'none';
+      s.style.maxWidth = 'none';
+      s.style.width = (base[i] * Z) + 'px';
+      s.style.height = 'auto';
+    }
+  }
+  function clearFind() {
+    var boxes = document.querySelectorAll('rect.lt-find-box'), i;
+    for (i = 0; i < boxes.length; i++) boxes[i].parentNode.removeChild(boxes[i]);
+  }
+  function find(m) {
+    clearFind();
+    var addr = {}, names = {}, i, j, a = m.addresses || [], n = m.names || [];
+    for (i = 0; i < a.length; i++) if (a[i]) addr[norm(a[i])] = 1;
+    for (i = 0; i < n.length; i++) if (n[i]) names[String(n[i]).trim().toLowerCase()] = 1;
+    var els = document.querySelectorAll('.lt-el'), hits = [];
+    for (i = 0; i < els.length; i++) {
+      var el = els[i], hit = !!addr[norm(el.getAttribute('data-operand'))];
+      if (!hit && n.length) {
+        var ts = el.querySelectorAll('text');
+        for (j = 0; j < ts.length && !hit; j++) hit = !!names[(ts[j].textContent || '').trim().toLowerCase()];
+      }
+      if (!hit) continue;
+      var b;
+      try { b = el.getBBox(); } catch (x) { continue; }
+      var r = document.createElementNS(SVG, 'rect');
+      r.setAttribute('class', 'lt-find-box');
+      r.setAttribute('x', b.x - 4); r.setAttribute('y', b.y - 4);
+      r.setAttribute('width', b.width + 8); r.setAttribute('height', b.height + 8);
+      el.insertBefore(r, el.firstChild);
+      hits.push(r);
+    }
+    if (hits.length && m.scroll !== false) hits[0].scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    try { parent.postMessage({ type: 'slic-find-result', count: hits.length }, '*'); } catch (x) {}
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d) return;
+    if (d.type === 'slic-zoom') { Z = Math.max(0.35, Math.min(3, Number(d.zoom) || 1)); layout(); }
+    else if (d.type === 'slic-find') find(d);
+  });
+  window.addEventListener('resize', function () { if (Z !== 1) layout(); });
+})();
+</script>
+"""
+
+_LIVE_JS = """
+<script>
+(function () {
+  var FLASH_MS = 3500, BLINK_N = 3, BLINK_WIN = 30000;
+  var prev = {}, hist = {}, lastTime = null;
+  var bar = document.getElementById('lv-bar'), msg = document.getElementById('lv-msg');
+  function norm(a) {
+    a = String(a || '').replace(/\\s+/g, '').toUpperCase();
+    return a.replace(/^E(?=\\d)/, 'I').replace(/^A(?=\\d)/, 'Q');
+  }
+  function clock(ms) {
+    var d = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function status(m) {
+    if (!bar) return;
+    bar.style.display = 'block';
+    bar.className = '';
+    if (!m.ok) { bar.className = 'lv-bad'; msg.textContent = 'Live data unavailable: ' + (m.error || 'no answer'); return; }
+    if (m.no_data) { bar.className = 'lv-stale'; msg.textContent = 'No live data in the last 2 minutes.'; return; }
+    var age = Math.round(m.age_s || 0);
+    if (m.stale) { bar.className = 'lv-stale'; msg.textContent = 'STALE data from ' + clock(m.time_ms) + ' (' + age + ' s old)'; }
+    else { msg.textContent = 'Live \\u00b7 ' + clock(m.time_ms) + ' (' + age + ' s ago)'; }
+  }
+  function apply(m) {
+    var vals = (m && m.values) || {}, now = Date.now();
+    status(m || {});
+    document.body.classList.toggle('lv-stale-data', !!(m && (m.stale || !m.ok)));
+    var fresh = m && m.ok && !m.no_data && m.time_ms !== lastTime;
+    if (m && m.ok && !m.no_data) lastTime = m.time_ms;
+    var els = document.querySelectorAll('.lt-contact[data-operand], .lt-coil[data-operand], .lt-pin[data-operand]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], op = norm(el.getAttribute('data-operand'));
+      el.classList.remove('lv-on', 'lv-off', 'lv-flash', 'lv-blink');
+      var v = vals[op];
+      if (!m || !m.ok || v === undefined || v === null) { setTip(el, op, null, m); continue; }
+      if (el.classList.contains('lt-num')) { numLabel(el, v, op, m); continue; }
+      var raw = v !== 0, neg = el.getAttribute('data-neg') === '1';
+      var on = neg ? !raw : raw;
+      if (fresh) {
+        if (prev[op] !== undefined && prev[op] !== raw) { (hist[op] = hist[op] || []).push(now); }
+        prev[op] = raw;
+      }
+      var h = hist[op] = (hist[op] || []).filter(function (t) { return now - t < BLINK_WIN; });
+      el.classList.add(on ? 'lv-on' : 'lv-off');
+      if (h.length >= BLINK_N) el.classList.add('lv-blink');
+      else if (h.length && now - h[h.length - 1] < FLASH_MS) el.classList.add('lv-flash');
+      setTip(el, op, v, m);
+    }
+  }
+  function numLabel(el, v, op, m) {
+    var t = el.querySelector('text.lv-num'), ref = el.querySelector('text:not(.lv-num)');
+    if (!t && ref) {
+      var b = ref.getBBox();
+      t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('class', 'lv-num');
+      t.setAttribute('x', ref.getAttribute('text-anchor') === 'end' ? b.x + b.width : b.x);
+      t.setAttribute('text-anchor', ref.getAttribute('text-anchor') || 'start');
+      t.setAttribute('y', b.y + b.height + 12);
+      el.appendChild(t);
+    }
+    if (t) {
+      var x = Number(v), isInt = el.getAttribute('data-fmt') === 'int';
+      t.textContent = isInt ? String(Math.round(x)) : String(Math.round(x * 1000) / 1000);
+    }
+    setTip(el, op, v, m);
+  }
+  function setTip(el, op, v, m) {
+    var t = el.querySelector('title');
+    if (!t) { t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); el.insertBefore(t, el.firstChild); }
+    var num = el.classList.contains('lt-num');
+    t.textContent = v === null ? (op + ': not logged in battleship') : num ? (op + ' = ' + v) : (op + ' = ' + (v === 0 ? '0 (OFF)' : v + ' (ON)'));
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'slic-live') apply(d);
+  });
+  try { parent.postMessage({ type: 'slic-live-ready' }, '*'); } catch (x) {}
+})();
+</script>
+"""
+
+
+def _render_step7_block(block: dict) -> tuple[str, int]:
+    """STEP 7 block: every network as ladder when its STL converts exactly, else the STL listing."""
+    from slicbot import ladder_draw, ladder_tree
+
+    key = str(block.get("key") or "")
+    name = str(block.get("name") or key)
+    parts = [f"<h2>{html.escape(key)} {html.escape(name)}</h2>" if key and key != name else f"<h2>{html.escape(name)}</h2>",
+             _LIVE_CSS, _LIVE_BAR]
+    nets = [n for n in block.get("networks") or [] if isinstance(n, dict)]
+    trees = {}
+    for n in nets:
+        if n.get("stl"):
+            trees[id(n)] = ladder_tree.convert(n["stl"])
+    width = max([ladder_draw.natural_width(t) for t in trees.values() if t] + [0.0])
+    height = 40 + 34  # + the live-data bar
+    src = block.get("layout_source")
+    if src == "approximate" and (block.get("parse") or {}).get("error"):
+        parts.append(f'<div class="approx-note">{html.escape(str(block["parse"]["error"]))}</div>')
+        height += 30
+    for n in nets:
+        number, title = n.get("number"), str(n.get("title") or "")
+        stl = n.get("stl") or []
+        if not stl and n.get("data"):  # the block interface
+            lines = "".join(f"<div>{html.escape(str(x))}</div>" for x in n["data"])
+            parts.append(f'<div class="network"><div class="nethead">{html.escape(title or "Block interface")}</div>'
+                         f'<div class="netnote" style="font-family:monospace;white-space:pre-wrap;max-height:180px;overflow:auto">{lines}</div></div>')
+            height += 34 + min(17 * len(n["data"]), 180)
+            continue
+        head = f"Network {number}" + (f": {title}" if title else "")
+        comment = str(n.get("comment") or "")
+        tree = trees.get(id(n))
+        if tree is not None:
+            svg, h = ladder_draw.draw_network(tree, width)
+            if not tree:
+                svg, h = '<div class="netnote">(empty network)</div>', 24
+            note = ""
+        else:
+            svg = ('<pre class="stl" style="margin:4px 12px;font-size:12px">'
+                   + html.escape("\n".join((f"{x.get('label')}: " if x.get("label") else "") + f"{x['op']} "
+                                           f"{x.get('name') or x.get('operand') or ''}".rstrip() for x in stl)) + "</pre>")
+            h = 16 * len(stl) + 16
+            note = '<div class="netnote">Shown as a statement list: this network has no ladder form (STEP 7 also shows such networks as STL).</div>'
+        parts.append(f'<div class="network"><div class="nethead">{html.escape(head)}</div>'
+                     + (f'<div class="netnote">{html.escape(comment)}</div>' if comment else "") + note
+                     + f'<div class="canvas" style="overflow-x:auto">{svg}</div></div>')
+        height += h + 44 + (22 if comment else 0) + (22 if note else 0)
+    parts.append(_LIVE_JS)
+    return "".join(parts), height
 
 
 def _render_text_block(block: dict) -> tuple[str, int]:
@@ -1183,7 +1471,12 @@ def _state(item: dict) -> str:
     return "unk"
 
 
+_ABSOLUTE_ADDR = re.compile(r"^(?:PI|PQ|I|Q|M|L|T|C)[BWD]?\d+(?:\.\d+)?$|^DB\d+\.DB[XBWD]\d+(?:\.\d+)?$")
+
+
 def _tia_name(tag: str) -> str:
+    if _ABSOLUTE_ADDR.match(tag):  # STEP 7 absolute address, not a symbol
+        return tag
     if "." in tag:
         db, member = tag.split(".", 1)
         return f'"{db}".{member}'

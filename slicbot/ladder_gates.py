@@ -34,6 +34,29 @@ def _elements(block: dict) -> list[dict]:
     return found
 
 
+def _strip_idx(name: str) -> str:
+    """Machine Edition prints array element 0 as ``R0596[0]``; the cross-reference and
+    timer/counter instances may carry it or not. Compare without trailing ``[0]``."""
+    text = str(name)
+    while text.endswith("[0]"):
+        text = text[:-3]
+    return text
+
+
+def _operand_tids(network: dict) -> dict[str, str]:
+    """Tag name -> tag id for every operand drawn on the rung (when known)."""
+    out: dict[str, str] = {}
+    for element in network.get("elements") or []:
+        if not isinstance(element, dict):
+            continue
+        holders = [element.get("operand") or {}, element.get("instance") or {}]
+        holders += [pin.get("operand") or {} for pin in element.get("pins") or []]
+        for holder in holders:
+            if holder.get("tag") and holder.get("tid") is not None:
+                out[_strip_idx(holder["tag"])] = str(holder["tid"])
+    return out
+
+
 def _imported_sets(network: dict) -> tuple[set[str], set[str]]:
     opcodes: set[str] = set()
     operands: set[str] = set()
@@ -49,8 +72,13 @@ def _imported_sets(network: dict) -> tuple[set[str], set[str]]:
                 operands.add(str(target))
         if kind in {"contact", "coil"} and element.get("tag"):
             operands.add(str(element["tag"]))
+        instance = element.get("instance") or {}
+        if instance.get("tag"):
+            operands.add(str(instance["tag"]))
         for pin in element.get("pins") or []:
             operand = pin.get("operand") or {}
+            if operand.get("preset"):
+                continue  # timer/counter presets are not cross-referenced
             name = operand.get("tag") or operand.get("literal")
             if name not in (None, ""):
                 operands.add(str(name))
@@ -59,7 +87,7 @@ def _imported_sets(network: dict) -> tuple[set[str], set[str]]:
         if name not in (None, ""):
             operands.add(str(name))
     opcodes.discard("")
-    return opcodes, operands
+    return opcodes, {_strip_idx(o) for o in operands}
 
 
 def _xref_sets(items: list) -> tuple[set[str], set[str], set[str]]:
@@ -76,7 +104,7 @@ def _xref_sets(items: list) -> tuple[set[str], set[str], set[str]]:
             if _INT.match(text):
                 literals.add(text)
             elif text:
-                names.add(text)
+                names.add(_strip_idx(text))
     return opcodes, names, literals
 
 
@@ -117,6 +145,7 @@ def _check_xref(block: dict) -> tuple[bool, str, str]:
             stale_only = False
             continue
         opcodes, operands = _imported_sets(network)
+        tids = _operand_tids(network)
         x_ops, x_names, x_lits = _xref_sets(items)
         extra_ops = opcodes - x_ops
         absent_ops = x_ops - opcodes
@@ -145,6 +174,10 @@ def _check_xref(block: dict) -> tuple[bool, str, str]:
         extra = sorted(
             name for name in imported_names
             if name not in x_names and name.split("[", 1)[0] not in x_names
+            # An unnamed tag shows as "#id"; the cross-reference lists the bare id.
+            and not (name.startswith("#") and name[1:] in x_lits)
+            # A tag the cross-reference lists only by its bare id is the same tag.
+            and tids.get(name) not in x_lits
         )
         if extra:
             mismatches.append(f"rung {number} operands not in cross-reference {extra[:6]}")
@@ -261,6 +294,10 @@ def check_block(block: dict) -> list[dict[str, Any]]:
         if block.get("layout_source") == "approximate" and not networks:
             loss_ok = False
             loss_detail = "Block has no networks."
+        parse = block.get("parse") or {}
+        if parse.get("complete") is False:  # the importer itself says it could not read all of this block
+            loss_ok = False
+            loss_detail = str(parse.get("error") or "Only part of this block could be read.")
 
     start_ok, start_detail = _rung_starts(block) if has_grid else (True, "No grid columns for this block.")
     link_ok, link_detail = _operand_links(block)
@@ -295,15 +332,22 @@ def apply_gates(ir: dict, previous: dict | None = None) -> dict:
     warnings = []
     exact = 0
     approximate = 0
+    decoded = 0
     results = []
     for block in ir.get("blocks") or []:
         if not isinstance(block, dict):
             continue
+        decoded_mc7 = block.get("layout_source") == "decoded_mc7"
         gates = check_block(block)
         block["gates"] = gates
         if all(g["pass"] for g in gates):
-            block["layout_source"] = "exact"
-            exact += 1
+            # Logic decoded from compiled machine code is complete, but it has no network numbers or comments
+            # of its own, so it never claims the "exact" label (the bot may not quote network numbers from it).
+            block["layout_source"] = "decoded_mc7" if decoded_mc7 else "exact"
+            if decoded_mc7:
+                decoded += 1
+            else:
+                exact += 1
             if block.get("warning"):
                 warnings.append({
                     "block": block.get("name") or block.get("key") or "",
@@ -330,8 +374,9 @@ def apply_gates(ir: dict, previous: dict | None = None) -> dict:
 
     changed_blocks, changed_rungs, changed_tags = _changes(ir, previous)
     summary = {
-        "blocks": exact + approximate,
+        "blocks": exact + approximate + decoded,
         "exact": exact,
+        "decoded_mc7": decoded,
         "approximate": approximate,
         "unsupported": unsupported,
         "changed_blocks": changed_blocks,

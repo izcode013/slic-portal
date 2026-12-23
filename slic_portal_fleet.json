@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T14:44:18+00:00",
+  "updated_at": "2026-12-15T21:41:11+00:00",
   "empty_rigs": [],
   "plcs": [
     {
@@ -25,7 +25,7 @@
       "host": "0.0.0.0",
       "opc_url": "opc.tcp://0.0.0.0:4840",
       "notes": "",
-      "equipment": "",
+      "equipment": "Hydraulics",
       "manufacturer": "",
       "model": "",
       "part_number": "",
@@ -42,6 +42,36 @@
       "notes": "",
       "equipment": "Accumulator",
       "manufacturer": "GE",
+      "model": "",
+      "part_number": "",
+      "serial_number": "",
+      "firmware": "",
+      "location": ""
+    },
+    {
+      "id": "77fe723f-8cf1-489a-8f36-4b988b17c0ad",
+      "rig_id": "Akita 28",
+      "name": "Top Drive",
+      "host": "0.0.0.0",
+      "opc_url": "opc.tcp://0.0.0.0:4840",
+      "notes": "",
+      "equipment": "Top Drive",
+      "manufacturer": "",
+      "model": "",
+      "part_number": "",
+      "serial_number": "",
+      "firmware": "",
+      "location": ""
+    },
+    {
+      "id": "37ae4746-d84f-4179-a806-8d46d191db1e",
+      "rig_id": "Akita 28",
+      "name": "MAIN - Drawworks + Mudpump",
+      "host": "0.0.0.0",
+      "opc_url": "opc.tcp://0.0.0.0:4840",
+      "notes": "",
+      "equipment": "MAIN - Drawworks + Mudpump",
+      "manufacturer": "Siemens",
       "model": "",
       "part_number": "",
       "serial_number": "",

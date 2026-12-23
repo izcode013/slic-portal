@@ -1,12 +1,17 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Bot, Cpu, LayoutDashboard } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChatHistorySheet } from '@/components/rig/chat-history-sheet';
 import {
     KnowledgePane,
     KnowledgeSheet,
 } from '@/components/rig/knowledge-sheet';
-import { PlcOverview } from '@/components/rig/plc-overview';
+import type { LadderJumpTarget } from '@/components/rig/plc-ladder';
+import {
+    parsePanel,
+    PlcOverview,
+    plcTabLabel,
+} from '@/components/rig/plc-overview';
 import { RigOverview } from '@/components/rig/rig-overview';
 import { SlicbotChat } from '@/components/rig/slicbot-chat';
 import { StatusDot } from '@/components/status-dot';
@@ -68,6 +73,70 @@ export default function RigShow({
     const online = rig.plc_online > 0;
     const query = new URL(usePage().url, window.location.origin).searchParams;
     const splitId = query.get('split');
+    const selectedPlcId = tab === 'plcs' ? query.get('plc') : null;
+    const selectedPlc = selectedPlcId
+        ? rig.plcs.find((p) => p.id === selectedPlcId)
+        : undefined;
+    const initialPanel = parsePanel(query.get('panel'));
+    const initialTarget = useMemo<LadderJumpTarget | null>(() => {
+        const block = query.get('block') ?? '';
+        const search = query.get('q')?.trim() ?? '';
+        const net = Number(query.get('network'));
+        const network = Number.isFinite(net) && net > 0 ? net : null;
+        if (!block && !search) {
+            return null;
+        }
+
+        return {
+            block,
+            network,
+            nonce: Date.now(),
+            searchQuery: search || null,
+        };
+        // Read once per selected PLC; later URL edits come from the panel itself.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedPlcId]);
+
+    function plcsUrl(params: Record<string, string | null | undefined> = {}) {
+        const q = Object.fromEntries(
+            Object.entries(params).filter(
+                (e): e is [string, string] =>
+                    typeof e[1] === 'string' && e[1] !== '',
+            ),
+        );
+
+        return rigShow.url(
+            { rig: rigParam(rig.id), tab: 'plcs' },
+            Object.keys(q).length ? { query: q } : undefined,
+        );
+    }
+
+    /** Client-side: no reload, but a history entry so the back button works. */
+    function selectPlc(plcId: string | null) {
+        router.push({
+            url: plcsUrl({ plc: plcId }),
+            preserveState: true,
+            preserveScroll: false,
+        });
+        window.scrollTo({ top: 0 });
+    }
+
+    function rememberPanel(panel: string | null) {
+        if (!selectedPlcId) {
+            return;
+        }
+        const keepTarget = panel === 'ladder';
+        const url = plcsUrl({
+            plc: selectedPlcId,
+            panel,
+            block: keepTarget ? query.get('block') : null,
+            network: keepTarget ? query.get('network') : null,
+            q: keepTarget ? query.get('q') : null,
+        });
+        if (url !== window.location.pathname + window.location.search) {
+            router.replace({ url, preserveState: true, preserveScroll: true });
+        }
+    }
     const listed = docs?.find((d) => d.id === splitId);
     const splitDoc: KbDoc | null =
         tab === 'chat' && splitId
@@ -141,15 +210,21 @@ export default function RigShow({
                         'h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] overflow-hidden md:h-svh md:max-h-svh',
                 )}
             >
-                <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">
+                {/* A selected PLC takes over the page: drop the rig header so the ladder gets the height. */}
+                <div
+                    className={cn(
+                        'flex shrink-0 flex-wrap items-start justify-between gap-3',
+                        selectedPlc && 'hidden',
+                    )}
+                >
                     <div className="min-w-0">
                         <h1 className="flex items-center gap-2 text-xl font-semibold">
                             {rig.name}
                             <Badge
                                 className={
                                     online
-                                        ? 'border-transparent bg-emerald-600 text-white'
-                                        : 'border-transparent bg-red-600 text-white'
+                                        ? 'border-transparent bg-emerald-600 text-white dark:bg-success dark:text-success-foreground'
+                                        : 'border-transparent bg-red-600 text-white dark:bg-muted dark:text-foreground'
                                 }
                             >
                                 <StatusDot
@@ -178,27 +253,47 @@ export default function RigShow({
                 </div>
 
                 <nav className="flex h-9 w-full shrink-0 items-center rounded-lg bg-muted p-[3px] text-muted-foreground">
-                    {TABS.map((t) => (
-                        <Link
-                            key={t.id}
-                            aria-current={tab === t.id ? 'page' : undefined}
-                            href={rigShow.url({
-                                rig: rigParam(rig.id),
-                                tab: t.id === 'overview' ? undefined : t.id,
-                            })}
-                            preserveScroll
-                            prefetch
-                            className={cn(
-                                'inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors [&_svg]:size-4',
-                                tab === t.id
-                                    ? 'bg-primary text-primary-foreground shadow-sm'
-                                    : 'hover:bg-background/60 hover:text-foreground',
-                            )}
-                        >
-                            <t.icon />
-                            {t.label}
-                        </Link>
-                    ))}
+                    {TABS.map((t) => {
+                        const plcTab = t.id === 'plcs' && selectedPlc;
+                        const className = cn(
+                            'inline-flex h-full min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors [&_svg]:size-4 [&_svg]:shrink-0',
+                            tab === t.id
+                                ? 'bg-primary text-primary-foreground shadow-sm'
+                                : 'hover:bg-background/60 hover:text-foreground',
+                        );
+
+                        // On a selected PLC the PLCs tab is renamed; clicking it goes back to the table.
+                        return plcTab ? (
+                            <button
+                                key={t.id}
+                                type="button"
+                                aria-current="page"
+                                title={selectedPlc.name}
+                                onClick={() => selectPlc(null)}
+                                className={className}
+                            >
+                                <t.icon />
+                                <span className="truncate">
+                                    {plcTabLabel(selectedPlc.name)}
+                                </span>
+                            </button>
+                        ) : (
+                            <Link
+                                key={t.id}
+                                aria-current={tab === t.id ? 'page' : undefined}
+                                href={rigShow.url({
+                                    rig: rigParam(rig.id),
+                                    tab: t.id === 'overview' ? undefined : t.id,
+                                })}
+                                preserveScroll
+                                prefetch
+                                className={className}
+                            >
+                                <t.icon />
+                                {t.label}
+                            </Link>
+                        );
+                    })}
                 </nav>
 
                 <div
@@ -224,9 +319,13 @@ export default function RigShow({
                         <PlcOverview
                             rig={rig}
                             channel={channel}
-                            selectedPlc={query.get('plc')}
+                            selectedPlc={selectedPlcId}
+                            initialPanel={initialPanel}
+                            initialTarget={initialTarget}
                             docs={docs}
                             onSplit={openBesideChat}
+                            onSelect={selectPlc}
+                            onPanelChange={rememberPanel}
                         />
                     ) : (
                         <RigOverview rig={rig} docs={docs} />

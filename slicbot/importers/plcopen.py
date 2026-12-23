@@ -6,7 +6,7 @@ from pathlib import Path
 
 from slicbot import logic_ir
 
-IMPORTER_VERSION = "8"
+IMPORTER_VERSION = "13"
 from slicbot.importers.base import Detection, ImportResult
 
 
